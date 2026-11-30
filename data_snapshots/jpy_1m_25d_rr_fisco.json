@@ -1,0 +1,143 @@
+{
+  "source": "FISCO",
+  "pair": "USDJPY",
+  "tenor": "1M",
+  "delta": 25,
+  "convention": "USD_call_minus_USD_put",
+  "date_basis": "UTC publication date, not exact quote timestamp",
+  "records": [
+    {
+      "observation_date": "2025-03-26",
+      "published_at": "2025-03-27T03:35:00+09:00",
+      "jpy_call_minus_put": 1.24,
+      "value": -1.24,
+      "source_url": "https://minkabu.jp/news/4182391"
+    },
+    {
+      "observation_date": "2025-12-02",
+      "published_at": "2025-12-03T04:35:00+09:00",
+      "jpy_call_minus_put": 0.61,
+      "value": -0.61,
+      "source_url": "https://minkabu.jp/news/4393108"
+    },
+    {
+      "observation_date": "2026-06-08",
+      "published_at": "2026-06-09T03:32:00+09:00",
+      "jpy_call_minus_put": 1.01,
+      "value": -1.01,
+      "source_url": "https://www.tradersshop.com/bin/mainfrm?p=topics%2Fnews%2F00093400_20260609_003_00"
+    },
+    {
+      "observation_date": "2026-07-17",
+      "published_at": "2026-07-18T02:35:00+09:00",
+      "jpy_call_minus_put": 1.31,
+      "value": -1.31,
+      "source_url": "https://www.tradersshop.com/bin/mainfrm?p=topics%2Fnews%2F00093400_20260718_001_00"
+    },
+    {
+      "observation_date": "2026-09-25",
+      "published_at": "2026-09-26T02:42:00+09:00",
+      "jpy_call_minus_put": 2.44,
+      "value": -2.44,
+      "source_url": "https://www.tradersshop.com/bin/mainfrm/bin/mainfrm?p=topics%2Fnews%2F00093400_20260926_003_00"
+    },
+    {
+      "observation_date": "2026-09-28",
+      "published_at": "2026-09-29T03:23:00+09:00",
+      "jpy_call_minus_put": 2.52,
+      "value": -2.52,
+      "source_url": "https://www.tradersshop.com/bin/mainfrm/review/mainfrm?p=topics%2Fnews%2F00093400_20260929_006_00"
+    },
+    {
+      "observation_date": "2026-09-30",
+      "published_at": "2026-10-01T03:31:00+09:00",
+      "jpy_call_minus_put": 2.54,
+      "value": -2.54,
+      "source_url": "https://www.tradersshop.com/bin/mainfrm/topics/prod/topics/column/mainfrm?p=topics%2Fnews%2F00093400_20261001_003_00"
+    },
+    {
+      "observation_date": "2026-10-07",
+      "published_at": "2026-10-08T03:30:00+09:00",
+      "jpy_call_minus_put": 1.91,
+      "value": -1.91,
+      "source_url": "https://www.tradersshop.com/bin/mainfrm/mainfrm?p=topics%2Fnews%2F00093400_20261008_004_00"
+    },
+    {
+      "observation_date": "2026-10-15",
+      "published_at": "2026-10-16T02:24:00+09:00",
+      "jpy_call_minus_put": 1.91,
+      "value": -1.91,
+      "source_url": "https://www.tradersshop.com/bin/mainfrm/topics/prod/topics/column/mainfrm?mobile=1&p=topics%2Fnews%2F00093400_20261016_002_00"
+    },
+    {
+      "observation_date": "2026-10-21",
+      "published_at": "2026-10-22T03:33:00+09:00",
+      "jpy_call_minus_put": 1.91,
+      "value": -1.91,
+      "source_url": "https://www.tradersshop.com/bin/mainfrm/rss/mainfrm?p=topics%2Fnews%2F00093400_20261022_003_00"
+    },
+    {
+      "observation_date": "2026-11-02",
+      "published_at": "2026-11-03T04:33:00+09:00",
+      "jpy_call_minus_put": 2.07,
+      "value": -2.07,
+      "source_url": "https://s.kabutan.jp/news/n202611030058/"
+    },
+    {
+      "observation_date": "2026-11-04",
+      "published_at": "2026-11-05T04:32:00+09:00",
+      "jpy_call_minus_put": 1.89,
+      "value": -1.89,
+      "source_url": "https://s.kabutan.jp/news/n202611050050/"
+    },
+    {
+      "observation_date": "2026-11-05",
+      "published_at": "2026-11-06T04:27:00+09:00",
+      "jpy_call_minus_put": 2.02,
+      "value": -2.02,
+      "source_url": "https://s.kabutan.jp/news/n202611060101/"
+    },
+    {
+      "observation_date": "2026-11-09",
+      "published_at": "2026-11-10T04:31:00+09:00",
+      "jpy_call_minus_put": 2,
+      "value": -2,
+      "source_url": "https://www.tradersshop.com/bin/mainfrm/topics/mainfrm?p=topics%2Fnews%2F00093400_20261110_005_00"
+    },
+    {
+      "observation_date": "2026-11-17",
+      "published_at": "2026-11-18T04:23:00+09:00",
+      "jpy_call_minus_put": 1.65,
+      "value": -1.65,
+      "source_url": "https://www.tradersshop.com/bin/mainfrm/topics/column/mainfrm?mobile=1&p=topics%2Fnews%2F00093400_20261118_005_00"
+    },
+    {
+      "observation_date": "2026-11-23",
+      "published_at": "2026-11-24T04:31:00+09:00",
+      "jpy_call_minus_put": 1.79,
+      "value": -1.79,
+      "source_url": "https://kabuyoho.ifis.co.jp/index.php/qa/qa/qa/qa/qa/qa/index.php?action=tp1&nid=0009340020261124003&sa=fisco_news"
+    },
+    {
+      "observation_date": "2026-11-24",
+      "published_at": "2026-11-25T04:33:00+09:00",
+      "jpy_call_minus_put": 1.78,
+      "value": -1.78,
+      "source_url": "https://s.kabutan.jp/news/n202611250057/"
+    },
+    {
+      "observation_date": "2026-11-25",
+      "published_at": "2026-11-26T05:35:00+09:00",
+      "jpy_call_minus_put": 1.81,
+      "value": -1.81,
+      "source_url": "https://mail.tradersshop.com//bin/mainfrm?p=topics%2Fnews%2F00093400_20261126_007_00"
+    },
+    {
+      "observation_date": "2026-11-27",
+      "published_at": "2026-11-28T03:32:00+09:00",
+      "jpy_call_minus_put": 1.79,
+      "value": -1.79,
+      "source_url": "https://s.kabutan.jp/news/n202611280026/"
+    }
+  ]
+}
