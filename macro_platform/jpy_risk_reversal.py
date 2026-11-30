@@ -1,5 +1,7 @@
 """Saxo USD call minus USD put, one-month 25-delta risk reversal."""
 import json
+import math
+from datetime import datetime, timezone
 from pathlib import Path
 import plotly.graph_objects as go
 
@@ -51,14 +53,57 @@ def load_snapshot(path=SNAPSHOT):
         return dict(IDENTITY, records=[])
 
 
+HISTORY_SNAPSHOT = SNAPSHOT.with_name('jpy_1m_25d_rr_fisco.json')
+HISTORY_NAME = 'USD/JPY 1M 25Δ Risk Reversal（FISCO参考 / Saxo，R6）'
+
+
+def load_fisco_history(path=HISTORY_SNAPSHOT):
+    try:
+        payload = json.loads(path.read_text(encoding='utf-8'))
+        if any(payload.get(k) != v for k, v in dict(source='FISCO', pair='USDJPY',
+                tenor='1M', delta=25, convention='USD_call_minus_USD_put').items()):
+            raise ValueError('Wrong historical RR identity')
+        rows = []
+        for row in payload['records']:
+            ts = datetime.fromisoformat(row['published_at'])
+            value = float(row['value'])
+            if (ts.tzinfo is None or ts.astimezone(timezone.utc).date().isoformat() != row['observation_date']
+                    or ts > datetime.now(timezone.utc) or not math.isfinite(value)
+                    or abs(value) >= 100 or value != -float(row['jpy_call_minus_put'])
+                    or not row['source_url'].startswith('https://')):
+                raise ValueError('Invalid FISCO observation')
+            rows.append(dict(row, value=value))
+        dates = [row['observation_date'] for row in rows]
+        if dates != sorted(set(dates)):
+            raise ValueError('Duplicate or unsorted FISCO observations')
+        return rows
+    except (OSError, ValueError, TypeError, KeyError):
+        return []
+
+
 def build_figure(date_range='5Y', payload=None):
     rows = validated_records(load_snapshot() if payload is None else payload)
+    history = load_fisco_history() if payload is None else []
+    # Preserve Saxo update pipeline; UTC report date is a session-date proxy.
+    historical = [r for r in history if not rows or r['observation_date'] < rows[0]['observation_date']]
+    combined = [dict(r, quote_source='FISCO · UTC报道日') for r in historical]
+    combined.extend(dict(r, quote_source='Saxo') for r in rows)
     fig = go.Figure()
-    if rows:
-        fig.add_scatter(x=[r['observation_date'] for r in rows], y=[r['value'] for r in rows],
-            name=SERIES_NAME, mode='lines+markers', marker_size=6,
+    if combined:
+        x, y, labels = [], [], []
+        for row in combined:
+            day = row['observation_date']
+            if x and (datetime.fromisoformat(day) - datetime.fromisoformat(x[-1])).days > 7:
+                x.append(day)
+                y.append(None)
+                labels.append('')
+            x.append(day)
+            y.append(row['value'])
+            labels.append(row['quote_source'])
+        fig.add_scatter(x=x, y=y, text=labels,
+            name=HISTORY_NAME if historical else SERIES_NAME, mode='lines+markers', marker_size=6,
             line=dict(color='#be185d', width=2.6), connectgaps=False,
             meta={'observation_cadence':'daily'},
-            hovertemplate='1M 25Δ RR: %{y:.2f} 个波动率百分点<extra></extra>')
-    fig.update_layout(yaxis_title='1M 25Δ RR · pp',meta={'missing_series':[] if rows else [SERIES_NAME]})
-    return apply_time_axis(fig,date_range) if rows else fig
+            hovertemplate='1M 25Δ RR: %{y:.2f} 个波动率百分点 · %{text}<extra></extra>')
+    fig.update_layout(yaxis_title='1M 25Δ RR · pp',meta={'missing_series':[] if combined else [SERIES_NAME]})
+    return apply_time_axis(fig,date_range) if combined else fig
