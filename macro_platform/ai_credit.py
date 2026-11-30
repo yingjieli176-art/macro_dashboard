@@ -276,7 +276,7 @@ def load_infrastructure_cds():
     return payload
 
 
-def cds_summary(payload=None, *, nvidia_1y=None, series=CREDIT_SERIES):
+def cds_summary(payload=None, *, nvidia_1y=None, series=CREDIT_SERIES, include_nvidia_1y=True):
     payload = load_cds_snapshot() if payload is None else payload
     rows = []
     for key, (label, _) in series.items():
@@ -304,7 +304,7 @@ def cds_summary(payload=None, *, nvidia_1y=None, series=CREDIT_SERIES):
                      "距源截止日（天）": lag, "数据状态": status,
                      "口径": (f"公开成交参考 · {reference['reported_trade_count']} 笔 5Y 成交" if reference else
                             basis.get(node.get("quote_basis"), "日度成交汇总") if points else "暂无可计价CDS观测")})
-    if "sn_nvidia" not in series:
+    if not include_nvidia_1y or "sn_nvidia" not in series:
         return pd.DataFrame(rows)
     nvidia_1y = load_nvidia_1y() if nvidia_1y is None else nvidia_1y
     latest = nvidia_1y.iloc[-1] if not nvidia_1y.empty else None
@@ -321,7 +321,7 @@ def cds_summary(payload=None, *, nvidia_1y=None, series=CREDIT_SERIES):
 
 
 def build_cds_figure(date_range="5Y", payload=None, *, hy_oas=None, ig_oas=None, nvidia_1y=None,
-                     series=CREDIT_SERIES, cdx=None):
+                     series=CREDIT_SERIES, cdx=None, include_nvidia_1y=True):
     payload = load_cds_snapshot() if payload is None else payload
     fig = go.Figure()
     missing = []
@@ -348,7 +348,9 @@ def build_cds_figure(date_range="5Y", payload=None, *, hy_oas=None, ig_oas=None,
             customdata=[notes.get(row["observation_date"], "") for row in records] if notes else None,
             hovertemplate=label + ": %{y:.2f} bp" + ("<br>%{customdata}" if notes else "") + "<extra></extra>",
         ))
-    if "sn_nvidia" in series and nvidia_1y is None:
+    if not include_nvidia_1y:
+        nvidia_1y = None
+    if include_nvidia_1y and "sn_nvidia" in series and nvidia_1y is None:
         nvidia_1y = load_nvidia_1y()
     if nvidia_1y is not None and nvidia_1y.empty:
         missing.append(NVIDIA_1Y_NAME)
