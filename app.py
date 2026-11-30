@@ -3031,12 +3031,13 @@ def render_macro_chart_16(prebuilt_fig=None):
                    "期限为3个月，报告未明确平值ATM口径；与Saxo日度报价分线显示，不拼接或补成日频。")
     st.caption("Risk Reversal：1个月25Δ美元看涨隐含波动率减美元看跌隐含波动率；"
                "负值表示日元看涨保护更贵，正值表示美元看涨更贵。差值为波动率百分点，R6以%显示。"
-               "Saxo RR历史从已核实报价起累计，较短历史不补造。")
+               "FISCO 历史参考按 UTC 报道日记录并取反，早期缺测不补造；Saxo 日度报价优先，来源报价时点可能不同。")
     add_sources([
         ("Saxo Bank · USD/JPY 3M ATM", _jpy_iv.SOURCE_URL),
         ("MINKABU PRESS · USD/JPY 1M 市场参考", _cross_asset_vol.MINKABU_NEWS_URL),
         ("QCAM · 月报原始隐含波动率表", _jpy_history.SOURCE_URL),
         ("Saxo Bank · 1M 25-delta risk reversal", _jpy_rr.SOURCE_URL),
+        ("FISCO · 1M 25Δ RR 历史参考及逐点来源", "https://github.com/yingjieli176-art/macro_dashboard/blob/main/data_snapshots/jpy_1m_25d_rr_fisco.json"),
         ("FRED · 美国10年期国债收益率（DGS10）", "https://fred.stlouisfed.org/series/DGS10"),
         ("CFTC · Commitments of Traders", "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"),
         ("Japan MOF · JGB Interest Rates", "https://www.mof.go.jp/jgbs/reference/interest_rate/index.htm"),
