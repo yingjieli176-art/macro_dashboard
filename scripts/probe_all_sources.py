@@ -208,16 +208,45 @@ def yahoo_with_snapshot(symbol, filename, field):
         )
 
 
+def yahoo_index_date(collect):
+    frame = collect()
+    return latest(frame, "observation_date", "close"), frame.attrs["source_url"]
+
+
+def nikkei_publisher_mirror():
+    url = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+    frame = pd.read_csv(io.StringIO(get(url, params={"id": "NIKKEI225"}).text))
+    return latest(frame, frame.columns[0], "NIKKEI225"), url + "?id=NIKKEI225"
+
+
+def hang_seng_sina():
+    import akshare
+
+    frame = akshare.index_hk_daily_sina(symbol="HSI")
+    return latest(frame, "date", "close"), "https://finance.sina.com.cn/stock/hkstock/HSI/klc2_kl.js"
+
+
 def yahoo(symbol):
     # Use the exact live request window and validation of the update job.
-    if symbol == "^N225":
-        from scripts.update_nikkei225_snapshot import collect_history
-        frame = collect_history()
-        return latest(frame, "observation_date", "close"), frame.attrs["source_url"]
-    if symbol == "^HSI":
-        from scripts.update_hk_market_daily import _fetch_yahoo
-        frame = _fetch_yahoo(symbol)
-        return latest(frame, "observation_date", "close"), frame.attrs["source_url"]
+    if symbol in ("^N225", "^HSI"):
+        if symbol == "^N225":
+            from scripts.update_nikkei225_snapshot import collect_history
+            alternate = nikkei_publisher_mirror
+        else:
+            from scripts.update_hk_market_daily import _fetch_yahoo
+            collect_history = lambda: _fetch_yahoo(symbol)
+            alternate = hang_seng_sina
+        checks = []
+        for read in (alternate, lambda: yahoo_index_date(collect_history)):
+            try:
+                observed, url = read()
+                if observed is not None:
+                    checks.append((observed, url))
+            except (OSError, RuntimeError, ValueError, KeyError, TypeError, ImportError):
+                continue
+        if not checks:
+            raise RuntimeError(f"No independently verified {symbol} close")
+        return max(checks, key=lambda row: row[0])
     if symbol == "HSTECH":
         from scripts.update_hk_market_daily import _fetch_hstech
         frame = _fetch_hstech()
