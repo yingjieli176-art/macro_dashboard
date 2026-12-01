@@ -5,16 +5,8 @@
   "source": "Cboe Daily Market Statistics",
   "source_url": "https://www.cboe.com/markets/us/options/market-statistics/daily",
   "source_template": "https://cdn.cboe.com/data/us/options/market_statistics/daily/{}_daily_options",
-  "updated_at": "2026-11-30T03:46:42.521551+00:00",
+  "updated_at": "2026-12-01T03:07:48.196856+00:00",
   "records": [
-    {
-      "observation_date": "2021-11-30",
-      "ratio": 1.87,
-      "call_volume": 625612,
-      "put_volume": 1167501,
-      "total_volume": 1793113,
-      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2021-11-30_daily_options"
-    },
     {
       "observation_date": "2021-12-01",
       "ratio": 2.13,
@@ -10174,8 +10166,13 @@
       }
     }
   ],
-  "record_count": 1255,
-  "coverage_start": "2021-11-30",
+  "record_count": 1254,
+  "coverage_start": "2021-12-01",
   "coverage_end": "2026-11-27",
-  "fetch_errors": []
+  "fetch_errors": [
+    {
+      "date": "2026-11-30",
+      "error": "ValueError: Missing OCC cleared-volume fields"
+    }
+  ]
 }
