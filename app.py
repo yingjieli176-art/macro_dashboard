@@ -88,7 +88,8 @@ build_copper_flow_spread_figure = _copper_module.build_copper_flow_spread_figure
 build_copper_tcrc_figure = _copper_module.build_copper_tcrc_figure
 from macro_platform.copper_tcrc import METHOD_URL as COPPER_TCRC_METHOD_URL
 from macro_platform import dashboard_layout as _dashboard_layout
-if _dashboard_layout.CHART_NUMBERING != "display_us_crossasset_vol_two_credit_jp_holdings_cn_24":
+from macro_platform import us_index_cot as _us_index_cot
+if _dashboard_layout.CHART_NUMBERING != "display_us_index_cot_25":
     _dashboard_layout = importlib.reload(_dashboard_layout)
 from macro_platform.asia_rates import build_china_rates_figure, build_japan_rates_figure
 from macro_platform.china_equity import load_china_history
@@ -2788,6 +2789,27 @@ def _render_equity_drawdown():
     st.markdown('<div class="chart-divider"></div>', unsafe_allow_html=True)
 
 
+def _build_us_index_cot():
+    figure = _us_index_cot.build_figure()
+    return apply_chart_style(figure, chart_height(310, 420), "5Y")
+
+
+@st.fragment(run_every=7200, key="us_index_cot_viewport")
+def _render_us_index_cot():
+    number = MACRO_DISPLAY_NUMBER["us_index_cot"]
+    st.markdown(f'<div class="section-title">{number}. 美股股指期货 · 杠杆基金空头仓位</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-description">CFTC 周度 · 仅期货 · 空头合约张数</div>', unsafe_allow_html=True)
+    figure = _build_us_index_cot()
+    _render_adaptive_macro_figure(figure, "us_index_cot", standard=True)
+    for symbol, rows in _us_index_cot.load_positions().items():
+        if rows:
+            latest = rows[-1]
+            change = f'，较上期 {latest["short"] - rows[-2]["short"]:+,} 张' if len(rows) > 1 else ""
+            st.caption(f'{symbol}：{latest["short"]:,} 张（{latest["observation_date"]}）{change}')
+    add_sources([("CFTC · 金融期货持仓报告", _us_index_cot.REPORT_URL)], "us_index_cot")
+    st.markdown('<div class="chart-divider"></div>', unsafe_allow_html=True)
+
+
 def _build_china_drawdown():
     if _china_equity is None:
         figure = go.Figure()
@@ -3410,6 +3432,8 @@ for number in MACRO_DISPLAY_ORDER:
         st.markdown(f'<div class="section-kicker">{section_headers[number]}</div>', unsafe_allow_html=True)
     if number == "us_drawdown":
         _render_equity_drawdown()
+    elif number == "us_index_cot":
+        _render_us_index_cot()
     elif number == "cn_drawdown":
         _render_china_drawdown()
     elif number == "copper_tcrc":
@@ -3539,6 +3563,7 @@ def _render_all_source_freshness(figures):
         "Japan holdings", lambda: _cached_macro_figure("japan_holdings", revision, CHART_BUILD))
     display_figures[MACRO_DISPLAY_NUMBER["japan_corridor"]] = _japan_corridor.build_corridor_figure("5Y")
     display_figures[MACRO_DISPLAY_NUMBER["us_drawdown"]] = _build_equity_drawdown()
+    display_figures[MACRO_DISPLAY_NUMBER["us_index_cot"]] = _build_us_index_cot()
     display_figures[MACRO_DISPLAY_NUMBER["cn_drawdown"]] = _build_china_drawdown()
     display_figures[MACRO_DISPLAY_NUMBER["copper_tcrc"]] = build_copper_tcrc_figure("5Y")
     display_figures[MACRO_DISPLAY_NUMBER["nvidia_cds"]] = _ai_credit.build_cds_figure(

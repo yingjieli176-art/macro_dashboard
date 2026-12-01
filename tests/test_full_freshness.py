@@ -143,7 +143,8 @@ class FullFreshness(unittest.TestCase):
 
     def test_source_reports_follow_chart_identities_across_layouts(self):
         cases = (
-            (CHART_NUMBERING, [8, 23, 24, 13]),
+            (CHART_NUMBERING, [9, 24, 25, 14]),
+            ("display_us_crossasset_vol_two_credit_jp_holdings_cn_24", [8, 23, 24, 13]),
             ("display_us_crossasset_vol_credit_jp_holdings_cn_23", [8, 22, 23, 12]),
             ("display_us_credit_jp_corridor_cn_21", [7, 20, 21, 11]),
             ("display_us_credit_jp_cn_20", [7, 19, 20, 10]),
@@ -161,7 +162,7 @@ class FullFreshness(unittest.TestCase):
                     ]}))
                     _, rows = source_rows(path)
                     self.assertEqual({row["源指标"]: row["图表"] for row in rows},
-                                     dict(zip(ids, ["8", "23", "24", "13"])))
+                                     dict(zip(ids, ["9", "24", "25", "14"])))
 
     def test_hibor_audit_uses_text_relay_when_direct_hkab_page_has_no_fixing(self):
         from scripts import probe_all_sources as probe

@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = {
+    "update_us_index_cot.py": {"CFTC_ES_LEV_SHORT", "CFTC_NQ_LEV_SHORT"},
     "update_bank_ah.py": {"BANK_AH_ABC", "BANK_AH_ICBC", "BANK_AH_CCB"},
     "update_move_index.py": {"MOVE"},
     "update_dealer_gamma.py": {"SPX_GEX"},

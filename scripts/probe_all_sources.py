@@ -536,6 +536,14 @@ def jobs():
     output = []
     def add(key, charts, cadence, stored, fetch):
         output.append((key, legacy_chart_numbers(charts), cadence, stored, fetch))
+    from macro_platform import us_index_cot
+    cot_positions = us_index_cot.load_positions()
+    for symbol in us_index_cot.CONTRACTS:
+        records = cot_positions.get(symbol, [])
+        output.append((f"CFTC_{symbol}_LEV_SHORT", [MACRO_DISPLAY_NUMBER["us_index_cot"]], "weekly",
+                       records[-1]["observation_date"] if records else None,
+                       lambda symbol=symbol: (us_index_cot.fetch_positions(symbol)[-1]["observation_date"],
+                                              us_index_cot.API_URL)))
     for symbol, charts in {
         "IORB": [1], "RRPONTSYAWARD": [1], "EFFR": [1], "SOFR": [1], "SRFTSYD": [1],
         "DGS3MO": [3], "DGS2": [3], "DGS10": [2,3,18], "DGS30": [3], "DFII5": [13], "DFII10": [2], "T10YIE": [2],

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 from macro_platform.dashboard_layout import (
-    CHART_NUMBERING, DISPLAY_US_CROSSASSET_23_ORDER, DISPLAY_US_CREDIT_JP_CORRIDOR_CN_21_ORDER,
+    CHART_NUMBERING, DISPLAY_US_CROSSASSET_24_ORDER, DISPLAY_US_CROSSASSET_23_ORDER, DISPLAY_US_CREDIT_JP_CORRIDOR_CN_21_ORDER,
     DISPLAY_US_JP_CN_20_ORDER, MACRO_DISPLAY_NUMBER, PREVIOUS_DISPLAY_ORDER, legacy_chart_numbers,
 )
 
@@ -78,6 +78,11 @@ def source_rows(path=SOURCE_REPORT):
         report = json.loads(path.read_text())
     except (OSError, ValueError, TypeError):
         return None, []
+    if report.get("chart_numbering") == "display_us_crossasset_vol_two_credit_jp_holdings_cn_24":
+        report["sources"] = [dict(row, charts=sorted(
+            MACRO_DISPLAY_NUMBER[DISPLAY_US_CROSSASSET_24_ORDER[number - 1]] for number in row["charts"]
+        )) for row in report.get("sources", [])]
+        report["chart_numbering"] = CHART_NUMBERING
     if report.get("chart_numbering") == "display_us_crossasset_vol_credit_jp_holdings_cn_23":
         report["sources"] = [dict(row, charts=sorted(
             MACRO_DISPLAY_NUMBER[DISPLAY_US_CROSSASSET_23_ORDER[number - 1]] for number in row["charts"]
