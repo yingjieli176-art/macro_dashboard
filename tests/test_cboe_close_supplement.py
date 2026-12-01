@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import requests
 
@@ -51,3 +51,27 @@ class CboeCloseSupplementTests(unittest.TestCase):
         records, url = supplement_closes(PREVIOUS, "VIX", now, get)
         self.assertEqual([r["observation_date"] for r in records], ["2026-11-06", "2026-11-09", "2026-11-10"])
         self.assertEqual(url, QUOTE.format("VIX"))
+
+    def test_yahoo_vix_fallback_requires_exact_index_and_completed_close(self):
+        import pandas as pd
+        from scripts import sync_fred_verified_cache as sync
+
+        symbol = {
+            "symbol": "^VIX", "instrumentType": "INDEX", "dataGranularity": "1d",
+            "exchangeTimezoneName": "America/New_York",
+        }
+        node = {
+            "meta": symbol,
+            "timestamp": [pd.Timestamp(f"2026-11-{day:02}T15:00Z").timestamp()
+                          for day in (27, 30)],
+            "indicators": {"quote": [{"close": [23.81, 21.96]}]},
+        }
+        session = Mock()
+        session.get.return_value = response({"chart": {"result": [node]}})
+        with patch.object(sync, "completed_date", return_value=pd.Timestamp("2026-11-27").date()):
+            frame = sync._fetch_yahoo_index(session, "VIXCLS")
+            self.assertEqual(frame.value.tolist(), [23.81])
+            self.assertIn("%5EVIX", frame.attrs["latest_source_url"])
+        symbol["symbol"] = "^VIX9D"
+        with self.assertRaisesRegex(ValueError, "No completed daily closes"):
+            sync._fetch_yahoo_index(session, "VIXCLS")

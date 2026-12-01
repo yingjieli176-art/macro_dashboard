@@ -206,6 +206,53 @@ def _merge_verified_history(series_id, frame):
     return validate_observations(frame, series_id, date_column="date", value_column="value", min_rows=12)
 
 
+def _fetch_yahoo_index(session, series_id):
+    """Read completed, unadjusted closes for the exact cash index."""
+    from macro_platform.market_history import completed_daily_closes
+
+    symbol, encoded = {"SP500": ("^GSPC", "%5EGSPC"), "VIXCLS": ("^VIX", "%5EVIX")}[series_id]
+    cutoff = pd.Timestamp(completed_date())
+    best = None
+    for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
+        url = f"https://{host}/v8/finance/chart/{encoded}"
+        try:
+            response = session.get(url, params={"range": "1y", "interval": "1d"},
+                                   headers={"User-Agent": "Mozilla/5.0 MacroDashboard/1.0"},
+                                   timeout=FETCH_TIMEOUT)
+            response.raise_for_status()
+            node = response.json()["chart"]["result"][0]
+            meta = node["meta"]
+            if (meta.get("symbol"), meta.get("instrumentType"), meta.get("dataGranularity")) != (symbol, "INDEX", "1d"):
+                raise ValueError("Yahoo returned a different instrument or interval")
+            frame = completed_daily_closes(node).rename(columns={"observation_date": "date", "close": "value"})
+            frame = frame.loc[frame.date.le(cutoff) & frame.date.dt.dayofweek.lt(5)]
+            if not frame.empty and (best is None or frame.date.max() > best.date.max()):
+                best = frame
+                best.attrs["latest_source_url"] = url
+            if best is not None and best.date.max() >= cutoff:
+                break
+        except (requests.RequestException, ValueError, KeyError, TypeError, IndexError):
+            continue
+    if best is None:
+        raise ValueError(f"No completed daily closes for {symbol}")
+    return best
+
+
+def _fetch_vix_yahoo(session, series_id):
+    observed = _fetch_yahoo_index(session, series_id)
+    # Keep official historical values. The secondary feed fills only newer dates.
+    target = OUT / (series_id + ".json")
+    if target.exists():
+        stored = json.loads(target.read_text(encoding="utf-8"))["records"]
+        latest_stored = max(row["date"] for row in stored)
+        observed = observed.loc[observed.date.gt(pd.Timestamp(latest_stored))]
+        if observed.empty:
+            raise ValueError("Yahoo has no newer completed VIX close")
+    merged = _merge_verified_history(series_id, observed)
+    merged.attrs.update(observed.attrs)
+    return merged
+
+
 def _fetch_primary(session, series_id: str) -> pd.DataFrame:
     """Get the *same* directly published official rates if FRED is unreachable."""
     if series_id in ("WALCL", "WRESBAL"):
@@ -213,23 +260,7 @@ def _fetch_primary(session, series_id: str) -> pd.DataFrame:
     if series_id in ("RRPONTSYAWARD", "RRPONTSYD"):
         return _merge_verified_history(series_id, _fetch_reverse_repo(session, series_id))
     if series_id == "SP500":
-        from macro_platform.market_history import completed_daily_closes
-        best = None
-        for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
-            try:
-                response = session.get(f"https://{host}/v8/finance/chart/%5EGSPC",
-                                       params={"range": "1y", "interval": "1d"},
-                                       headers={"User-Agent": "Mozilla/5.0 MacroDashboard/1.0"}, timeout=FETCH_TIMEOUT)
-                response.raise_for_status()
-                node = response.json()["chart"]["result"][0]
-                frame = completed_daily_closes(node).rename(columns={"observation_date": "date", "close": "value"})
-                if not frame.empty and (best is None or frame.date.max() > best.date.max()):
-                    best = frame
-            except (requests.RequestException, ValueError, KeyError, TypeError):
-                continue
-        if best is None:
-            raise ValueError("No completed S&P 500 daily closes")
-        return _merge_verified_history(series_id, best)
+        return _merge_verified_history(series_id, _fetch_yahoo_index(session, series_id))
     if series_id in TREASURY_FIELDS:
         return _fetch_treasury(session, series_id)
     if series_id == "OVXCLS":
@@ -336,7 +367,11 @@ def refresh_one(series_id: str):
     failures = []
     best = None
     with requests.Session() as session:
-        fetchers = (_fetch_primary, _fetch_csv, _fetch_api)
+        fetchers = [_fetch_primary, _fetch_csv]
+        if series_id == "VIXCLS":
+            fetchers.append(_fetch_vix_yahoo)
+        if os.environ.get("FRED_API_KEY", "").strip():
+            fetchers.append(_fetch_api)
         for fetcher in fetchers:
             try:
                 frame = fetcher(session, series_id)
@@ -370,6 +405,9 @@ def refresh_one(series_id: str):
                     if primary_source else
                     ("Federal Reserve Bank of St. Louis FRED",
                      "https://fred.stlouisfed.org/series/" + series_id))
+                if fetcher is _fetch_vix_yahoo:
+                    source_name = "Cboe VIX cash index completed closes via Yahoo Finance"
+                    source_url = frame.attrs["latest_source_url"]
                 payload = {
                     "series_id": series_id,
                     "fetched_at": int(time.time()),
@@ -387,7 +425,8 @@ def refresh_one(series_id: str):
                 # copy. Compare observation dates before accepting a result.
                 if best is None or payload["coverage_end"] > best["coverage_end"]:
                     best = payload
-                if fetcher is _fetch_csv:
+                # A completed current VIX close needs no delayed mirror lookup.
+                if series_id == "VIXCLS" and best["coverage_end"] >= completed_date().isoformat():
                     break
             except Exception as exc:
                 failures.append(f"{getattr(fetcher, '__name__', type(fetcher).__name__)}: {type(exc).__name__}: {exc}")

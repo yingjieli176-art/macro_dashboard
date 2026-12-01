@@ -22,6 +22,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from macro_platform.market_history import completed_daily_closes
+from macro_platform.tail_risk import completed_date
 from macro_platform.yen_index import parse_yahoo_yen
 from macro_platform.dashboard_layout import CHART_NUMBERING, MACRO_DISPLAY_NUMBER, legacy_chart_numbers
 
@@ -96,22 +97,43 @@ def snapshot(filename, date, value, symbol=None):
         return None
 
 
+def _vix_yahoo_latest(fetch):
+    from types import SimpleNamespace
+
+    def shared_get(url, **kwargs):
+        return get(url, **{key: value for key, value in kwargs.items() if key == "params"})
+
+    frame = fetch(SimpleNamespace(get=shared_get), "VIXCLS")
+    return latest(frame, "date", "value"), frame.attrs["latest_source_url"]
+
+
 def fred(symbol):
     from scripts.sync_fred_verified_cache import CBOE_FILES, TREASURY_FIELDS, _fetch_primary, _fetch_api
     if symbol == "VIXCLS":
         from macro_platform.vix_market import fetch_quote, confirmed_close, QUOTE_URL
-        close = None
-        try:
+        from scripts.sync_fred_verified_cache import _fetch_yahoo_index
+
+        def official_closing_quote():
             close = confirmed_close(fetch_quote())
-        except (requests.RequestException, ValueError, KeyError, TypeError):
-            pass
-        try:
-            day, url = cboe("VIX")
-        except Exception:
-            if close is None:
-                raise
-            return close["date"], QUOTE_URL
-        return (close["date"], QUOTE_URL) if close and close["date"] > day else (day, url)
+            return (close["date"] if close else None), QUOTE_URL
+
+        checks = []
+        for read in (
+            lambda: cboe("VIX"),
+            official_closing_quote,
+            lambda: _vix_yahoo_latest(_fetch_yahoo_index),
+        ):
+            try:
+                day, url = read()
+                if day:
+                    checks.append((day, url))
+                if checks and max(item[0] for item in checks) >= completed_date().isoformat():
+                    break
+            except (requests.RequestException, ValueError, KeyError, TypeError, RuntimeError):
+                continue
+        if not checks:
+            raise RuntimeError("Cboe and Yahoo did not return a completed VIX close")
+        return max(checks, key=lambda item: item[0])
     if symbol in CBOE_FILES:
         name = CBOE_FILES[symbol].removesuffix("_History.csv")
         return cboe(name)
