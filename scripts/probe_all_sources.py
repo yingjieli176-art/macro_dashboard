@@ -280,10 +280,25 @@ def yahoo(symbol):
     raise RuntimeError("Yahoo Finance history unavailable: " + "; ".join(errors))
 
 def cboe(symbol):
+    from macro_platform.cboe_history import supplement_closes
+
     url = f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{symbol}_History.csv"
     frame = pd.read_csv(io.StringIO(get(url).text))
     value = "CLOSE" if "CLOSE" in frame else symbol
-    return latest(frame, "DATE", value), url
+    now = datetime.now(timezone.utc)
+    rows = pd.DataFrame({"date": pd.to_datetime(frame["DATE"], errors="coerce"),
+                         "value": pd.to_numeric(frame[value], errors="coerce")}).dropna()
+    rows = rows.loc[rows.date.le(pd.Timestamp(completed_date(now)))
+                    & rows.value.abs().lt(float("inf"))]
+    rows = rows.sort_values("date").drop_duplicates("date", keep="last")
+    if rows.empty:
+        raise ValueError(f"No completed Cboe closes for {symbol}")
+    records = [{"observation_date": row.date.strftime("%Y-%m-%d"), "close": float(row.value)}
+               for row in rows.itertuples(index=False)]
+    bounds = (-100, 100) if symbol.startswith("COR") else (0, float("inf"))
+    records, supplement = supplement_closes(records, symbol, now, lambda url, **_kwargs: get(url),
+                                            bounds=bounds)
+    return records[-1]["observation_date"], supplement or url
 
 
 @shared_fetch
@@ -624,13 +639,13 @@ def jobs():
                        snapshot(f"fred_cache/{symbol}.json", "date", "value"),
                        lambda symbol=symbol: fred(symbol)))
     from macro_platform.jpy_implied_vol import SOURCE_URL as SAXO_URL, parse_quote
-    from scripts.update_eurusd_1m_atm import collect_observations
+    from scripts.update_eurusd_1m_atm import collect_observations as collect_minkabu
     volatility_chart = MACRO_DISPLAY_NUMBER["cross_asset_vol"]
     yen_carry = MACRO_DISPLAY_NUMBER[16]
 
     @shared_fetch
     def minkabu_observations():
-        return collect_observations()
+        return collect_minkabu(get=get)
 
     def minkabu_latest(pair):
         row = minkabu_observations()[pair][-1]
@@ -645,10 +660,10 @@ def jobs():
                        snapshot(f"fred_cache/{symbol}.json", "date", "value"),
                        lambda symbol=symbol: fred(symbol)))
     from macro_platform.japan_short_rates import ARCHIVE_URL, COLUMN
-    from scripts.update_japan_3m import collect_observations
+    from scripts.update_japan_3m import collect_observations as collect_japan_3m
     def japan_3m_latest():
         today = pd.Timestamp.now(tz="Asia/Tokyo").tz_localize(None).normalize()
-        observations, sources = collect_observations(today)
+        observations, sources = collect_japan_3m(today)
         day = latest(observations, "observation_date", COLUMN)
         key = day.replace("-", "") if day else ""
         endpoint = next((url for url in sources[1:] if url[-12:-4] == key), ARCHIVE_URL)
@@ -697,9 +712,12 @@ def jobs():
             lambda key=key: bank_latest(key)))
     def qcam_latest():
         from macro_platform.jpy_option_history import discover_reports, parse_pdf
-        reports = discover_reports(get)
+        from scripts.update_jpy_option_history import get as get_qcam
+        reports = discover_reports(get_qcam)
         url = reports[max(reports)]
-        return parse_pdf(get(url).content, url)['observation_date'], url
+        response = get_qcam(url)
+        response.raise_for_status()
+        return parse_pdf(response.content, url)['observation_date'], url
     output.append(("USDJPY_3M_IV_QCAM", [MACRO_DISPLAY_NUMBER[16]], "monthly",
                    snapshot("jpy_implied_qcam_monthly.json", "observation_date", "value"), qcam_latest))
     from macro_platform.dealer_gamma import SOURCE_URL as GEX_URL, parse_csv as parse_gex
