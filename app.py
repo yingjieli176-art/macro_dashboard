@@ -218,14 +218,14 @@ def _refresh_vix_market():
 
 @st.cache_resource(show_spinner=False, on_release=lambda worker: worker.close())
 def _start_vix_quote_updater():
-    return PeriodicWorker(_refresh_vix_market, 60, "vix-market-updater")
+    return PeriodicWorker(_refresh_vix_market, 7200, "vix-market-updater")
 
 
 if _vix_market is not None:
     _start_vix_quote_updater()
 
 
-@st.fragment(run_every=60, key="vix_latest_quote")
+@st.fragment(run_every=7200, key="vix_latest_quote")
 def render_latest_vix_quote():
     quote = _vix_market.read_quote() if _vix_market is not None else None
     if not quote:
@@ -236,7 +236,7 @@ def render_latest_vix_quote():
     st.markdown(f'**VIX（{label}）：{quote["value"]:.2f}**')
     st.caption(f'报价时间：{when.astimezone(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} 美东'
                f' / {when.astimezone(ZoneInfo("Asia/Shanghai")):%Y-%m-%d %H:%M:%S} 北京'
-               ' · Cboe延迟行情，非逐笔实时 · 每60秒检查更新')
+               ' · Cboe延迟行情，非逐笔实时 · 页面打开时每两小时检查更新')
 
 st.markdown("""
 <style>
@@ -1292,7 +1292,7 @@ def _load_market_quotes(refresh_key):
 
 def render_market_groups(defer_initial=False):
     now = time.time(); snapshot = st.session_state.get("_market_quotes_snapshot"); snapshot_time = st.session_state.get("_market_quotes_snapshot_time", 0)
-    if not defer_initial and (not isinstance(snapshot, dict) or now - snapshot_time >= 60):
+    if not defer_initial and (not isinstance(snapshot, dict) or not snapshot_time or now - snapshot_time >= 7200):
         refresh_key = (_quote_refresh_key(), st.session_state.get("_market_refresh_key", 0))
         snapshot = _load_market_quotes(refresh_key)
         st.session_state["_market_quotes_snapshot"] = snapshot; st.session_state["_market_quotes_snapshot_time"] = now
@@ -1314,7 +1314,7 @@ def render_market_groups(defer_initial=False):
 st.markdown('<div id="market-overview" class="section-anchor"></div><div class="section-kicker">MARKET OVERVIEW</div>', unsafe_allow_html=True)
 st.markdown('<div class="section-title">市场概览</div><div class="section-description">美股、港股与 A 股主要指数</div>', unsafe_allow_html=True)
 
-@st.fragment(run_every=60, key="market_overview")
+@st.fragment(run_every=7200, key="market_overview")
 def render_market_overview(defer_initial=False):
     if st.session_state.get("_market_overview_started"):
         defer_initial = False
@@ -3121,7 +3121,7 @@ def _macro_snapshot_revision():
     """Invalidate constructed figures when a repository snapshot is replaced."""
     folder = Path(__file__).resolve().parent / "data_snapshots"
     # Live-only daily feeds must refresh even without a snapshot commit.
-    revision = [("live_refresh", int(time.time() // 300))]
+    revision = [("live_refresh", int(time.time() // 7200))]
     # Include FRED's verified nested last-good cache when a scheduled
     # GitHub sync replaces observations, not only top-level market JSONs.
     for path in sorted(folder.rglob("*.json")):
@@ -3289,7 +3289,7 @@ def _build_macro_figures_parallel(on_complete=None, auxiliary_jobs=None, on_aux_
             for number in (*NUMERIC_CHART_IDS, "cross_asset_vol")}
 
 
-@st.fragment(run_every=60, key="japan_corridor_viewport")
+@st.fragment(run_every=7200, key="japan_corridor_viewport")
 def render_japan_corridor():
     st.markdown(f'<div class="section-title">{MACRO_DISPLAY_NUMBER["japan_corridor"]}. 日本利率走廊 · 隔夜资金监控</div>'
                 '<div class="section-description">补充存款利率（下沿参考） / 基本贷款利率（上沿参考） / TONA / Tokyo Repo 隔夜T+0 · 年化%</div>', unsafe_allow_html=True)
@@ -3322,7 +3322,7 @@ def _get_cdx_reference():
     return _ai_credit.merge_cdx_history(saved, live) if live else saved
 
 
-@st.fragment(run_every=60, key="nvidia_cds_viewport")
+@st.fragment(run_every=7200, key="nvidia_cds_viewport")
 def render_nvidia_cds():
     st.markdown(f'<div class="section-title">{MACRO_DISPLAY_NUMBER["nvidia_cds"]}. AI Credit · 公司CDS信用风险</div>'
                 '<div class="section-description">英伟达 NVIDIA 5Y · AMD、谷歌 Alphabet、微软 Microsoft、亚马逊 Amazon 5Y CDS（bp） / HY OAS（R1 · %） · IG OAS（R2 · %）</div>', unsafe_allow_html=True)
@@ -3370,7 +3370,7 @@ def render_nvidia_cds():
     st.markdown('<div class="chart-divider"></div>', unsafe_allow_html=True)
 
 
-@st.fragment(run_every=60, key="infrastructure_cds_viewport")
+@st.fragment(run_every=7200, key="infrastructure_cds_viewport")
 def render_infrastructure_cds():
     st.markdown(
         f'<div class="section-title">{MACRO_DISPLAY_NUMBER["infrastructure_cds"]}. 公司 5Y CDS · 信用利差</div>'
@@ -3433,7 +3433,7 @@ def _render_completed_macro_chart(number, figure):
 
 
 _auxiliary = {}
-if not st.session_state.get("_market_quotes_snapshot") or time.time()-st.session_state.get("_market_quotes_snapshot_time", 0) >= 60:
+if not st.session_state.get("_market_quotes_snapshot") or time.time()-st.session_state.get("_market_quotes_snapshot_time", 0) >= 7200:
     _market_key = (_quote_refresh_key(), st.session_state.get("_market_refresh_key", 0))
     _auxiliary["market"] = lambda: _fetch_quote_rows(MARKET_SYMBOLS.values(), _market_key)
 _rendered_quote_sections = set()
@@ -3492,7 +3492,7 @@ def _publish_late_dashboard_result(key, value):
     return True
 
 
-@st.fragment(run_every=3600, key="source_completion")
+@st.fragment(run_every=7200, key="source_completion")
 def _poll_source_completion():
     pending = st.session_state.get("_late_dashboard_jobs", {})
     ready = False
@@ -3516,7 +3516,7 @@ def _poll_source_completion():
 
 _poll_source_completion()
 
-@st.fragment(run_every=300, key="all_source_freshness")
+@st.fragment(run_every=7200, key="all_source_freshness")
 def _render_all_source_freshness(figures):
     revision = _macro_snapshot_revision()
     rows = []
