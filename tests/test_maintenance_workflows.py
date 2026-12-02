@@ -63,7 +63,7 @@ class WorkflowSafetyTests(unittest.TestCase):
         self.assertIn("types: [completed]", content)
         self.assertIn("github.event.workflow_run.head_branch == 'main'", content)
         self.assertIn("github.event.workflow_run.head_repository.full_name == github.repository", content)
-        self.assertIn('fromJSON(\'["schedule","workflow_dispatch"]\')', content)
+        self.assertIn('fromJSON(\'["schedule","workflow_dispatch","push"]\')', content)
         self.assertIn("ref: main", content)
         self.assertNotIn("ref: ${{ github.event.workflow_run", content)
         self.assertNotIn("actions/download-artifact", content)

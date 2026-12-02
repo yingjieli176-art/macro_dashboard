@@ -116,7 +116,7 @@ from macro_platform.market_history import completed_daily_closes
 # Keep startup-compatible with older data.py during Streamlit Cloud rolling
 # deployments: optional/newer market getters must never crash the whole page.
 import data as _market_data_module
-if not hasattr(_market_data_module, "PRIMARY_PUBLISHER_FEEDS"):
+if getattr(_market_data_module, "FRED_LIVE_SOURCE_VERSION", None) != 2:
     _market_data_module = importlib.reload(_market_data_module)
 try:
     from macro_platform import vix_market as _vix_market
@@ -167,7 +167,7 @@ if not getattr(_parameter_guide, "EXPLICIT_TREASURY_YIELD_LABELS", False):
     _parameter_guide = importlib.reload(_parameter_guide)
 from macro_platform import parameter_guide as _parameter_guide
 from macro_platform.parameter_guide import readable_display_text
-CHART_BUILD = "V1.7.12_equity_refresh"
+CHART_BUILD = "V1.7.13_source_freshness"
 PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "editable": False, "displaylogo": False, "responsive": True}
 WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"
@@ -1551,7 +1551,23 @@ def filter_range(data, date_range):
     return data.loc[dates >= start].copy()
 def chart_height(compact, normal): return compact if compact_mode else normal
 
-def get_fred_series(series_id): return _fred_series(series_id)
+def get_fred_series(series_id):
+    frame = _fred_series(series_id)
+    if series_id != "SP500" or _equity_drawdown is None:
+        return frame
+    # The risk chart and the standalone equity chart use the same completed
+    # close. Preserve FRED's older history while admitting newer price data.
+    closes = _equity_drawdown.load_current_equity_history("SPX")
+    if closes.empty:
+        return frame
+    if not frame.empty:
+        closes = closes.loc[closes.observation_date.gt(frame.observation_date.max())]
+    if closes.empty:
+        return frame
+    combined = pd.concat([frame, closes.rename(columns={"close": series_id})], ignore_index=True)
+    combined.attrs.update(frame.attrs)
+    return combined
+
 
 
 # === HK LIQUIDITY CHART 5 ===

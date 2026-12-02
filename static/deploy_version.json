@@ -1,5 +1,5 @@
 {
-  "release": "V1.7.12_equity_refresh",
+  "release": "V1.7.13_source_freshness",
   "repository": "yingjieli176-art/macro_dashboard",
   "branch": "main",
   "entrypoint": "app.py",

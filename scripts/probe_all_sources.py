@@ -141,14 +141,19 @@ def fred(symbol):
         import xml.etree.ElementTree as ET
         kind = "daily_treasury_real_yield_curve" if symbol.startswith("DFII") else "daily_treasury_yield_curve"
         url = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
-        raw = get(url,params={"data":kind,"field_tdr_date_value":datetime.now(timezone.utc).year}).text
-        ns={"a":"http://www.w3.org/2005/Atom","m":"http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"}
-        records=[]
-        for entry in ET.fromstring(raw).findall("a:entry",ns):
-            node=entry.find("a:content/m:properties",ns)
-            if node is not None:
-                records.append({child.tag.rsplit("}",1)[-1]:child.text for child in node})
-        return latest(pd.DataFrame(records),"NEW_DATE",TREASURY_FIELDS[symbol]),url
+        try:
+            raw = get(url,params={"data":kind,"field_tdr_date_value":datetime.now(timezone.utc).year}).text
+            ns={"a":"http://www.w3.org/2005/Atom","m":"http://schemas.microsoft.com/ado/2007/08/dataservices/metadata"}
+            records=[]
+            for entry in ET.fromstring(raw).findall("a:entry",ns):
+                node=entry.find("a:content/m:properties",ns)
+                if node is not None:
+                    records.append({child.tag.rsplit("}",1)[-1]:child.text for child in node})
+            return latest(pd.DataFrame(records),"NEW_DATE",TREASURY_FIELDS[symbol]),url
+        except (requests.RequestException, ET.ParseError, ValueError, KeyError):
+            # Verify the same Treasury observation through FRED when the
+            # publisher XML endpoint is unavailable.
+            pass
     if symbol in ("WALCL", "WRESBAL"):
         from scripts.sync_fred_verified_cache import _h41_current_frame
         frame = _h41_current_frame(get("https://www.federalreserve.gov/releases/h41/current/h41.htm").text, symbol)

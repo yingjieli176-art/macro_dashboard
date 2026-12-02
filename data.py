@@ -17,6 +17,8 @@ from macro_platform.tail_risk import completed_date
 
 from macro_platform.treasury_cash import parse_dts_tga_rows, read_verified_tga_snapshot
 
+FRED_LIVE_SOURCE_VERSION = 2
+
 PRIMARY_PUBLISHER_FEEDS = {
     "DGS3MO": "U.S. Treasury", "DGS2": "U.S. Treasury", "DGS10": "U.S. Treasury",
     "DGS30": "U.S. Treasury", "DFII5": "U.S. Treasury", "DFII10": "U.S. Treasury",
@@ -151,14 +153,27 @@ def _fetch_cboe_ovx(_series_id):
 
 def _fetch_original_publisher(series_id):
     from types import SimpleNamespace
-    from scripts.sync_fred_verified_cache import _fetch_primary
+    from scripts.sync_fred_verified_cache import _fetch_primary, _fetch_vix_yahoo
 
     # Use the same parser and publication calendar as scheduled collection.
     with request_budget(10):
-        observed = _fetch_primary(SimpleNamespace(get=http_get), series_id)
+        channel = SimpleNamespace(get=http_get)
+        try:
+            observed = _fetch_primary(channel, series_id)
+        except (requests.RequestException, OSError, ValueError, KeyError, TypeError):
+            if series_id != "VIXCLS":
+                raise
+            observed = _fetch_vix_yahoo(channel, series_id)
+        if series_id == "VIXCLS" and observed.date.max().date() < completed_date():
+            try:
+                alternate = _fetch_vix_yahoo(channel, series_id)
+                if alternate.date.max() > observed.date.max():
+                    observed = alternate
+            except (requests.RequestException, OSError, ValueError, KeyError, TypeError):
+                pass
     frame = _normalize_fred_frame(
         observed.rename(columns={"date": "observation_date", "value": series_id}), series_id)
-    frame.attrs.update({"source": PRIMARY_PUBLISHER_FEEDS[series_id],
+    frame.attrs.update({"source": observed.attrs.get("latest_source_url", PRIMARY_PUBLISHER_FEEDS[series_id]),
                         "is_stale": False, "is_fallback": False})
     return frame
 
