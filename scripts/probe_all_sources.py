@@ -569,7 +569,7 @@ def jobs():
         key = "date" if filename in ("jpy_market_daily.json", "copper_market_daily.json", "nikkei225_daily.json") else "observation_date"
         stored = snapshot(filename, key, field, symbol if filename == "hk_market_daily.json" else None) if filename else None
         add(symbol, charts, "daily", stored, lambda symbol=symbol, filename=filename, field=field: yahoo_with_snapshot(symbol, filename, field) if filename else yahoo(symbol))
-    add("^NDX", [3], "daily", None, lambda: yahoo("^NDX"))
+    add("^NDX", [1, 3], "daily", None, lambda: yahoo("^NDX"))
     for symbol in ("VIXEQ", "COR3M"):
         add(symbol, [9], "daily", snapshot(f"{symbol.lower()}_daily.json", "observation_date", "close"), lambda symbol=symbol: cboe(symbol))
     add("SKEW", [10], "daily", snapshot("skew_daily.json", "observation_date", "close"), lambda: cboe("SKEW"))

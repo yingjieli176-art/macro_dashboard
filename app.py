@@ -166,7 +166,7 @@ from macro_platform import parameter_guide as _parameter_guide
 if not getattr(_parameter_guide, "EXPLICIT_TREASURY_YIELD_LABELS", False):
     _parameter_guide = importlib.reload(_parameter_guide)
 from macro_platform.parameter_guide import readable_display_text
-CHART_BUILD = "V1.7.15_data_refresh"
+CHART_BUILD = "V1.7.16_ndx_policy"
 PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "editable": False, "displaylogo": False, "responsive": True}
 WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"
@@ -1590,6 +1590,10 @@ def build_fig1(date_range):
     except Exception:
         usage = pd.DataFrame(columns=["observation_date", "SRF_USAGE_BN"])
     sources["SRF_USAGE_BN"] = usage
+    try:
+        sources["NDX"] = _load_yahoo_histories(("^NDX",))["^NDX"]
+    except (requests.RequestException, KeyError, RuntimeError, ValueError):
+        sources["NDX"] = pd.DataFrame(columns=["observation_date", "close"])
     dates = filter_range(pd.concat(list(sources.values()), ignore_index=True), date_range)["observation_date"]
     fig = go.Figure()
     # IORB includes weekends; the other rates use business-day calendars.
@@ -1608,7 +1612,20 @@ def build_fig1(date_range):
     fig.update_layout(yaxis_title="Rate (%)", barmode="overlay", yaxis2=dict(
         title="SRF usage · USD bn", overlaying="y", side="right", showgrid=False,
         rangemode="tozero", zeroline=True, fixedrange=True))
-    return apply_chart_style(fig, chart_height(310, 420), date_range)
+    ndx = sources["NDX"].loc[sources["NDX"]["observation_date"].isin(dates)]
+    name = "NASDAQ-100 (R2)"
+    add_line(fig, ndx, "close", name, 2.4, yaxis="y3", unit=" pts")
+    if not ndx.empty:
+        fig.update_traces(line_color="#9333ea", hovertemplate="NASDAQ-100: %{y:,.2f} pts<extra></extra>",
+                          selector=dict(name=name))
+        fig.update_layout(xaxis_domain=[0, 0.87], yaxis2=dict(anchor="free", position=0.89),
+                          yaxis3=dict(title="R2 · NASDAQ-100 (pts)", overlaying="y", side="right",
+                                      anchor="free", position=0.99, showgrid=False, fixedrange=True,
+                                      tickformat=",.0f"))
+    fig = apply_chart_style(fig, chart_height(310, 420), date_range)
+    if not ndx.empty:
+        fig.update_layout(margin_r=130)
+    return fig
 
 def build_fig2(date_range):
     """Observed ten-year nominal, TIPS real yield and breakeven inflation.
@@ -2549,7 +2566,7 @@ def _render_standard_macro_chart(title, description, range_key, builder, sources
 def render_macro_chart_1(prebuilt_fig=None):
     _render_standard_macro_chart(
         '<div class="section-title">1. Fed Policy Rate, Money Market & SRF Usage</div>',
-        '<div class="section-description">IORB / ON RRP Rate / EFFR / SOFR / SRF Rate · 年化% · SRF 实际用量 (R1) · 十亿美元</div>',
+        '<div class="section-description">IORB / ON RRP Rate / EFFR / SOFR / SRF Rate · 年化% · SRF 实际用量 (R1) · 十亿美元 / NASDAQ-100 (R2) · 点</div>',
         "normal_corridor_range",
         build_fig1,
         [
@@ -2559,6 +2576,7 @@ def render_macro_chart_1(prebuilt_fig=None):
             ("SOFR (SOFR)", "https://fred.stlouisfed.org/series/SOFR"),
             ("SRF Rate (SRFTSYD)", "https://fred.stlouisfed.org/series/SRFTSYD"),
             ("NY Fed · SRF actual accepted amounts", "https://www.newyorkfed.org/markets/desk-operations/repo"),
+            ("NASDAQ-100 (^NDX)", "https://finance.yahoo.com/quote/%5ENDX/history/"),
         ],
         prebuilt_fig=prebuilt_fig,
     )

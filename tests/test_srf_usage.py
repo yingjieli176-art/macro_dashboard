@@ -82,11 +82,16 @@ class SrfUsageTests(unittest.TestCase):
         ns.update(get_iorb=lambda:rates("IORB"), get_rrp_rate=lambda:rates("RRPONTSYAWARD"),
             get_effr=lambda:rates("EFFR"), get_sofr=lambda:rates("SOFR"), get_fred_series=lambda name:rates(name),
             load_srf_usage=lambda:pd.DataFrame({"observation_date":pd.to_datetime(["2026-11-03", "2026-11-04"]), "SRF_USAGE_BN":[.005,0]}))
+        ns["_load_yahoo_histories"] = lambda _: {"^NDX": rates("close").assign(
+            observation_date=pd.to_datetime(["2026-11-05"]), close=25000.0)}
         fig = ns["build_fig1"]("1M")
-        self.assertEqual(len(fig.data), 6)
+        self.assertEqual(len(fig.data), 7)
         for adapter in (build_adaptive_echarts_option, build_safe_echarts_option):
             option = adapter(fig, "1M")
             usage = next(s for s in option["series"] if s["name"] == "SRF 实际用量 (R1)")
+            ndx = next(s for s in option["series"] if s["name"] == "NASDAQ-100 (R2)")
+            self.assertEqual(ndx["yAxisIndex"], 2)
+            self.assertEqual(ndx["data"][0][1], 25000.0)
             self.assertEqual(usage["type"], "bar")
             self.assertEqual(usage["yAxisIndex"], 1)
             self.assertEqual([p[1] for p in usage["data"]], [.005, 0])
