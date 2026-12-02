@@ -4,11 +4,14 @@ from __future__ import annotations
 import json
 import math
 from pathlib import Path
+from urllib.parse import quote
+
+import requests
 
 import pandas as pd
 
 from macro_platform.market_history import completed_daily_closes
-from macro_platform.request_runtime import observed_cache
+from macro_platform.request_runtime import http_get, observed_cache, request_budget
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / "data_snapshots/us_equity_daily.json"
 PRICE_BASIS = "split_adjusted_close_ex_dividends"
@@ -87,6 +90,44 @@ def load_equity_history(key):
         return frame
     except (OSError, KeyError, ValueError, TypeError, AttributeError):
         return empty
+
+
+@observed_cache(ttl=300)
+def _fetch_recent_equity(key, expected):
+    """Fetch daily closes using the same instrument and session checks as CI."""
+    best = pd.DataFrame(columns=["observation_date", "close"])
+    with request_budget(3):
+        for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
+            try:
+                symbol = quote(SERIES[key]["symbol"], safe="")
+                response = http_get(f"https://{host}/v8/finance/chart/{symbol}",
+                                    params={"range": "1mo", "interval": "1d", "includePrePost": "false"},
+                                    timeout=(1.5, 2.5))
+                response.raise_for_status()
+                rows = parse_yahoo_history(response.json(), key)
+                rows = rows.loc[rows.observation_date.le(expected) & rows.observation_date.dt.dayofweek.lt(5)]
+                if not rows.empty and (best.empty or rows.observation_date.max() > best.observation_date.max()):
+                    best = rows
+                if not best.empty and best.observation_date.max() >= expected:
+                    break
+            except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError):
+                continue
+    return best
+
+
+def load_current_equity_history(key):
+    saved = load_equity_history(key)
+    expected = pd.offsets.BDay().rollback(completed_us_date())
+    last = saved.observation_date.max()
+    if pd.notna(last) and last >= expected:
+        return saved
+    recent = _fetch_recent_equity(key, expected)
+    if saved.empty:
+        return recent
+    newer = recent.loc[recent.observation_date.gt(last)]
+    if newer.empty:
+        return saved
+    return pd.concat([saved, newer], ignore_index=True)
 
 
 def build_drawdown_figure(histories, years=5, series=None):

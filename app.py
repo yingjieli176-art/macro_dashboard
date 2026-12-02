@@ -54,6 +54,8 @@ from macro_platform.us_equity_risk import load_vixeq_snapshot
 import macro_platform.us_equity_risk as _us_equity_risk
 try:
     import macro_platform.equity_drawdown as _equity_drawdown
+    if not hasattr(_equity_drawdown, "load_current_equity_history"):
+        _equity_drawdown = importlib.reload(_equity_drawdown)
 except ImportError:
     _equity_drawdown = None
 try:
@@ -89,6 +91,8 @@ build_copper_tcrc_figure = _copper_module.build_copper_tcrc_figure
 from macro_platform.copper_tcrc import METHOD_URL as COPPER_TCRC_METHOD_URL
 from macro_platform import dashboard_layout as _dashboard_layout
 from macro_platform import us_index_cot as _us_index_cot
+if not hasattr(_us_index_cot, "load_current_positions"):
+    _us_index_cot = importlib.reload(_us_index_cot)
 if _dashboard_layout.CHART_NUMBERING != "display_us_index_cot_25":
     _dashboard_layout = importlib.reload(_dashboard_layout)
 from macro_platform.asia_rates import build_china_rates_figure, build_japan_rates_figure
@@ -161,8 +165,9 @@ from macro_platform import jpy_risk_reversal as _jpy_rr
 from macro_platform import parameter_guide as _parameter_guide
 if not getattr(_parameter_guide, "EXPLICIT_TREASURY_YIELD_LABELS", False):
     _parameter_guide = importlib.reload(_parameter_guide)
-from macro_platform.parameter_guide import CHART_PARAMETER_GUIDES, readable_display_text
-CHART_BUILD = "V1.7.11_legend_regular_weight"
+from macro_platform import parameter_guide as _parameter_guide
+from macro_platform.parameter_guide import readable_display_text
+CHART_BUILD = "V1.7.12_equity_refresh"
 PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "editable": False, "displaylogo": False, "responsive": True}
 WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"
@@ -1407,9 +1412,13 @@ def _cancel_search(key):
     st.session_state[f"{key}_open"] = False; st.session_state.pop(f"{key}_results", None)
 
 def add_sources(sources, chart_key):
+    guides = _parameter_guide.CHART_PARAMETER_GUIDES
+    if chart_key not in guides:
+        # Cloud may retain the previous module after deploying a new app.py.
+        guides = importlib.reload(_parameter_guide).CHART_PARAMETER_GUIDES
     notes = "".join(
         f"<div><b>{html.escape(readable_display_text(name))}</b> · {html.escape(readable_display_text(definition))}</div>"
-        for name, definition in CHART_PARAMETER_GUIDES[chart_key]
+        for name, definition in guides.get(chart_key, ())
     )
     st.markdown(f'<div class="chart-parameters">{notes}</div>', unsafe_allow_html=True)
     links = [f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(text)}</a>' for text, url in sources]
@@ -2761,7 +2770,7 @@ def _build_equity_drawdown():
         histories = {}
         for symbol in _equity_drawdown.SERIES:
             try:
-                histories[symbol] = _equity_drawdown.load_equity_history(symbol)
+                histories[symbol] = _equity_drawdown.load_current_equity_history(symbol)
             except Exception:
                 logging.exception("Equity drawdown history unavailable: %s", symbol)
         price_builder = getattr(_equity_drawdown, "build_price_figure", None)
@@ -2773,7 +2782,7 @@ def _build_equity_drawdown():
     return apply_chart_style(fig, chart_height(310, 420), "5Y")
 
 
-@st.fragment(key="equity_drawdown_viewport")
+@st.fragment(run_every=7200, key="equity_drawdown_viewport")
 def _render_equity_drawdown():
     st.markdown(f'<div class="section-title">{MACRO_DISPLAY_NUMBER["us_drawdown"]}. SPX / RSP · 价格走势与区间高点</div>', unsafe_allow_html=True)
     figure = _build_equity_drawdown()
@@ -2789,8 +2798,8 @@ def _render_equity_drawdown():
     st.markdown('<div class="chart-divider"></div>', unsafe_allow_html=True)
 
 
-def _build_us_index_cot():
-    figure = _us_index_cot.build_figure()
+def _build_us_index_cot(positions=None):
+    figure = _us_index_cot.build_figure(positions)
     return apply_chart_style(figure, chart_height(310, 420), "5Y")
 
 
@@ -2799,9 +2808,11 @@ def _render_us_index_cot():
     number = MACRO_DISPLAY_NUMBER["us_index_cot"]
     st.markdown(f'<div class="section-title">{number}. 美股股指期货 · 杠杆基金空头仓位</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-description">CFTC 周度 · 仅期货 · 空头合约张数</div>', unsafe_allow_html=True)
-    figure = _build_us_index_cot()
+    positions = _us_index_cot.load_current_positions()
+    figure = _build_us_index_cot(positions)
     _render_adaptive_macro_figure(figure, "us_index_cot", standard=True)
-    for symbol, rows in _us_index_cot.load_positions().items():
+    st.caption("日期为 CFTC 持仓统计日，按周发布。")
+    for symbol, rows in positions.items():
         if rows:
             latest = rows[-1]
             change = f'，较上期 {latest["short"] - rows[-2]["short"]:+,} 张' if len(rows) > 1 else ""
@@ -3563,7 +3574,7 @@ def _render_all_source_freshness(figures):
         "Japan holdings", lambda: _cached_macro_figure("japan_holdings", revision, CHART_BUILD))
     display_figures[MACRO_DISPLAY_NUMBER["japan_corridor"]] = _japan_corridor.build_corridor_figure("5Y")
     display_figures[MACRO_DISPLAY_NUMBER["us_drawdown"]] = _build_equity_drawdown()
-    display_figures[MACRO_DISPLAY_NUMBER["us_index_cot"]] = _build_us_index_cot()
+    display_figures[MACRO_DISPLAY_NUMBER["us_index_cot"]] = _build_us_index_cot(_us_index_cot.load_current_positions())
     display_figures[MACRO_DISPLAY_NUMBER["cn_drawdown"]] = _build_china_drawdown()
     display_figures[MACRO_DISPLAY_NUMBER["copper_tcrc"]] = build_copper_tcrc_figure("5Y")
     display_figures[MACRO_DISPLAY_NUMBER["nvidia_cds"]] = _ai_credit.build_cds_figure(

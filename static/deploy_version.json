@@ -1,5 +1,5 @@
 {
-  "release": "V1.7.11_legend_regular_weight",
+  "release": "V1.7.12_equity_refresh",
   "repository": "yingjieli176-art/macro_dashboard",
   "branch": "main",
   "entrypoint": "app.py",
@@ -55,7 +55,7 @@
     "newest_valid_yahoo_host_observations",
     "completed_cme_daily_sessions_and_conflict_safe_snapshot_publication",
     "official_cboe_vix_delayed_quote_with_observation_time",
-    "vix_quote_background_refresh_every_sixty_seconds",
+    "dashboard_refresh_every_two_hours",
     "confirmed_vix_close_complements_lagging_daily_csv",
     "distinct_vix_risk_series_colors_with_bold_solid_cor3m",
     "chart_instruction_and_observation_date_footers_removed",

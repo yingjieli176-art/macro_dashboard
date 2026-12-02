@@ -1,7 +1,12 @@
 """Observed CFTC leveraged-fund gross short positions in US index futures."""
-from datetime import date
+from datetime import date, timedelta
 import json
 from pathlib import Path
+
+import pandas as pd
+import requests
+
+from macro_platform.request_runtime import http_get, observed_cache, request_budget
 
 API_URL = "https://publicreporting.cftc.gov/resource/gpe5-46if.json"
 REPORT_URL = "https://www.cftc.gov/dea/futures/financial_lf.htm"
@@ -19,12 +24,10 @@ def load_positions():
         return {}
 
 
-def fetch_positions(symbol):
-    import requests
-
+def fetch_positions(symbol, get=requests.get):
     code = CONTRACTS[symbol]
     today = date.today()
-    response = requests.get(
+    response = get(
         API_URL,
         params={
             "$where": f"cftc_contract_market_code='{code}' AND report_date_as_yyyy_mm_dd >= '{today.year - 6}-01-01T00:00:00'",
@@ -49,10 +52,33 @@ def fetch_positions(symbol):
     return records
 
 
-def build_figure():
+@observed_cache(ttl=300)
+def _fetch_live_positions(symbol):
+    try:
+        with request_budget(3):
+            return pd.DataFrame(fetch_positions(symbol, get=http_get))
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        return pd.DataFrame()
+
+
+def load_current_positions():
+    saved = load_positions()
+    latest_possible = (date.today() - timedelta(days=7)).isoformat()
+    for symbol in CONTRACTS:
+        records = saved.get(symbol, [])
+        if records and records[-1]["observation_date"] > latest_possible:
+            continue
+        live = _fetch_live_positions(symbol)
+        if not live.empty:
+            last = records[-1]["observation_date"] if records else ""
+            saved[symbol] = records + live.loc[live.observation_date.gt(last)].to_dict("records")
+    return saved
+
+
+def build_figure(positions=None):
     import plotly.graph_objects as go
 
-    series = load_positions()
+    series = load_positions() if positions is None else positions
     figure = go.Figure()
     for symbol in CONTRACTS:
         rows = series.get(symbol, [])
