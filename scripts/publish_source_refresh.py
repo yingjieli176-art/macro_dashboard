@@ -39,6 +39,18 @@ def reconcile_report(root):
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
 
 
+def report_has_new_information(previous, current):
+    """Keep a daily audit record without publishing every identical probe."""
+    def comparable(report):
+        fields = ("id", "charts", "cadence", "repository_latest", "source_latest",
+                  "status", "verification_method")
+        return (report.get("chart_numbering"),
+                str(report.get("checked_at") or "")[:10],
+                [tuple(row.get(key) for key in fields)
+                 for row in sorted(report.get("sources", []), key=lambda row: row["id"])])
+    return comparable(previous) != comparable(current)
+
+
 def publish(root=ROOT, audit=reconcile_report):
     base = git(root, "rev-parse", "HEAD").stdout.decode().strip()
     names = git(root, "ls-files", "--modified", "--others", "--exclude-standard", "-z", "--", "data_snapshots/").stdout
@@ -63,6 +75,16 @@ def publish(root=ROOT, audit=reconcile_report):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(content)
         audit(root)
+        report = "data_snapshots/all_source_freshness.json"
+        previous_report = git(root, "show", "HEAD:" + report, check=False)
+        if previous_report.returncode == 0 and (root / report).is_file():
+            try:
+                previous = json.loads(previous_report.stdout)
+                current = json.loads((root / report).read_bytes())
+                if not report_has_new_information(previous, current):
+                    (root / report).write_bytes(previous_report.stdout)
+            except (ValueError, TypeError, KeyError):
+                pass
         staged = sorted(set(candidates) | ({"data_snapshots/all_source_freshness.json"}
                         if (root / "data_snapshots/all_source_freshness.json").is_file() else set()))
         if staged:

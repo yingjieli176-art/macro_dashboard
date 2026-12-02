@@ -166,7 +166,7 @@ from macro_platform import parameter_guide as _parameter_guide
 if not getattr(_parameter_guide, "EXPLICIT_TREASURY_YIELD_LABELS", False):
     _parameter_guide = importlib.reload(_parameter_guide)
 from macro_platform.parameter_guide import readable_display_text
-CHART_BUILD = "V1.7.14_stable_startup"
+CHART_BUILD = "V1.7.15_data_refresh"
 PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "editable": False, "displaylogo": False, "responsive": True}
 WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"
@@ -3173,6 +3173,8 @@ def _macro_snapshot_revision():
     # Include FRED's verified nested last-good cache when a scheduled
     # GitHub sync replaces observations, not only top-level market JSONs.
     for path in sorted(folder.rglob("*.json")):
+        if path.name == "all_source_freshness.json":
+            continue
         try:
             stat = path.stat()
         except OSError:
@@ -3506,6 +3508,7 @@ def _publish_quote_section(key, rows=None):
 for _section in ("market",):
     if _section not in _auxiliary:
         _publish_quote_section(_section)
+st.session_state["_source_watch_revision"] = _macro_snapshot_revision()
 with st.spinner("正在加载图表…"):
     macro_figures = _build_macro_figures_parallel(
         on_complete=_render_completed_macro_chart, auxiliary_jobs=_auxiliary,
@@ -3514,9 +3517,8 @@ for _section in ("market",):
     _publish_quote_section(_section)
 
 
-# Poll only completion/revision metadata; source fetching stays in bounded workers.
-# An app rerun is needed to replace timed-out fragment arguments with ready data.
-st.session_state["_source_watch_revision"] = _macro_snapshot_revision()
+# Compare with the revision captured before chart construction, including
+# observations published by background workers during the first render.
 
 
 def _publish_late_dashboard_result(key, value):

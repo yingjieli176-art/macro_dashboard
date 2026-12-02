@@ -1,5 +1,5 @@
 {
-  "release": "V1.7.14_stable_startup",
+  "release": "V1.7.15_data_refresh",
   "repository": "yingjieli176-art/macro_dashboard",
   "branch": "main",
   "entrypoint": "app.py",
