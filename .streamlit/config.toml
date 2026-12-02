@@ -1,2 +1,5 @@
 [server]
 enableStaticServing = true
+# Use a clean process for code releases. Snapshot refreshes read file revisions
+# directly, without unloading Python modules from running chart workers.
+fileWatcherType = "none"
