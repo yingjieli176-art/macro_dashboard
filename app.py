@@ -38,6 +38,7 @@ except ImportError:
     _linked_charts = None
 from macro_platform import chart_axes as _chart_axes
 from macro_platform import dealer_gamma as _dealer_gamma
+from macro_platform import weekly_gamma as _weekly_gamma
 from macro_platform import move_index as _move_index
 from macro_platform import cross_asset_volatility as _cross_asset_vol
 if not hasattr(_cross_asset_vol, "MINKABU_NEWS_URL"):
@@ -1927,15 +1928,13 @@ def build_fig10(date_range):
     add_line(fig, gex, "GEX_BN", _dealer_gamma.SERIES_NAME, 2.2, yaxis="y6", unit=" 十亿美元")
     fig.update_traces(line_color="#0f766e", connectgaps=False,
                       selector=dict(name=_dealer_gamma.SERIES_NAME))
-    from macro_platform import weekly_gamma
-
-    for symbol, weekly in weekly_gamma.load_weekly_snapshot().items():
+    for symbol, weekly in _weekly_gamma.load_weekly_snapshot().items():
         if weekly.empty:
             continue
-        name = weekly_gamma.SERIES[symbol]
+        name = _weekly_gamma.SERIES[symbol]
         add_line(fig, filter_range(weekly, date_range), "GEX_BN", name, 2.2,
                  yaxis="y6", unit=" 十亿美元")
-        fig.update_traces(line_color=weekly_gamma.COLORS[symbol], mode="lines+markers",
+        fig.update_traces(line_color=_weekly_gamma.COLORS[symbol], mode="lines+markers",
                           marker_size=4, selector=dict(name=name))
     fig.update_layout(
         yaxis_title="VIX / VIX3M / DSPX · pts",
@@ -2913,20 +2912,18 @@ def render_macro_chart_10(prebuilt_fig=None):
         "Chart 10", lambda: _cached_macro_figure(10, _macro_snapshot_revision(), CHART_BUILD),
     )
     _render_adaptive_macro_figure(base_fig, "vix_term_structure")
-    from macro_platform import weekly_gamma
-
     st.caption("全到期 SPX Net GEX 取自 SqueezeMetrics。周到期 SPX / NDX 取自 Massive，"
                "汇总观察日当天至同周周五到期的合约，按 Call 正、Put 负估算。"
                "R5 均为各自指数每变动 1 点对应的十亿美元敞口，两家模型可能不同。")
-    weekly_data = weekly_gamma.load_weekly_snapshot()
-    missing = [symbol for symbol in weekly_gamma.SERIES
+    weekly_data = _weekly_gamma.load_weekly_snapshot()
+    missing = [symbol for symbol in _weekly_gamma.SERIES
                if symbol not in weekly_data or weekly_data[symbol].empty]
     if missing:
         st.caption("暂无周到期 Net GEX 数据：" + "、".join(missing))
 
     add_sources([
         ("SqueezeMetrics · SPX GEX daily history", _dealer_gamma.SOURCE_URL),
-        ("Massive · GEX by expiration", weekly_gamma.SOURCE_DOC),
+        ("Massive · GEX by expiration", _weekly_gamma.SOURCE_DOC),
         ("FRED · VIX (VIXCLS)", "https://fred.stlouisfed.org/series/VIXCLS"),
         ("FRED · VIX3M / VXV (VXVCLS)", "https://fred.stlouisfed.org/series/VXVCLS"),
         ("Cboe · DSPX Official Daily History", "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/DSPX_History.csv"),

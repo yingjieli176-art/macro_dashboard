@@ -24,7 +24,7 @@ def aggregate_weekly(rows, last_session):
         session = date.fromisoformat(row["date"])
         expiry = date.fromisoformat(row["expiration_date"])
         friday = session + timedelta(days=4 - session.weekday())
-        if not session <= expiry <= friday or session > last_session:
+        if session.weekday() >= 5 or not session <= expiry <= friday or session > last_session:
             continue
         key = (session, expiry)
         if key in seen:
@@ -35,23 +35,40 @@ def aggregate_weekly(rows, last_session):
         if exposure is None or spot is None:
             incomplete.add(session)
             continue
-        if not math.isfinite(exposure) or not math.isfinite(spot) or spot <= 0:
+        if (not finite_number(exposure) or not finite_number(spot) or spot <= 0):
             raise ValueError("Invalid GEX exposure or index level")
-        totals[session] = totals.get(session, 0.0) + exposure / (spot * 0.01) / 1e9
+        total = totals.get(session, 0.0) + (exposure / 1e7) / spot
+        if not math.isfinite(total):
+            raise ValueError("Nonfinite weekly GEX")
+        totals[session] = total
+    if incomplete and (not totals or max(incomplete) >= max(totals)):
+        raise ValueError("Latest same-week observation is incomplete")
     return {day.isoformat(): value for day, value in sorted(totals.items())
             if day not in incomplete}
+
+
+def finite_number(value):
+    return type(value) in (int, float) and math.isfinite(value)
 
 
 def load_weekly_snapshot():
     try:
         snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
-        return {
-            symbol: pd.DataFrame(
-                ((pd.Timestamp(day), value) for day, value in snapshot.get(symbol, {}).items()
-                 if date.fromisoformat(day) <= completed_date() and math.isfinite(value)),
-                columns=["observation_date", "GEX_BN"],
-            ).sort_values("observation_date")
-            for symbol in SERIES
-        }
-    except (OSError, TypeError, ValueError):
+    except (OSError, ValueError):
         return {}
+    if not isinstance(snapshot, dict):
+        return {}
+    cutoff = completed_date()
+    data = {}
+    for symbol in SERIES:
+        history = snapshot.get(symbol, {})
+        if not isinstance(history, dict):
+            continue
+        try:
+            records = [(pd.Timestamp(day), value) for day, value in history.items()
+                       if date.fromisoformat(day) <= cutoff and finite_number(value)]
+            data[symbol] = pd.DataFrame(records, columns=["observation_date", "GEX_BN"]
+                                        ).sort_values("observation_date")
+        except (TypeError, ValueError, OverflowError):
+            continue
+    return data

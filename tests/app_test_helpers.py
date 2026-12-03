@@ -47,6 +47,7 @@ def builders():
     import plotly.graph_objects as go
     from macro_platform import dealer_gamma
     from macro_platform import move_index
+    from macro_platform import weekly_gamma
     from types import SimpleNamespace
     from macro_platform.chart_axes import RANGE_OFFSETS
     names = {'add_line', '_mark_missing_series', 'filter_range',
@@ -54,6 +55,8 @@ def builders():
     namespace = {'pd': pd, 'go': go, 'RANGE_OFFSETS': RANGE_OFFSETS,
         '_dealer_gamma': SimpleNamespace(SERIES_NAME=dealer_gamma.SERIES_NAME,
             load_gex_snapshot=lambda: pd.DataFrame(columns=['observation_date', 'GEX_BN'])),
+        '_weekly_gamma': SimpleNamespace(SERIES=weekly_gamma.SERIES, COLORS=weekly_gamma.COLORS,
+            load_weekly_snapshot=lambda: {}),
         '_move_index': SimpleNamespace(SERIES_NAME=move_index.SERIES_NAME,
             load_move_snapshot=lambda: pd.DataFrame(columns=['observation_date', 'MOVE'])),
         'load_correlation_snapshot': lambda symbol: frame([], symbol, []),
