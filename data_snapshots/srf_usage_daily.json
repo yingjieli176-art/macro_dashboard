@@ -6,7 +6,7 @@
   "observation_cadence": "daily",
   "aggregation": "Completed AM + PM regular standing repo accepted amounts, all three collateral types; excludes SVE, RRP and term repo",
   "incomplete_dates": [
-    "2026-12-02"
+    "2026-12-03"
   ],
   "records": [
     {
@@ -16337,7 +16337,20 @@
         "RP 120126 25",
         "RP 120126 26"
       ]
+    },
+    {
+      "observation_date": "2026-12-02",
+      "accepted_usd": 2604000000.0,
+      "treasury_usd": 2501000000.0,
+      "agency_usd": 1000000.0,
+      "mbs_usd": 102000000.0,
+      "morning_accepted_usd": 2600000000.0,
+      "afternoon_accepted_usd": 4000000.0,
+      "operation_ids": [
+        "RP 120226 25",
+        "RP 120226 26"
+      ]
     }
   ],
-  "retrieved_at": "2026-12-02T15:34:51.124059+00:00"
+  "retrieved_at": "2026-12-03T15:12:58.986716+00:00"
 }
