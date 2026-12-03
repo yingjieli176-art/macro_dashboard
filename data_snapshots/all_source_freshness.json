@@ -691,12 +691,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-01",
+      "repository_latest": "2026-12-02",
       "checked_at": "2026-12-02T17:02:24.134271+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-01",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/RSP?period1=0&period2=1796230944&interval=1d&includePrePost=false",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SI=F",
@@ -848,12 +848,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-01",
+      "repository_latest": "2026-12-02",
       "checked_at": "2026-12-02T17:02:24.134195+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-01",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=0&period2=1796230900&interval=1d&includePrePost=false",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SPX_GEX",
@@ -924,12 +924,12 @@
       "id": "TGA_DAILY",
       "charts": [],
       "cadence": "daily",
-      "repository_latest": "2026-11-30",
+      "repository_latest": "2026-12-01",
       "checked_at": "2026-12-02T17:02:25.423347+00:00",
       "verification_method": "live",
       "source_latest": "2026-11-30",
       "source_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "TOPIX",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 25.72,
   "shared_http_requests": 1,
   "shared_http_reuses": 0,
-  "repository_reconciled_at": "2026-12-03T05:02:11.015322+00:00"
+  "repository_reconciled_at": "2026-12-03T08:09:07.088382+00:00"
 }
