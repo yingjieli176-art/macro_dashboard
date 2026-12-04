@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T09:03:36.880107+00:00",
+  "updated_at": "2026-12-04T14:53:34.836822+00:00",
   "retention": "rolling 5 years plus one month buffer",
   "policy": "merge fresh observations into last-known-good history; never erase a usable series on fetch failure",
   "coverage_start": "2021-11-04",
@@ -14,7 +14,7 @@
       "record_count": 1251,
       "coverage_start": "2021-11-04",
       "coverage_end": "2026-12-04",
-      "last_successful_fetch": "2026-12-04T09:03:36.880107+00:00",
+      "last_successful_fetch": "2026-12-04T14:53:34.836822+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -5032,7 +5032,7 @@
       "record_count": 1251,
       "coverage_start": "2021-11-04",
       "coverage_end": "2026-12-04",
-      "last_successful_fetch": "2026-12-04T09:03:36.880107+00:00",
+      "last_successful_fetch": "2026-12-04T14:53:34.836822+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -10050,7 +10050,7 @@
       "record_count": 1251,
       "coverage_start": "2021-11-04",
       "coverage_end": "2026-12-04",
-      "last_successful_fetch": "2026-12-04T09:03:36.880107+00:00",
+      "last_successful_fetch": "2026-12-04T14:53:34.836822+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -15065,10 +15065,10 @@
       "unit": "points",
       "source": "Sina Finance via AKShare",
       "price_basis": "raw_close",
-      "record_count": 1250,
+      "record_count": 1251,
       "coverage_start": "2021-11-04",
-      "coverage_end": "2026-12-03",
-      "last_successful_fetch": "2026-12-04T09:03:36.880107+00:00",
+      "coverage_end": "2026-12-04",
+      "last_successful_fetch": "2026-12-04T14:53:34.836822+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -20071,6 +20071,10 @@
         {
           "observation_date": "2026-12-03",
           "close": 3517.81006
+        },
+        {
+          "observation_date": "2026-12-04",
+          "close": 3469.13989
         }
       ]
     }
