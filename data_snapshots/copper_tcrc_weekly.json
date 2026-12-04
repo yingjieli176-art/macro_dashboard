@@ -158,9 +158,15 @@
       "tc_usd_dmt": -222.5,
       "rc_cents_lb": -22.25,
       "source_url": "https://youse.mysteel.com/a/26112716/0DA4287F73F2AFBC.html"
+    },
+    {
+      "observation_date": "2026-12-04",
+      "tc_usd_dmt": -199.27,
+      "rc_cents_lb": -19.927,
+      "source_url": "https://youse.mysteel.com/a/26120417/081F5941F9F8C48D.html"
     }
   ],
-  "retrieved_at": "2026-12-04T02:34:40.800907+00:00",
+  "retrieved_at": "2026-12-04T09:48:49.857680+00:00",
   "historical_backfill": {
     "verified_on": "2026-11-06",
     "first_observation": "2026-05-08",
