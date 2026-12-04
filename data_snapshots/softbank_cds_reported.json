@@ -4,10 +4,34 @@
   "unit": "bp",
   "records": [
     {
+      "observation_date": "2026-03-05",
+      "spread_bps": 355,
+      "source_url": "https://news.bloomberglaw.com/private-equity/softbank-group-cds-rises-to-near-year-high-on-s-p-outlook-cut",
+      "observation_note": "Bloomberg · 约 355 bp（报道时点）"
+    },
+    {
+      "observation_date": "2026-09-16",
+      "spread_bps": 383.2,
+      "source_url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/softbank-cds-hovers-near-3-year-high-on-openai-funding-concerns/articleshow/134280695.cms",
+      "observation_note": "Bloomberg / CMA · 约 383.2 bp（指示报价）"
+    },
+    {
       "observation_date": "2026-10-20",
       "spread_bps": 432,
       "source_url": "https://ca.finance.yahoo.com/news/softbank-group-credit-risk-hits-020712497.html/",
       "observation_note": "Bloomberg · 公开时点报价（非日收盘）"
+    },
+    {
+      "observation_date": "2026-11-06",
+      "spread_bps": 457.5,
+      "source_url": "https://www.marketscreener.com/news/softbank-credit-risk-jumps-to-4-year-high-as-ai-fears-roil-market-ce785fdddf8bf222",
+      "observation_note": "Reuters / Markit · 06:53 UTC 报价（非日收盘）"
+    },
+    {
+      "observation_date": "2026-11-25",
+      "spread_bps": 501,
+      "source_url": "https://www.investing.com/news/stock-market-news/ai-credit-default-swap-spreads-widen-on-unease-over-cash-flow-5049729",
+      "observation_note": "Reuters / Markit · 公开时点报价（非日收盘）"
     },
     {
       "observation_date": "2026-11-26",
