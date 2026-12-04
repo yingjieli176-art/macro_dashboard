@@ -11,7 +11,7 @@ from macro_platform.tail_risk import completed_date
 SOURCE_URL = "https://squeezemetrics.com/monitor/static/DIX.csv"
 PAGE_URL = "https://squeezemetrics.com/monitor/dix"
 SNAPSHOT = Path(__file__).resolve().parents[1] / "data_snapshots/spx_gex_daily.json"
-SERIES_NAME = "GEX 做市商伽马（十亿美元，R5）"
+SERIES_NAME = "GEX 做市商伽马 · 全到期 SPX Net GEX（R5）"
 IDENTITY = {"symbol": "SPX_GEX", "source": "SqueezeMetrics", "unit": "USD per SPX point",
             "methodology": "Published SPX dollar GEX; display divides by 1e9"}
 

@@ -38,6 +38,7 @@ except ImportError:
     _linked_charts = None
 from macro_platform import chart_axes as _chart_axes
 from macro_platform import dealer_gamma as _dealer_gamma
+from macro_platform import weekly_gamma as _weekly_gamma
 from macro_platform import move_index as _move_index
 from macro_platform import cross_asset_volatility as _cross_asset_vol
 if not hasattr(_cross_asset_vol, "MINKABU_NEWS_URL"):
@@ -1944,6 +1945,14 @@ def build_fig10(date_range):
     add_line(fig, gex, "GEX_BN", _dealer_gamma.SERIES_NAME, 2.2, yaxis="y6", unit=" 十亿美元")
     fig.update_traces(line_color="#0f766e", connectgaps=False,
                       selector=dict(name=_dealer_gamma.SERIES_NAME))
+    for symbol, weekly in _weekly_gamma.load_weekly_snapshot().items():
+        if weekly.empty:
+            continue
+        name = _weekly_gamma.SERIES[symbol]
+        add_line(fig, filter_range(weekly, date_range), "GEX_BN", name, 2.2,
+                 yaxis="y6", unit=" 十亿美元")
+        fig.update_traces(line_color=_weekly_gamma.COLORS[symbol], mode="lines+markers",
+                          marker_size=4, selector=dict(name=name))
     fig.update_layout(
         yaxis_title="VIX / VIX3M / DSPX · pts",
         yaxis2=dict(title="R1 · Ratios · x", overlaying="y", side="right", anchor="free",
@@ -2915,17 +2924,25 @@ def render_macro_chart_9(prebuilt_fig=None):
 def render_macro_chart_10(prebuilt_fig=None):
     st.markdown(
         f'<div class="section-title">{MACRO_DISPLAY_NUMBER[10]}. VIX & VIX3M Term Structure</div>'
-        '<div class="section-description">VIX（30天≈1M） · VIX3M（VXV，约3个月） · DSPX（标普500离散度） · VIX/VXV · 9D/30D · SPX P/C 63日均（独立 R6） · SKEW 5日均 (R2) · VVIX (R3) · VVIX/VIX (R4) · GEX 做市商伽马（十亿美元，R5）</div>',
+        '<div class="section-description">VIX（30天≈1M） · VIX3M（VXV，约3个月） · DSPX（标普500离散度） · VIX/VXV · 9D/30D · SPX P/C 63日均（独立 R6） · SKEW 5日均 (R2) · VVIX (R3) · VVIX/VIX (R4) · 全到期 SPX / 周到期 SPX / 周到期 NDX Net GEX（R5）</div>',
         unsafe_allow_html=True,
     )
     base_fig = prebuilt_fig if prebuilt_fig is not None else _safe_macro_build(
         "Chart 10", lambda: _cached_macro_figure(10, _macro_snapshot_revision(), CHART_BUILD),
     )
     _render_adaptive_macro_figure(base_fig, "vix_term_structure")
-    st.caption("GEX为SqueezeMetrics发布的SPX做市商伽马模型估计，按原始美元值÷10亿显示。"
-               "来源口径对应SPX每变动1点的对冲敞口变化；日期为交易日，日度自动更新。")
+    st.caption("全到期 SPX Net GEX 取自 SqueezeMetrics。周到期 SPX / NDX 取自 Massive，"
+               "汇总观察日当天至同周周五到期的合约，按 Call 正、Put 负估算。"
+               "R5 均为各自指数每变动 1 点对应的十亿美元敞口，两家模型可能不同。")
+    weekly_data = _weekly_gamma.load_weekly_snapshot()
+    missing = [symbol for symbol in _weekly_gamma.SERIES
+               if symbol not in weekly_data or weekly_data[symbol].empty]
+    if missing:
+        st.caption("暂无周到期 Net GEX 数据：" + "、".join(missing))
+
     add_sources([
         ("SqueezeMetrics · SPX GEX daily history", _dealer_gamma.SOURCE_URL),
+        ("Massive · GEX by expiration", _weekly_gamma.SOURCE_DOC),
         ("FRED · VIX (VIXCLS)", "https://fred.stlouisfed.org/series/VIXCLS"),
         ("FRED · VIX3M / VXV (VXVCLS)", "https://fred.stlouisfed.org/series/VXVCLS"),
         ("Cboe · DSPX Official Daily History", "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/DSPX_History.csv"),
