@@ -43,13 +43,16 @@ CREDIT_SERIES = {
     "sn_microsoft": ("Microsoft 5Y（微软）", "#d97706"),
     "sn_amazon": ("Amazon 5Y（亚马逊）", "#c02675"),
 }
+SOFTBANK_KEY = "sn_softbank"
+SOFTBANK_SNAPSHOT = SNAPSHOT.with_name("softbank_cds_reported.json")
 INFRASTRUCTURE_SERIES = {
     "sn_oracle": ("Oracle 5Y（甲骨文）", "#5070dd"),
     "sn_broadcom": ("Broadcom 5Y（博通）", "#0f766e"),
     "sn_coreweave": ("CoreWeave 5Y（预付款推算）", "#dc2626"),
     spacex_cds.KEY: ("SpaceX 5Y", "#9333ea"),
+    SOFTBANK_KEY: ("SoftBank Group 5Y（软银集团 · 报价点）", "#b45309"),
 }
-SERIES = {**CREDIT_SERIES, **{key: value for key, value in INFRASTRUCTURE_SERIES.items() if key != spacex_cds.KEY}}
+SERIES = {**CREDIT_SERIES, **{key: value for key, value in INFRASTRUCTURE_SERIES.items() if key not in (spacex_cds.KEY, SOFTBANK_KEY)}}
 
 
 def checked_day(value, today=None):
@@ -273,7 +276,34 @@ def load_infrastructure_cds():
             "source_asof": spacex["source_asof"],
             "quote_basis": "dtcc_reported_spread",
         }
+    softbank = load_softbank_quotes()
+    if softbank:
+        payload.setdefault("series", {})[SOFTBANK_KEY] = {
+            "records": softbank,
+            "source_asof": softbank[-1]["observation_date"],
+            "quote_basis": "reported_spot_quote",
+        }
     return payload
+
+
+def load_softbank_quotes(path=None):
+    """Load dated SoftBank Group quotes published with explicit five-year spreads."""
+    try:
+        data = json.loads(Path(path or SOFTBANK_SNAPSHOT).read_text(encoding="utf-8"))
+        if (data["issuer"], data["tenor"], data["unit"]) != ("SoftBank Group Corp.", "5Y", "bp"):
+            return []
+        records = data["records"]
+        dates = [checked_day(row["observation_date"]) for row in records]
+        if dates != sorted(set(dates)):
+            return []
+        for row in records:
+            spread = row["spread_bps"]
+            if (isinstance(spread, bool) or not math.isfinite(spread) or spread <= 0
+                    or not row["source_url"].startswith("https://") or not row["observation_note"]):
+                return []
+        return records
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return []
 
 
 def cds_summary(payload=None, *, nvidia_1y=None, series=CREDIT_SERIES, include_nvidia_1y=True):
@@ -285,17 +315,19 @@ def cds_summary(payload=None, *, nvidia_1y=None, series=CREDIT_SERIES, include_n
         reference = nvidia_issuer_reference(payload) if key == "sn_nvidia" else None
         last = reference or (points[-1] if points else {})
         first = points[0] if points else {}
-        calendar = None if key == spacex_cds.KEY else payload.get("source_calendar_count") or max(
+        calendar = None if key in (spacex_cds.KEY, SOFTBANK_KEY) else payload.get("source_calendar_count") or max(
             (len(n.get("records", [])) for n in payload.get("series", {}).values()), default=0)
         asof = node.get("source_asof", payload.get("source_asof"))
         lag = ((date.fromisoformat(asof) - date.fromisoformat(last["observation_date"])).days
                if last and asof and reference is None else None)
-        status = ("发行人页面成交参考" if reference else
+        status = ("公开报道时点报价" if points and key == SOFTBANK_KEY else
+                  "发行人页面成交参考" if reference else
                   "公开源未提供5Y CDS" if node.get("availability") == "not_published" else
                   "未取得可计价观测" if not points else
                   "最新观测落后源截止日" if lag else "与源截止日一致")
         basis = {"upfront_implied": "预付款推算利差（源站）",
-                 "dtcc_reported_spread": "DTCC 直接报告利差的日中位数"}
+                 "dtcc_reported_spread": "DTCC 直接报告利差的日中位数",
+                 "reported_spot_quote": "公开报道的 5Y 时点报价"}
         rows.append({"公司 / 指数": label, "最新CDS（bp）": last.get("spread_bps"),
                      "实际观测日": last.get("observation_date", "缺失"), "观测数": len(points),
                      "首个观测日": first.get("observation_date", "缺失"),
@@ -338,12 +370,13 @@ def build_cds_figure(date_range="5Y", payload=None, *, hy_oas=None, ig_oas=None,
             continue
         notes = {row["observation_date"]: row["observation_note"]
                  for row in records if row.get("observation_note")}
+        reported_points = node.get("quote_basis") == "reported_spot_quote"
         fig.add_trace(go.Scatter(
             x=[row["observation_date"] for row in records],
             y=[row["spread_bps"] if row["spread_bps"] is not None else float("nan") for row in records],
-            mode="lines+markers", name=label, connectgaps=False,
-            line=dict(color=color, width=2.1, dash="dash" if node.get("quote_basis") == "upfront_implied" else "solid"),
-            marker=dict(size=3.5),
+            mode="markers" if reported_points else "lines+markers", name=label, connectgaps=False,
+            line=dict(color=color, width=0 if reported_points else 2.1, dash="dash" if node.get("quote_basis") == "upfront_implied" else "solid"),
+            marker=dict(size=7, color=color) if reported_points else dict(size=3.5),
             meta={"observation_notes": notes} if notes else None,
             customdata=[notes.get(row["observation_date"], "") for row in records] if notes else None,
             hovertemplate=label + ": %{y:.2f} bp" + ("<br>%{customdata}" if notes else "") + "<extra></extra>",

@@ -1,0 +1,19 @@
+{
+  "issuer": "SoftBank Group Corp.",
+  "tenor": "5Y",
+  "unit": "bp",
+  "records": [
+    {
+      "observation_date": "2026-10-20",
+      "spread_bps": 432,
+      "source_url": "https://ca.finance.yahoo.com/news/softbank-group-credit-risk-hits-020712497.html/",
+      "observation_note": "Bloomberg · 公开时点报价（非日收盘）"
+    },
+    {
+      "observation_date": "2026-11-26",
+      "spread_bps": 534.6,
+      "source_url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/investors-see-rising-risk-of-softbank-default-as-pressure-grows-on-ai-bets/articleshow/136183977.cms",
+      "observation_note": "Reuters · 公开时点报价（非日收盘）"
+    }
+  ]
+}
