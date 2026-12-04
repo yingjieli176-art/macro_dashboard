@@ -84,5 +84,14 @@ def completed_daily_closes(node, now=None):
     frame = pd.DataFrame({"observation_date": local_dates, "close": pd.to_numeric(values, errors="coerce")})
     valid = frame["close"].map(lambda value: pd.notna(value) and math.isfinite(float(value)) and value > 0)
     frame = frame.loc[completed & valid].dropna(subset=["observation_date"])
+    if instrument == "CRYPTOCURRENCY" and meta.get("symbol") in ("BTC-USD", "ETH-USD"):
+        from macro_platform.crypto_closes import load_closes
+
+        closes = load_closes().get(meta["symbol"], {})
+        if closes:
+            fallback = pd.DataFrame({"observation_date": pd.to_datetime(list(closes)),
+                                     "close": list(closes.values())})
+            fallback = fallback.loc[fallback.observation_date.lt(today)]
+            frame = pd.concat([fallback, frame], ignore_index=True).drop_duplicates("observation_date", keep="last")
     return frame.sort_values("observation_date").drop_duplicates("observation_date", keep="last").reset_index(drop=True)
 

@@ -1,4 +1,4 @@
-name: Refresh CFTC yen speculative positions
+name: Refresh CFTC yen and US index positions
 on:
   schedule:
     - cron: '15 22 * * *'
@@ -8,6 +8,8 @@ on:
     paths:
       - macro_platform/cftc_yen.py
       - scripts/update_cftc_yen.py
+      - macro_platform/us_index_cot.py
+      - scripts/update_us_index_cot.py
       - .github/workflows/update-cftc-yen.yml
 permissions:
   contents: write
@@ -27,14 +29,18 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install pandas requests streamlit==1.64.0
       - run: python scripts/update_cftc_yen.py
+      - name: Refresh ES and NQ leveraged-fund positions
+        if: ${{ !cancelled() }}
+        run: python scripts/update_us_index_cot.py
       - name: Commit verified CFTC weekly observations
+        if: ${{ !cancelled() }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data_snapshots/cftc_jpy_weekly.json
+          git add data_snapshots/cftc_jpy_weekly.json data_snapshots/us_index_cot_weekly.json
           if git diff --cached --quiet; then
-            echo 'CFTC yen observations unchanged'
+            echo 'CFTC observations unchanged'
             exit 0
           fi
-          git commit -m 'data: refresh CFTC yen noncommercial positions'
+          git commit -m 'data: refresh CFTC yen and US index positions'
           bash scripts/push_snapshot.sh
