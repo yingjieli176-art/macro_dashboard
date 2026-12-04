@@ -6,7 +6,7 @@
   "date_basis": "as-of position date, not release date",
   "formula": "noncommercial_long - noncommercial_short",
   "frequency": "weekly",
-  "fetched_at": "2026-12-01T00:28:54.575414+00:00",
+  "fetched_at": "2026-12-04T21:01:08.875126+00:00",
   "records": [
     {
       "observation_date": "2020-01-07",
@@ -2527,6 +2527,13 @@
       "noncommercial_short": 132906,
       "net_contracts": 139718,
       "open_interest": 477275
+    },
+    {
+      "observation_date": "2026-12-01",
+      "noncommercial_long": 230603,
+      "noncommercial_short": 139988,
+      "net_contracts": 90615,
+      "open_interest": 458509
     }
   ]
 }
