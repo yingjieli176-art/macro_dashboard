@@ -1,0 +1,36 @@
+name: Refresh EIA US refinery and diesel crack data
+on:
+  schedule:
+    - cron: '28 16,19,23 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - macro_platform/us_refining.py
+      - .github/workflows/update-us-refining.yml
+permissions:
+  contents: write
+concurrency:
+  group: eia-refining-snapshot
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m macro_platform.us_refining
+      - name: Publish EIA observations
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data_snapshots/us_refining.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: refresh US refinery utilization and diesel crack'
+          bash scripts/push_snapshot.sh

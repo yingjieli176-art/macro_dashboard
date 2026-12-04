@@ -8,6 +8,7 @@ import plotly.graph_objects as go
 
 from macro_platform.chart_axes import RANGE_OFFSETS, apply_time_axis
 from macro_platform.copper_tcrc import load_tcrc_snapshot
+from macro_platform.us_refining import load_snapshot as load_refining_snapshot
 
 TCRC_STANDALONE = True
 
@@ -304,7 +305,7 @@ def build_copper_flow_spread_figure(date_range: str) -> go.Figure:
 
 
 def build_copper_tcrc_figure(date_range: str) -> go.Figure:
-    """Plot actual spot processing-charge fixings in their original units."""
+    """Compare copper processing charges with published US refinery and diesel data."""
     fig = go.Figure()
     # Join the actual dated fixings visually, without creating observations
     # for the dates between them. The markers identify the available quotes.
@@ -318,20 +319,46 @@ def build_copper_tcrc_figure(date_range: str) -> go.Figure:
             continue
         fig.add_trace(go.Scatter(
             x=charges["observation_date"], y=charges[field], name=name,
-            yaxis=axis, mode="lines+markers", line=dict(width=2.6, color=color, dash=dash),
+            yaxis=axis, mode="lines+markers", line=dict(width=2.6, color=color, dash=dash, shape="hv"),
             marker=dict(size=5), connectgaps=False,
             meta={"observation_cadence": "weekly"},
             hovertemplate=name + ": %{y:.3f} " + unit + "<extra></extra>"))
 
+    refining = load_refining_snapshot()
+    for key, name, axis, unit, color, cadence, note in (
+        ("utilization", "美国炼厂开工率（EIA 周度）", "y3", "%", "#1d4ed8", "weekly", "EIA 全国炼厂产能利用率 · 周末日期"),
+        ("diesel_crack", "柴油裂解价差（纽约港 ULSD−WTI）", "y4", "USD/bbl", "#b45309", "daily", "EIA 同日现货：纽约港 ULSD × 42 − 库欣 WTI"),
+    ):
+        values = pd.DataFrame(refining.get(key, []), columns=["observation_date", "value"])
+        if values.empty:
+            _add_missing(fig, name)
+            continue
+        values["observation_date"] = pd.to_datetime(values["observation_date"])
+        values = _slice(values, date_range)
+        weekly = cadence == "weekly"
+        fig.add_trace(go.Scatter(
+            x=values["observation_date"], y=values["value"], name=name, yaxis=axis,
+            mode="lines+markers" if weekly else "lines", marker=dict(size=4),
+            line=dict(color=color, width=2.2, shape="hv" if weekly else "linear"),
+            connectgaps=False, meta={"observation_cadence": cadence},
+            hovertemplate=name + ": %{y:.2f} " + unit + "<br>" + note + "<extra></extra>",
+        ))
+
     fig = apply_time_axis(fig, date_range)
     fig.update_layout(
         height=465, paper_bgcolor="white", plot_bgcolor="white",
-        margin=dict(l=75, r=85, t=70, b=38), hovermode="x unified",
+        margin=dict(l=75, r=175, t=70, b=38), hovermode="x unified",
         legend=dict(orientation="h", y=1.08, x=0.01),
         yaxis=dict(title="TC · USD/dmt", fixedrange=True, zeroline=False,
                    showgrid=True, gridcolor="#e5e7eb", tickformat=".2f"),
-        yaxis2=dict(title="RC · US cents/lb", overlaying="y", side="right",
+        xaxis_domain=[0, 0.75],
+        yaxis2=dict(title="RC · US cents/lb", overlaying="y", side="right", anchor="free", position=0.77,
                     fixedrange=True, zeroline=False, showgrid=False, tickformat=".3f"),
+        yaxis3=dict(title="美国炼厂开工率 · %", overlaying="y", side="right", anchor="free", position=0.88,
+                    fixedrange=True, zeroline=False, showgrid=False, tickformat=".1f"),
+        yaxis4=dict(title="柴油裂解 · USD/bbl", overlaying="y", side="right", anchor="free", position=0.99,
+                    fixedrange=True, zeroline=False, showgrid=False, tickformat=".1f"),
+        meta={**(fig.layout.meta or {}), "preserve_axis_titles": ["y2", "y3", "y4"]},
     )
     return fig
 
