@@ -28,8 +28,8 @@ class ThirtyYearTreasuryTests(unittest.TestCase):
         self.ns = load_builder()
         self.dates = pd.to_datetime(["2024-10-01", "2026-09-30", "2026-10-01", "2026-10-28"])
         self.frames = {}
-        self.ndx = pd.DataFrame(columns=["observation_date", "close"])
-        self.ns["_load_yahoo_histories"] = lambda symbols: {"^NDX": self.ndx}
+        self.ndx = pd.DataFrame(columns=["observation_date", "NASDAQ100"])
+        self.ns["get_fred_series"] = lambda series_id: self.ndx if series_id == "NASDAQ100" else self.frames[series_id]
         for symbol, values in {"DGS3MO": [4., 4., 4., 4.],
                                "DGS2": [4.2, 4.2, 4.2, 4.2],
                                "DGS10": [4.5, 4.6, 4.7, 4.8],
@@ -89,7 +89,7 @@ class ThirtyYearTreasuryTests(unittest.TestCase):
     def test_nasdaq_uses_original_closes_and_its_own_axis(self):
         dates = self.dates[[0, 2, 3]]
         prices = [19925.11, 24537.45, 25870.82]
-        self.ndx = pd.DataFrame({"observation_date": dates, "close": prices})
+        self.ndx = pd.DataFrame({"observation_date": dates, "NASDAQ100": prices})
         fig = self.ns["build_fig3"]("5Y")
         for period in RANGE_OFFSETS:
             option = build_adaptive_echarts_option(fig, period)

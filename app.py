@@ -1696,9 +1696,9 @@ def build_fig3(date_range):
                     zerolinecolor="#9ca3af", fixedrange=True, automargin=False,
                     tickfont=dict(size=9), ticks="outside", ticklen=3),
     )
-    ndx = filter_range(_load_yahoo_histories(("^NDX",))["^NDX"], date_range)
+    ndx = filter_range(get_fred_series("NASDAQ100"), date_range)
     name = "NASDAQ-100 (R2)"
-    add_line(fig, ndx, "close", name, 2.4, yaxis="y3", unit=" pts")
+    add_line(fig, ndx, "NASDAQ100", name, 2.4, yaxis="y3", unit=" pts")
     fig.update_traces(line_color="#9333ea", hovertemplate="NASDAQ-100: %{y:,.2f} pts<extra></extra>",
                       selector=dict(name=name))
     if not ndx.empty:
@@ -2610,7 +2610,8 @@ def render_macro_chart_3(prebuilt_fig=None):
             ("美国2年期国债收益率（DGS2）", "https://fred.stlouisfed.org/series/DGS2"),
             ("10年期名义收益率（DGS10）", "https://fred.stlouisfed.org/series/DGS10"),
             ("美国30年期国债收益率（DGS30）", "https://fred.stlouisfed.org/series/DGS30"),
-            ("NASDAQ-100 (^NDX)", "https://finance.yahoo.com/quote/%5ENDX/history/"),
+            ("美国财政部每日收益率曲线", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates"),
+            ("NASDAQ-100（FRED 日收盘）", "https://fred.stlouisfed.org/series/NASDAQ100"),
         ],
         prebuilt_fig=prebuilt_fig,
     )

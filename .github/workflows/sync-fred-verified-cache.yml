@@ -5,6 +5,8 @@ on:
     # NY Fed publishes SOFR at 08:00 and EFFR at 09:00 New York time.
     # Cover both DST offsets and retry after publication on US weekdays.
     - cron: '19 13-16 * * 1-5'
+    # Check both UTC offsets for the US close and retry as feeds publish.
+    - cron: '39 20-23 * * 1-5'
   workflow_dispatch:
   push:
     branches: [main]
@@ -83,7 +85,7 @@ jobs:
           python - <<'PY'
           from scripts.sync_fred_verified_cache import snapshot_health
           active = ("IORB", "EFFR", "SOFR", "RRPONTSYAWARD", "SRFTSYD", "DGS3MO", "DGS2", "DGS10", "DGS30",
-                    "DFII5", "DFII10", "T10YIE", "WALCL", "WRESBAL", "RRPONTSYD", "VIXCLS", "VXVCLS", "SP500")
+                    "DFII5", "DFII10", "T10YIE", "WALCL", "WRESBAL", "RRPONTSYD", "VIXCLS", "VXVCLS", "SP500", "NASDAQ100")
           reports = [snapshot_health(s) for s in active]
           for report in reports:
               print(report)
