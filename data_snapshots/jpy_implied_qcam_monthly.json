@@ -479,10 +479,18 @@
       "source_url": "https://q-cam.com/wp-content/uploads/2026/11/QCAM-MONTHLY-November-2026.pdf",
       "source_page": 9,
       "source_sha256": "d3e020e1a92b661433527be511162a3b7d0e4ba88dd1fbe88bedb153ada912ab"
+    },
+    {
+      "observation_date": "2026-12-01",
+      "value": 7.52,
+      "issue_month": "2026-12",
+      "source_url": "https://q-cam.com/wp-content/uploads/2026/12/QCAM-MONTHLY-December-2026.pdf",
+      "source_page": 9,
+      "source_sha256": "f218609a6d36094d0de3a7923ae10c6480cdebb657a3eeea71039617dde849f7"
     }
   ],
   "coverage_start": "2022-01-05",
-  "coverage_end": "2026-11-04",
-  "record_count": 59,
-  "updated_at": "2026-11-16T09:38:45.955205+00:00"
+  "coverage_end": "2026-12-01",
+  "record_count": 60,
+  "updated_at": "2026-12-04T00:45:19.732447+00:00"
 }
