@@ -3,10 +3,10 @@
   "source": "Cboe Global Indices",
   "source_url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/DSPX_History.csv",
   "unit": "index points",
-  "updated_at": "2026-12-04T05:59:38.584928+00:00",
+  "updated_at": "2026-12-05T02:47:18.031325+00:00",
   "coverage_start": "2021-12-06",
-  "coverage_end": "2026-12-03",
-  "record_count": 1254,
+  "coverage_end": "2026-12-04",
+  "record_count": 1255,
   "records": [
     {
       "observation_date": "2021-12-06",
@@ -5023,6 +5023,10 @@
     {
       "observation_date": "2026-12-03",
       "close": 39.01
+    },
+    {
+      "observation_date": "2026-12-04",
+      "close": 40.19
     }
   ]
 }
