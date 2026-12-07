@@ -337,7 +337,7 @@ def cds_summary(payload=None, *, nvidia_1y=None, series=CREDIT_SERIES, include_n
                      "源日历天数": calendar,
                      "源日历覆盖率（%）": round(len(points) / calendar * 100, 1) if calendar else None,
                      "距源截止日（天）": None if key == SOFTBANK_KEY else lag,
-                     "软银报价距今（天）": quote_age, "数据状态": status,
+                     **({"软银报价距今（天）": quote_age} if SOFTBANK_KEY in series else {}), "数据状态": status,
                      "口径": (f"公开成交参考 · {reference['reported_trade_count']} 笔 5Y 成交" if reference else
                             basis.get(node.get("quote_basis"), "日度成交汇总") if points else "暂无可计价CDS观测")})
     if not include_nvidia_1y or "sn_nvidia" not in series:
