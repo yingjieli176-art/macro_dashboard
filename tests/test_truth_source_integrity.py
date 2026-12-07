@@ -149,8 +149,8 @@ class TruthAndProvenanceChecks(unittest.TestCase):
         }], "pages": 1}}
         response.raise_for_status.return_value = None
         with patch("macro_platform.asia_rates.requests.get", return_value=response):
-            getter = load_china_gov_yields.__wrapped__ if hasattr(load_china_gov_yields, "__wrapped__") else load_china_gov_yields
-            frame = getter()
+            from macro_platform.asia_rates import fetch_china_gov_yields
+            frame = fetch_china_gov_yields()
         self.assertTrue(pd.isna(frame["china_2y"].iloc[0]))
         self.assertAlmostEqual(frame["china_10y_2y_pct"].iloc[0], 0.9)
 

@@ -11,7 +11,7 @@ from pathlib import Path
 import tempfile
 import threading
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -225,7 +225,9 @@ class DashboardLoadingTests(unittest.TestCase):
                 raise TimeoutError("silver source unavailable")
             return frame
         self.ns["get_yahoo_daily_history"] = fetch
-        result = self.ns["_load_yahoo_histories"](("GC=F", "SI=F"))
+        with patch("macro_platform.market_history.saved_daily_closes",
+                   side_effect=lambda symbol: pd.DataFrame(columns=["observation_date", "close"])):
+            result = self.ns["_load_yahoo_histories"](("GC=F", "SI=F"))
         pd.testing.assert_frame_equal(result["GC=F"], frame)
         self.assertTrue(result["SI=F"].empty)
         self.assertEqual(list(result["SI=F"].columns), ["observation_date", "close"])

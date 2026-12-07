@@ -278,9 +278,9 @@ def yahoo(symbol):
                 observed = latest(frame, "observation_date", "usd_jpy_close")
             else:
                 nodes = ((payload.get("chart") or {}).get("result") or [])
-                if len(nodes) != 1:
-                    raise ValueError("Yahoo Finance returned no unique history")
-                frame = completed_daily_closes(nodes[0])
+                if len(nodes) != 1 or (nodes[0].get("meta") or {}).get("symbol") != symbol:
+                    raise ValueError("Yahoo Finance returned no matching history")
+                frame = completed_daily_closes(nodes[0], include_saved=False)
                 observed = latest(frame, "observation_date", "close")
             if observed is None:
                 raise ValueError("Yahoo Finance returned no completed daily close")
@@ -299,7 +299,7 @@ def yahoo(symbol):
                 nodes = ((payload.get("chart") or {}).get("result") or [])
                 if len(nodes) != 1 or (nodes[0].get("meta") or {}).get("symbol") != symbol:
                     raise ValueError("Unexpected Yahoo history identity")
-                frame = parse_yahoo_yen(payload) if symbol == "JPY=X" else completed_daily_closes(nodes[0])
+                frame = parse_yahoo_yen(payload) if symbol == "JPY=X" else completed_daily_closes(nodes[0], include_saved=False)
                 observed = latest(frame, "observation_date", "usd_jpy_close" if symbol == "JPY=X" else "close")
                 if observed is None:
                     raise ValueError("No completed alternate-window observation")
@@ -568,8 +568,11 @@ def jobs():
     ):
         key = "date" if filename in ("jpy_market_daily.json", "copper_market_daily.json", "nikkei225_daily.json") else "observation_date"
         stored = snapshot(filename, key, field, symbol if filename == "hk_market_daily.json" else None) if filename else None
+        if symbol in ("BTC-USD", "ETH-USD", "GC=F", "SI=F"):
+            from macro_platform.market_history import saved_daily_closes
+            stored = latest(saved_daily_closes(symbol), "observation_date", "close")
         add(symbol, charts, "daily", stored, lambda symbol=symbol, filename=filename, field=field: yahoo_with_snapshot(symbol, filename, field) if filename else yahoo(symbol))
-    add("^NDX", [1, 3], "daily", None, lambda: yahoo("^NDX"))
+    add("^NDX", [1, 3], "daily", snapshot("fred_cache/NASDAQ100.json", "date", "value"), lambda: yahoo("^NDX"))
     for symbol in ("VIXEQ", "COR3M"):
         add(symbol, [9], "daily", snapshot(f"{symbol.lower()}_daily.json", "observation_date", "close"), lambda symbol=symbol: cboe(symbol))
     add("SKEW", [10], "daily", snapshot("skew_daily.json", "observation_date", "close"), lambda: cboe("SKEW"))
@@ -601,7 +604,7 @@ def jobs():
     for country, chart in (("china", 13), ("japan", 14)):
         for tenor in (("2y", "10y", "30y") if country == "japan" else ("2y", "10y")):
             key = f"{country}_{tenor}"
-            add(key, [chart,18] if key == "japan_10y" else [chart], "daily", snapshot("japan_gov_yields.json", "observation_date", key) if country == "japan" else None,
+            add(key, [chart,18] if key == "japan_10y" else [chart], "daily", snapshot(f"{country}_gov_yields.json", "observation_date", key),
                 lambda country=country,key=key: asia(country,key))
     def cftc_yen():
         from scripts.update_cftc_yen import fetch_cftc_yen
@@ -828,7 +831,7 @@ def main():
     config = jobs()
     current = {key: (charts, cadence) for key, charts, cadence, *_ in config}
     rows = [dict(row, charts=current[row["id"]][0]) for row in rows if row["id"] in current]
-    retry = {row["id"] for row in rows if row["status"] in ("unverified", "source_behind_repository", "pipeline_lag")}
+    retry = {row["id"] for row in rows if row["status"] in ("unverified", "source_behind_repository", "pipeline_lag", "live_only")}
     retry.update(job[0] for job in config if job[0] not in {row["id"] for row in rows})
     rows = [row for row in rows if row["id"] not in retry]
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -843,7 +846,11 @@ def main():
     from collections import Counter
     counts = dict(Counter(row["status"] for row in rows))
     print("SOURCE CHECK SUMMARY", counts)
-    if args.strict and any(row["status"] in ("unverified", "pipeline_lag") for row in rows):
+    from scripts.refresh_audited_sources import FAMILIES
+    expected_snapshots = set().union(*FAMILIES.values())
+    if args.strict and any(row["status"] in ("unverified", "pipeline_lag") or
+                           (row["status"] == "live_only" and row["id"] in expected_snapshots)
+                           for row in rows):
         raise SystemExit("Some sources are unverified or ahead of repository data; see the saved report")
 
 

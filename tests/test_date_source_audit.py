@@ -42,7 +42,7 @@ class DateAndSourceAudit(unittest.TestCase):
                 got = attach_live_source_evidence(deepcopy(report), proof, now='2026-11-16T01:30Z')
                 self.assertFalse(got[0].get('upstream_delayed'))
         self.assertFalse(attach_live_source_evidence(deepcopy(report), evidence,
-            now='2026-11-16T04:00Z')[0].get('upstream_delayed'))
+            now='2026-11-16T07:01Z')[0].get('upstream_delayed'))
 
     def test_treasury_accounts_share_a_date_without_being_duplicate_records(self):
         closing = {'record_date': '2026-11-12', 'account_type': 'Treasury General Account (TGA) Closing Balance', 'open_today_bal': '800000'}

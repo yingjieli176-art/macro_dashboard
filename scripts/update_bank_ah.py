@@ -53,6 +53,8 @@ def main():
             "source_urls": [f"https://finance.yahoo.com/quote/{quote(s, safe='')}/history/" for s in (a, h, "HKDCNY=X")],
             "records": frame.to_dict("records")}
         print(name, len(frame), frame.observation_date.iloc[0], latest, flush=True)
+    if series == old.get("series"):
+        return
     payload = {"source": "Yahoo Finance public daily history", "price_basis": "raw_close",
         "fx_basis": "HKDCNY=X: CNY per HKD; daily FX close, not synchronized equity auction fixing",
         "formula": "(1 - H_HKD * CNY_per_HKD / A_CNY) * 100",

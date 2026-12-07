@@ -86,7 +86,7 @@ class DashboardBootSmoke(unittest.TestCase):
         self.assertFalse(any(series["name"].startswith("Oracle") for series in credit))
         infrastructure = next(json.loads(spec)["series"] for spec in specs if '"SpaceX 5Y"' in spec)
         self.assertEqual([series["name"].split(" 5Y")[0] for series in infrastructure],
-                         ["Oracle", "Broadcom", "CoreWeave", "SpaceX"])
+                         ["Oracle", "Broadcom", "CoreWeave", "SpaceX", "SoftBank Group"])
         self.assertTrue(all(series["yAxisIndex"] == 0 for series in infrastructure))
         self.assertEqual(len(instance.get("plotly_chart")), 0)
         for spec in specs:
@@ -131,7 +131,7 @@ class DashboardBootSmoke(unittest.TestCase):
         self.assertEqual(instance.get("button_group")[14].key, "japan_holdings_time_window")
         corridor = next(json.loads(spec) for spec in specs if '"SRF"' in spec)
         self.assertEqual({series["name"] for series in corridor["series"]},
-                         {"IORB", "ON RRP", "EFFR", "SOFR", "SRF", "SRF 实际用量 (R1)"})
+                         {"IORB", "ON RRP", "EFFR", "SOFR", "SRF", "SRF 实际用量 (R1)", "NASDAQ-100 (R2)"})
         usage = next(series for series in corridor["series"] if series["name"] == "SRF 实际用量 (R1)")
         self.assertEqual(usage["type"], "bar")
         self.assertEqual(usage["yAxisIndex"], 1)

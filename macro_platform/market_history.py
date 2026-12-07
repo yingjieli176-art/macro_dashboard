@@ -1,9 +1,11 @@
 """Parse observed, completed daily bars without mixing adjusted prices."""
+import json
 import math
+from pathlib import Path
 import pandas as pd
 
 
-def completed_daily_closes(node, now=None):
+def completed_daily_closes(node, now=None, *, include_saved=True):
     timestamps = node.get("timestamp") or []
     values = (((node.get("indicators") or {}).get("quote") or [{}])[0]).get("close") or []
     if len(timestamps) != len(values):
@@ -84,7 +86,7 @@ def completed_daily_closes(node, now=None):
     frame = pd.DataFrame({"observation_date": local_dates, "close": pd.to_numeric(values, errors="coerce")})
     valid = frame["close"].map(lambda value: pd.notna(value) and math.isfinite(float(value)) and value > 0)
     frame = frame.loc[completed & valid].dropna(subset=["observation_date"])
-    if instrument == "CRYPTOCURRENCY" and meta.get("symbol") in ("BTC-USD", "ETH-USD"):
+    if include_saved and instrument == "CRYPTOCURRENCY" and meta.get("symbol") in ("BTC-USD", "ETH-USD"):
         from macro_platform.crypto_closes import load_closes
 
         closes = load_closes().get(meta["symbol"], {})
@@ -95,3 +97,34 @@ def completed_daily_closes(node, now=None):
             frame = pd.concat([fallback, frame], ignore_index=True).drop_duplicates("observation_date", keep="last")
     return frame.sort_values("observation_date").drop_duplicates("observation_date", keep="last").reset_index(drop=True)
 
+
+SNAPSHOT_DIR = Path(__file__).resolve().parents[1] / "data_snapshots"
+METAL_FILES = {"GC=F": "gold_daily.json", "SI=F": "silver_daily.json"}
+
+
+def saved_daily_closes(symbol):
+    """Provide independently stored observations even if both live requests time out."""
+    frame = pd.DataFrame(columns=["observation_date", "close"])
+    if symbol in ("BTC-USD", "ETH-USD"):
+        from macro_platform.crypto_closes import load_closes
+        records = load_closes().get(symbol, {})
+        frame = pd.DataFrame(list(records.items()), columns=frame.columns)
+    elif symbol in METAL_FILES:
+        try:
+            saved = json.loads((SNAPSHOT_DIR / METAL_FILES[symbol]).read_text())
+            if saved["symbol"] == symbol:
+                frame = pd.DataFrame(saved["records"], columns=frame.columns)
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    elif symbol == "^NDX":
+        from data import _read_fred_success
+        saved = _read_fred_success("NASDAQ100")
+        if saved is not None:
+            frame = saved.rename(columns={"NASDAQ100": "close"})
+    if frame.empty:
+        return frame
+    frame["observation_date"] = pd.to_datetime(frame.observation_date, errors="coerce")
+    frame["close"] = pd.to_numeric(frame.close, errors="coerce")
+    today = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+    completed = frame.observation_date.lt(today) if symbol in ("BTC-USD", "ETH-USD") else frame.observation_date.le(today)
+    return frame.loc[completed & frame.close.gt(0) & frame.close.lt(float("inf"))].sort_values("observation_date")

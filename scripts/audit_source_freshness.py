@@ -82,7 +82,7 @@ def attach_live_source_evidence(reports, evidence, now=None):
     current = current.tz_localize('UTC') if current.tzinfo is None else current.tz_convert('UTC')
     try:
         checked = pd.Timestamp(evidence['checked_at'])
-        if checked.tzinfo is None or not pd.Timedelta(0) <= current - checked <= pd.Timedelta(minutes=90):
+        if checked.tzinfo is None or not pd.Timedelta(0) <= current - checked <= pd.Timedelta(hours=6):
             return reports
     except (KeyError, ValueError, TypeError):
         return reports
@@ -108,7 +108,7 @@ def attach_live_source_evidence(reports, evidence, now=None):
             observed = report['latest_by_name'].get(name)
             try:
                 row_checked = pd.Timestamp(row['checked_at'])
-                if row_checked.tzinfo is None or not pd.Timedelta(0) <= current - row_checked <= pd.Timedelta(minutes=90):
+                if row_checked.tzinfo is None or not pd.Timedelta(0) <= current - row_checked <= pd.Timedelta(hours=6):
                     continue
             except (KeyError, ValueError, TypeError):
                 continue
@@ -196,9 +196,12 @@ def audit(root=ROOT, now=None):
         "missing_names": [label for label, _ in CDS_SERIES.values() if label not in cds_health["latest_by_name"]]})
     market = read_payload(root / "data_snapshots" / "hk_market_daily.json")
     banks = read_payload(root / "data_snapshots" / "bank_ah_daily.json")
-    bank_series = [{"name": key, "data": [[r["observation_date"], r.get("premium_pct")]
-        for r in banks.get("series", {}).get(key, {}).get("records", [])]}
-        for key in ("ABC", "ICBC", "CCB")]
+    from macro_platform.bank_ah import BANKS, _discount_rows
+    bank_series = []
+    for key in BANKS:
+        observed = _discount_rows(banks.get("series", {}).get(key, {}).get("records", []))
+        bank_series.append({"name": key, "data": [[r.observation_date, r.h_discount_pct]
+                            for r in observed.itertuples()]})
     bank_health = option_observation_health({"series": bank_series}, now=now)
     reports.append({"file": "bank_ah_daily.json", **bank_health,
         "missing_names": [key for key in ("ABC", "ICBC", "CCB") if key not in bank_health["latest_by_name"]]})

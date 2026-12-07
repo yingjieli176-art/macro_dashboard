@@ -21,7 +21,9 @@ class AutomaticRecoveryTests(unittest.TestCase):
         missing = [key for key, _, _, stored, _ in jobs() if stored is not None and key not in covered]
         self.assertEqual(missing, [], "New stored feeds must be wired into automatic recovery")
         for script in recovery.FAMILIES:
-            self.assertTrue((recovery.ROOT / "scripts" / script).is_file(), script)
+            path = (recovery.ROOT / "scripts" / script if script.endswith(".py")
+                    else recovery.ROOT / (script.replace(".", "/") + ".py"))
+            self.assertTrue(path.is_file(), script)
 
     def test_new_audit_inputs_have_fixed_collectors_and_correct_chart_mappings(self):
         from scripts.probe_all_sources import jobs

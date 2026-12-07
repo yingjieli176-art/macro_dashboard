@@ -19,6 +19,8 @@ JAPAN_HISTORY_URL = "https://www.mof.go.jp/jgbs/reference/interest_rate/data/jgb
 
 JAPAN_SNAPSHOT = Path(__file__).resolve().parents[1] / "data_snapshots/japan_gov_yields.json"
 
+CHINA_SNAPSHOT = JAPAN_SNAPSHOT.with_name("china_gov_yields.json")
+
 HTTP_HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; MacroDashboard/1.0)",
     "Accept": "*/*",
@@ -41,8 +43,7 @@ def _cutoff_date() -> pd.Timestamp:
     return pd.Timestamp.now(tz="Asia/Hong_Kong").tz_localize(None).normalize() - pd.DateOffset(years=5, days=14)
 
 
-@observed_cache()
-def load_china_gov_yields() -> pd.DataFrame:
+def fetch_china_gov_yields(get=http_get, timeout=(3, 10)) -> pd.DataFrame:
     """Daily China 2Y / 10Y government yields from Eastmoney's macro dataset."""
     rows: list[dict] = []
     cutoff = _cutoff_date()
@@ -60,11 +61,11 @@ def load_china_gov_yields() -> pd.DataFrame:
                 "pageNo": str(page),
                 "pageNum": str(page),
             }
-            response = http_get(
+            response = get(
                 CHINA_TREASURY_URL,
                 params=params,
                 headers=HTTP_HEADERS,
-                timeout=(3.0, 10.0),
+                timeout=timeout,
             )
             response.raise_for_status()
             payload = response.json() or {}
@@ -124,6 +125,30 @@ def load_china_gov_yields() -> pd.DataFrame:
         .drop_duplicates("observation_date", keep="last")
     )
     return out[out["observation_date"] >= cutoff].reset_index(drop=True)
+
+
+def saved_china_yields():
+    try:
+        payload = json.loads(CHINA_SNAPSHOT.read_text())
+        if payload["source_url"] != CHINA_TREASURY_URL:
+            raise ValueError("Unexpected China Treasury source")
+        frame = pd.DataFrame(payload["records"], columns=_empty_frame("china").columns)
+        frame["observation_date"] = pd.to_datetime(frame.observation_date, errors="raise")
+        return frame
+    except (OSError, ValueError, KeyError, TypeError):
+        return _empty_frame("china")
+
+
+@observed_cache(paths=lambda: [CHINA_SNAPSHOT])
+def load_china_gov_yields():
+    saved = saved_china_yields()
+    live = fetch_china_gov_yields()
+    if saved.empty:
+        return live
+    if live.empty:
+        return saved
+    return (pd.concat([saved, live]).drop_duplicates("observation_date", keep="last")
+            .sort_values("observation_date").reset_index(drop=True))
 
 
 def _parse_japanese_date(value: object) -> pd.Timestamp:

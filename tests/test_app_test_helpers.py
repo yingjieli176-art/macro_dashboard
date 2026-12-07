@@ -17,8 +17,8 @@ class AppFixtureIsolationTests(unittest.TestCase):
         plain = load_functions({'_poll_source_completion'}, {}, strip_decorators=True)
         self.assertTrue(callable(plain['_poll_source_completion']))
         fragment = Mock(return_value=lambda function: function)
-        decorated = load_functions({'_poll_source_completion'}, {'st':SimpleNamespace(fragment=fragment)})
-        fragment.assert_called_once_with(run_every=7200, key='source_completion')
+        decorated = load_functions({'_poll_source_completion'}, {'st':SimpleNamespace(fragment=fragment, session_state={})})
+        fragment.assert_called_once_with(run_every=None, key='source_completion')
         self.assertTrue(callable(decorated['_poll_source_completion']))
 
 

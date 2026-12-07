@@ -105,9 +105,9 @@ class FullFreshness(unittest.TestCase):
     def test_long_open_live_feeds_expire_without_a_snapshot_change(self):
         from test_dashboard_loading import load_helpers
         ns=load_helpers()
-        with patch.object(ns["time"],"time",return_value=7200):before=ns["_macro_snapshot_revision"]()
-        with patch.object(ns["time"],"time",return_value=14399):same=ns["_macro_snapshot_revision"]()
-        with patch.object(ns["time"],"time",return_value=14400):after=ns["_macro_snapshot_revision"]()
+        with patch.object(ns["time"],"time",return_value=21600):before=ns["_macro_snapshot_revision"]()
+        with patch.object(ns["time"],"time",return_value=43199):same=ns["_macro_snapshot_revision"]()
+        with patch.object(ns["time"],"time",return_value=43200):after=ns["_macro_snapshot_revision"]()
         self.assertEqual(before,same)
         self.assertNotEqual(before,after)
 
@@ -115,13 +115,21 @@ class FullFreshness(unittest.TestCase):
         source=Path(__file__).resolve().parents[1]/"app.py"
         tree=ast.parse(source.read_text())
         self.assertNotIn("render_watchlists", {n.name for n in tree.body if isinstance(n, ast.FunctionDef)})
-        for name in ("render_market_overview", "render_latest_vix_quote", "render_japan_corridor",
-                     "render_nvidia_cds", "render_infrastructure_cds", "_poll_source_completion",
-                     "_render_all_source_freshness"):
-            node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==name)
-            period=[kw.value.value for decorator in node.decorator_list if isinstance(decorator,ast.Call)
-                    for kw in decorator.keywords if kw.arg=="run_every"]
-            self.assertEqual(period,[7200])
+        clock = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
+                     and n.name == "_dashboard_refresh_clock")
+        period = next(kw.value.value for kw in clock.decorator_list[0].keywords if kw.arg == "run_every")
+        self.assertEqual(period, 6 * 3600)
+        clock.decorator_list = []
+        state = {}
+        ui = SimpleNamespace(session_state=state, rerun=Mock())
+        ns = {"st": ui, "time": SimpleNamespace(monotonic=Mock(side_effect=[0, 21599, 21600, 21601]))}
+        exec(compile(ast.Module(body=[clock], type_ignores=[]), str(source), "exec"), ns)
+        for _ in range(2):
+            ns["_dashboard_refresh_clock"]()
+        ui.rerun.assert_not_called()
+        ns["_dashboard_refresh_clock"]()
+        ns["_dashboard_refresh_clock"]()
+        ui.rerun.assert_called_once()
 
     def test_inventory_covers_every_chart_and_previously_omitted_live_sources(self):
         config = jobs()
