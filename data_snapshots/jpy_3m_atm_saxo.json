@@ -6,10 +6,10 @@
   "quote_type": "ATM",
   "unit": "percent",
   "source_url": "https://fxowebtools.saxobank.com/otc.html",
-  "updated_at": "2026-12-04T17:00:40.087495+00:00",
+  "updated_at": "2026-12-07T07:29:22.271319+00:00",
   "coverage_start": "2026-11-11",
-  "coverage_end": "2026-12-04",
-  "record_count": 18,
+  "coverage_end": "2026-12-07",
+  "record_count": 19,
   "records": [
     {
       "observation_date": "2026-11-11",
@@ -100,6 +100,11 @@
       "observation_date": "2026-12-04",
       "observation_timestamp": "2026-12-04T12:30:00+00:00",
       "value": 7.9
+    },
+    {
+      "observation_date": "2026-12-07",
+      "observation_timestamp": "2026-12-07T07:00:00+00:00",
+      "value": 7.74
     }
   ]
 }
