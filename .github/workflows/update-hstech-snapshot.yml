@@ -1,16 +1,8 @@
 name: Update HSTECH snapshot
 
 on:
-  schedule:
-    - cron: '30 9 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_hstech_snapshot.py
-      - scripts/apply_hk_freshness_v3.py
-      - .github/workflows/update-hstech-snapshot.yml
-
+  workflow_call:
 permissions:
   contents: write
 
@@ -24,6 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:

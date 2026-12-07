@@ -1,15 +1,7 @@
 name: Refresh original Japanese government yields
 on:
-  schedule:
-    - cron: '27 8-11 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_japan_gov_yields.py
-      - scripts/update_japan_3m.py
-      - macro_platform/japan_short_rates.py
-      - .github/workflows/update-japan-gov-yields.yml
+  workflow_call:
 permissions:
   contents: write
 concurrency:

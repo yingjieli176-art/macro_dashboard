@@ -1,15 +1,8 @@
 name: Update copper spot TC RC
 
 on:
-  schedule:
-    - cron: '47 1,5,9 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_copper_tcrc.py
-      - .github/workflows/update-copper-tcrc.yml
-
+  workflow_call:
 permissions:
   contents: write
 

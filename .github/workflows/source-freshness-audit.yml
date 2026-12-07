@@ -1,15 +1,7 @@
 name: Audit actual source freshness
 on:
-  schedule:
-    - cron: '53 */3 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - data_snapshots/**
-      - scripts/audit_source_freshness.py
-      - macro_platform/echarts_axes.py
-      - .github/workflows/source-freshness-audit.yml
+  workflow_call:
 permissions:
   contents: read
 concurrency:

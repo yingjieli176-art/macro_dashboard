@@ -1,15 +1,7 @@
 name: Refresh bank AH premiums
 on:
-  schedule:
-    # FX daily close completes after the HK/Shanghai cash sessions.
-    - cron: '37 1,9,13,22 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_bank_ah.py
-      - macro_platform/bank_ah.py
-      - .github/workflows/update-bank-ah.yml
+  workflow_call:
 permissions:
   contents: write
 concurrency:

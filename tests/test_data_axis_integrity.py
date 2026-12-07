@@ -127,7 +127,7 @@ class FinancialChartIntegrity(unittest.TestCase):
             data = load_china_gov_yields.__wrapped__() if hasattr(
                 load_china_gov_yields, "__wrapped__"
             ) else load_china_gov_yields()
-        self.assertAlmostEqual(float(data.iloc[-1]["china_10y_2y_pct"]), 0.6)
+        self.assertAlmostEqual(float(data.set_index("observation_date").loc[pd.Timestamp("2026-10-07"), "china_10y_2y_pct"]), 0.6)
 
 
 if __name__ == "__main__":

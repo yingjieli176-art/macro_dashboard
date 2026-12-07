@@ -1,0 +1,163 @@
+name: Dashboard six-hour refresh
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/dashboard-refresh.yml
+
+permissions:
+  contents: write
+concurrency:
+  group: dashboard-six-hour-refresh
+  cancel-in-progress: false
+
+# Independent lanes limit simultaneous writers. Jobs that touch the same
+# snapshots run in order. One unavailable publisher cannot skip later sources.
+jobs:
+  sync-fred-verified-cache:
+    uses: ./.github/workflows/sync-fred-verified-cache.yml
+    secrets:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+  update-vix-market:
+    needs: [sync-fred-verified-cache]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-vix-market.yml
+  update-correlation-snapshot:
+    needs: [update-vix-market]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-correlation-snapshot.yml
+  update-vixeq-snapshot:
+    needs: [update-correlation-snapshot]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-vixeq-snapshot.yml
+  update-equity-risk:
+    needs: [update-vixeq-snapshot]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-equity-risk.yml
+  update-hkma-snapshot:
+    uses: ./.github/workflows/update-hkma-snapshot.yml
+  update-hkma-monetary-base-history:
+    needs: [update-hkma-snapshot]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-hkma-monetary-base-history.yml
+  update-hkma-base-rate-history:
+    needs: [update-hkma-monetary-base-history]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-hkma-base-rate-history.yml
+  update-hkma-daily-snapshot:
+    needs: [update-hkma-base-rate-history]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-hkma-daily-snapshot.yml
+  update-censtat-money-supply:
+    needs: [update-hkma-daily-snapshot]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-censtat-money-supply.yml
+  update-hstech-snapshot:
+    needs: [update-censtat-money-supply]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-hstech-snapshot.yml
+  update-jpy-implied-vol:
+    uses: ./.github/workflows/update-jpy-implied-vol.yml
+  update-japan-corridor:
+    needs: [update-jpy-implied-vol]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-japan-corridor.yml
+  update-japan-gov-yields:
+    needs: [update-japan-corridor]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-japan-gov-yields.yml
+  update-yen-index:
+    needs: [update-japan-gov-yields]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-yen-index.yml
+  update-yen-market:
+    needs: [update-yen-index]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-yen-market.yml
+  update-topix-snapshot:
+    needs: [update-yen-market]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-topix-snapshot.yml
+  update-copper-snapshot:
+    uses: ./.github/workflows/update-copper-snapshot.yml
+  update-copper-tcrc:
+    needs: [update-copper-snapshot]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-copper-tcrc.yml
+  update-china-equity-snapshot:
+    needs: [update-copper-tcrc]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-china-equity-snapshot.yml
+  update-bank-ah:
+    needs: [update-china-equity-snapshot]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-bank-ah.yml
+  update-hk-market-daily:
+    needs: [update-bank-ah]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-hk-market-daily.yml
+  update-usdhkd-snapshot:
+    needs: [update-hk-market-daily]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-usdhkd-snapshot.yml
+  update-us-equity-snapshot:
+    uses: ./.github/workflows/update-us-equity-snapshot.yml
+  update-nikkei225-snapshot:
+    needs: [update-us-equity-snapshot]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-nikkei225-snapshot.yml
+  update-tail-risk-snapshot:
+    needs: [update-nikkei225-snapshot]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-tail-risk-snapshot.yml
+  update-spx-put-call:
+    needs: [update-tail-risk-snapshot]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-spx-put-call.yml
+  update-dealer-gamma:
+    needs: [update-spx-put-call]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-dealer-gamma.yml
+  update-move-index:
+    needs: [update-dealer-gamma]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-move-index.yml
+  update-ai-cds:
+    uses: ./.github/workflows/update-ai-cds.yml
+  update-crypto-closes:
+    needs: [update-ai-cds]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-crypto-closes.yml
+  update-cftc-yen:
+    needs: [update-crypto-closes]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-cftc-yen.yml
+  update-srf-usage:
+    needs: [update-cftc-yen]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-srf-usage.yml
+  sync-tga-official-snapshot:
+    needs: [update-srf-usage]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-tga-official-snapshot.yml
+  update-us-refining:
+    needs: [sync-tga-official-snapshot]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update-us-refining.yml
+  update_eurusd_1m_atm:
+    needs: [update-us-refining]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/update_eurusd_1m_atm.yml
+  all-source-freshness:
+    needs: [update-equity-risk, update-hstech-snapshot, update-topix-snapshot, update-usdhkd-snapshot, update-move-index, update_eurusd_1m_atm]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/all-source-freshness.yml
+    secrets:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+  source-freshness-audit:
+    needs: [all-source-freshness]
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/source-freshness-audit.yml

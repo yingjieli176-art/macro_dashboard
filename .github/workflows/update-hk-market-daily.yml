@@ -1,15 +1,8 @@
 name: Update HK market daily snapshot
 
 on:
-  schedule:
-    - cron: '17 9-13 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_hk_market_daily.py
-      - .github/workflows/update-hk-market-daily.yml
-
+  workflow_call:
 permissions:
   contents: write
 

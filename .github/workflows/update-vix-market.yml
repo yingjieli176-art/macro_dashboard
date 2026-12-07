@@ -1,15 +1,7 @@
 name: Refresh official VIX quote and confirmed close
 on:
-  schedule:
-    - cron: '23 * * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - macro_platform/vix_market.py
-      - scripts/update_vix_market.py
-      - tests/test_vix_market.py
-      - .github/workflows/update-vix-market.yml
+  workflow_call:
 permissions:
   contents: write
 concurrency:

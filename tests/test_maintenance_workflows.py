@@ -57,17 +57,23 @@ def workflow_events(filename):
 
 
 class WorkflowSafetyTests(unittest.TestCase):
-    def test_source_recovery_followups_only_run_trusted_default_branch_code(self):
-        events, content = workflow_events("all-source-freshness.yml")
-        self.assertIn("workflow_run", events)
-        self.assertIn("types: [completed]", content)
-        self.assertIn("github.event.workflow_run.head_branch == 'main'", content)
-        self.assertIn("github.event.workflow_run.head_repository.full_name == github.repository", content)
-        self.assertIn('fromJSON(\'["schedule","workflow_dispatch","push"]\')', content)
-        self.assertIn("ref: main", content)
-        self.assertNotIn("ref: ${{ github.event.workflow_run", content)
-        self.assertNotIn("actions/download-artifact", content)
-        self.assertNotIn("- Verify all dashboard source dates", content)
+    def test_six_hour_schedule_covers_every_reusable_collector_once(self):
+        master = "dashboard-refresh.yml"
+        events, content = workflow_events(master)
+        self.assertEqual(events, {"schedule", "push", "workflow_dispatch"})
+        self.assertEqual(re.findall(r"cron: '([^']+)'", content), ["17 */6 * * *"])
+        calls = re.findall(r"uses: \./\.github/workflows/(\S+)", content)
+        reusable = set()
+        for path in WORKFLOWS.glob("*.yml"):
+            triggers, _ = workflow_events(path.name)
+            if path.name != master:
+                self.assertNotIn("schedule", triggers, path.name)
+            if "workflow_call" in triggers:
+                reusable.add(path.name)
+                self.assertEqual(triggers, {"workflow_call", "workflow_dispatch"})
+        self.assertCountEqual(calls, reusable)
+        self.assertIn("needs: [all-source-freshness]", content)
+        self.assertIn("ref: main", workflow_events("all-source-freshness.yml")[1])
 
     def test_serialized_hkma_writers_checkout_the_latest_main_after_queueing(self):
         for name in ("update-hkma-snapshot.yml", "update-hkma-monetary-base-history.yml"):
@@ -93,7 +99,7 @@ class WorkflowSafetyTests(unittest.TestCase):
         for name in OFFICIAL_REFRESHES:
             with self.subTest(workflow=name):
                 events, content = workflow_events(name)
-                self.assertIn("schedule", events, name)
+                self.assertIn("workflow_call", events, name)
                 self.assertIn("workflow_dispatch", events, name)
                 self.assertIn("data_snapshots/", content)
                 self.assertNotRegex(

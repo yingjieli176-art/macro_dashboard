@@ -1,13 +1,7 @@
 name: Refresh EIA US refinery and diesel crack data
 on:
-  schedule:
-    - cron: '28 16,19,23 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - macro_platform/us_refining.py
-      - .github/workflows/update-us-refining.yml
+  workflow_call:
 permissions:
   contents: write
 concurrency:

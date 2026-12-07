@@ -1,17 +1,7 @@
 name: Refresh public AI company CDS aggregates
 on:
-  schedule:
-    - cron: '15 13,23 * * 1-5'
-    - cron: '15 10 * * 2-6'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - macro_platform/ai_credit.py
-      - macro_platform/spacex_cds.py
-      - scripts/update_ai_cds_snapshot.py
-      - scripts/update_spacex_cds_snapshot.py
-      - .github/workflows/update-ai-cds.yml
+  workflow_call:
 permissions:
   contents: write
 concurrency:

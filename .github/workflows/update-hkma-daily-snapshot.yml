@@ -1,15 +1,8 @@
 name: Update HKMA daily liquidity snapshot
 
 on:
-  schedule:
-    - cron: '23 4-12/2 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_hkma_daily_snapshot.py
-      - .github/workflows/update-hkma-daily-snapshot.yml
-
+  workflow_call:
 permissions:
   contents: write
 

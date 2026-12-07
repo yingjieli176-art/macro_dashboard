@@ -1,14 +1,7 @@
 name: Update EURUSD and USDJPY 1M MINKABU volatility
 on:
-  schedule:
-    - cron: "45 9,14 * * 1-5"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_eurusd_1m_atm.py
-      - .github/workflows/update_eurusd_1m_atm.yml
-
+  workflow_call:
 permissions:
   contents: write
 
@@ -22,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:

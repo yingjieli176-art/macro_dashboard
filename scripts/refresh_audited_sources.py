@@ -11,6 +11,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = {
+    "update_chart_fallbacks.py": {"GC=F", "SI=F", "china_2y", "china_10y"},
+    "macro_platform.crypto_closes": {"BTC-USD", "ETH-USD"},
     "update_us_index_cot.py": {"CFTC_ES_LEV_SHORT", "CFTC_NQ_LEV_SHORT"},
     "update_bank_ah.py": {"BANK_AH_ABC", "BANK_AH_ICBC", "BANK_AH_CCB"},
     "update_move_index.py": {"MOVE"},
@@ -25,7 +27,7 @@ FAMILIES = {
     "update_cftc_yen.py": {"CFTC_JPY_NONCOMM_NET"},
     "update_copper_tcrc.py": {"tc_usd_dmt", "rc_cents_lb"},
     "update_japan_corridor.py": {"JP_CORRIDOR_DEPOSIT", "JP_CORRIDOR_LOAN", "JP_CORRIDOR_TONA", "JP_CORRIDOR_REPO"},
-    "sync_fred_verified_cache.py": {"OVXCLS", "DCOILBRENTEU", "DCOILWTICO", "VXNCLS", "IORB", "EFFR", "SOFR", "RRPONTSYAWARD", "DGS3MO", "DGS2", "DGS10", "DGS30",
+    "sync_fred_verified_cache.py": {"^NDX", "OVXCLS", "DCOILBRENTEU", "DCOILWTICO", "VXNCLS", "IORB", "EFFR", "SOFR", "RRPONTSYAWARD", "DGS3MO", "DGS2", "DGS10", "DGS30",
         "DFII5", "DFII10", "T10YIE", "WALCL", "WRESBAL", "RRPONTSYD", "SRFTSYD", "VIXCLS", "VXVCLS", "SP500", "GVZCLS",
         "FORTREASPOS42609", "FORLTTREASPOS42609", "FORLTTREASNET42609", "FORLTTREASVALCHG42609"},
     "update_usdhkd_snapshot.py": {"HKD=X"},
@@ -69,7 +71,9 @@ def recover(report, run=subprocess.run):
         script, sources = item
         print("Refresh observed lag or unavailable source:", script, sources, flush=True)
         try:
-            run([sys.executable, str(ROOT/"scripts"/script)], cwd=ROOT, check=True, timeout=240)
+            command = ([sys.executable, "-m", script] if script.startswith("macro_platform.")
+                       else [sys.executable, str(ROOT/"scripts"/script)])
+            run(command, cwd=ROOT, check=True, timeout=240)
             return {"script": script, "sources": sources, "status": "collector_completed"}
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
             print("Collector did not complete; retaining its last-good snapshot:", type(error).__name__, flush=True)

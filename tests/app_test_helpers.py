@@ -52,6 +52,7 @@ def builders():
     names = {'add_line', '_mark_missing_series', 'filter_range',
              'build_fig1', 'build_fig9', 'build_fig10', 'build_fig11', 'build_fig12'}
     namespace = {'pd': pd, 'go': go, 'RANGE_OFFSETS': RANGE_OFFSETS,
+        '_load_yahoo_histories': lambda symbols: {symbol: frame([], 'close', []) for symbol in symbols},
         '_dealer_gamma': SimpleNamespace(SERIES_NAME=dealer_gamma.SERIES_NAME,
             load_gex_snapshot=lambda: pd.DataFrame(columns=['observation_date', 'GEX_BN'])),
         '_move_index': SimpleNamespace(SERIES_NAME=move_index.SERIES_NAME,

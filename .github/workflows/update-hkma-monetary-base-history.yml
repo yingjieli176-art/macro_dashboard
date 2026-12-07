@@ -1,15 +1,8 @@
 name: Update HKMA monetary base history
 
 on:
-  schedule:
-    - cron: '35 22 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_hkma_monetary_base_history.py
-      - .github/workflows/update-hkma-monetary-base-history.yml
-
+  workflow_call:
 permissions:
   contents: write
 

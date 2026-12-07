@@ -40,12 +40,13 @@ def reconcile_report(root):
 
 
 def report_has_new_information(previous, current):
-    """Keep a daily audit record without publishing every identical probe."""
+    """Keep one audit heartbeat per six-hour UTC slot."""
     def comparable(report):
         fields = ("id", "charts", "cadence", "repository_latest", "source_latest",
                   "status", "verification_method")
         return (report.get("chart_numbering"),
                 str(report.get("checked_at") or "")[:10],
+                int(str(report.get("checked_at") or "")[11:13] or 0) // 6,
                 [tuple(row.get(key) for key in fields)
                  for row in sorted(report.get("sources", []), key=lambda row: row["id"])])
     return comparable(previous) != comparable(current)
