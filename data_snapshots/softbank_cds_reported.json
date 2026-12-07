@@ -38,6 +38,12 @@
       "spread_bps": 534.6,
       "source_url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/investors-see-rising-risk-of-softbank-default-as-pressure-grows-on-ai-bets/articleshow/136183977.cms",
       "observation_note": "Reuters · 公开时点报价（非日收盘）"
+    },
+    {
+      "observation_date": "2026-12-05",
+      "spread_bps": 585,
+      "source_url": "https://www.japantimes.co.jp/business/2026/12/07/companies/softbank-credit-risk-highest/",
+      "observation_note": "Bloomberg · 约 585 bp；东京时间 12月5日 06:30 报价（12月7日报道，非日收盘）"
     }
   ]
 }
