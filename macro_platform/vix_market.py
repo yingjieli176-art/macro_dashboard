@@ -11,6 +11,8 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 QUOTE_URL = "https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX.json"
+YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX"
+YAHOO_ALTERNATE = YAHOO_URL.replace("query1.", "query2.")
 QUOTE_PAGE = "https://www.cboe.com/delayed_quotes/_vix/quote_table"
 SAVED_QUOTE = ROOT / "data_snapshots/vix_quote.json"
 LIVE_QUOTE = ROOT / "static/vix_quote.json"
@@ -51,10 +53,43 @@ def parse_cboe_quote(payload, now=None):
 
 
 def fetch_quote(get=requests.get, now=None):
-    response = get(QUOTE_URL, headers={"User-Agent":"Mozilla/5.0 MacroDashboard/1.0",
-                                        "Accept":"application/json"}, timeout=(3, 7))
-    response.raise_for_status()
-    return parse_cboe_quote(response.json(), now=now)
+    headers = {"User-Agent": "Mozilla/5.0 MacroDashboard/1.0", "Accept": "application/json"}
+    try:
+        response = get(QUOTE_URL, headers=headers, timeout=(3, 7))
+        response.raise_for_status()
+        return parse_cboe_quote(response.json(), now=now)
+    except (requests.RequestException, ValueError, KeyError, TypeError):
+        for url in (YAHOO_URL, YAHOO_ALTERNATE):
+            try:
+                response = get(url, headers=headers, params={"range": "5d", "interval": "1d"},
+                               timeout=(10, 20))
+                response.raise_for_status()
+                break
+            except requests.RequestException:
+                if url == YAHOO_ALTERNATE:
+                    raise
+        nodes = response.json()["chart"]["result"]
+        if not isinstance(nodes, list) or len(nodes) != 1:
+            raise ValueError("No unique Yahoo VIX index")
+        quote = parse_yahoo_quote(nodes[0]["meta"], now=now)
+        quote["source_url"] = url
+        return quote
+
+
+def parse_yahoo_quote(meta, now=None):
+    if meta.get("symbol") != "^VIX" or meta.get("instrumentType") != "INDEX":
+        raise ValueError("Expected the VIX spot index")
+    value, timestamp = meta["regularMarketPrice"], meta["regularMarketTime"]
+    if any(isinstance(x, bool) or not isinstance(x, (int, float)) or
+           not math.isfinite(x) or x <= 0 for x in (value, timestamp)):
+        raise ValueError("Invalid Yahoo VIX observation")
+    clock = clock_utc(now)
+    observed = datetime.fromtimestamp(timestamp, timezone.utc)
+    if observed > clock + timedelta(seconds=60):
+        raise ValueError("VIX quote time is in the future")
+    return {"symbol": "^VIX", "value": value, "observed_at": observed.isoformat(),
+            "retrieved_at": clock.isoformat(), "source": "Yahoo Finance VIX index quote",
+            "source_url": YAHOO_URL, "delayed": True}
 
 
 def confirmed_close(quote, now=None):
@@ -79,11 +114,19 @@ def read_quote(paths=None, now=None):
     for path in paths or (LIVE_QUOTE, SAVED_QUOTE):
         try:
             item = json.loads(Path(path).read_text())
-            if item.get("source") != "Cboe delayed index quote" or item.get("source_url") != QUOTE_URL:
+            channel = (item.get("source"), item.get("source_url"))
+            if channel == ("Cboe delayed index quote", QUOTE_URL):
+                quote = parse_cboe_quote({"data": {"symbol": item["symbol"], "security_type": "index",
+                    "current_price": item["value"], "last_trade_time": item["observed_at"]}}, now=now)
+            elif channel[0] == "Yahoo Finance VIX index quote" and channel[1] in (YAHOO_URL, YAHOO_ALTERNATE):
+                observed = datetime.fromisoformat(item["observed_at"])
+                if observed.tzinfo is None:
+                    continue
+                quote = parse_yahoo_quote({"symbol": item["symbol"], "instrumentType": "INDEX",
+                    "regularMarketPrice": item["value"], "regularMarketTime": observed.timestamp()}, now=now)
+            else:
                 continue
-            # Reuse the source parser so corrupt snapshots cannot become UI quotes.
-            quote = parse_cboe_quote({"data":{"symbol":item["symbol"], "security_type":"index",
-                "current_price":item["value"], "last_trade_time":item["observed_at"]}}, now=now)
+            quote["source_url"] = item["source_url"]
             quote["retrieved_at"] = item["retrieved_at"]
             quotes.append(quote)
         except (OSError, ValueError, KeyError, TypeError):

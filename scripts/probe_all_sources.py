@@ -139,6 +139,14 @@ def fred(symbol):
         return cboe(name)
     if symbol in TREASURY_FIELDS:
         import xml.etree.ElementTree as ET
+        from macro_platform.treasury_current import FIELDS, URL, parse_curve
+        published = []
+        if symbol in FIELDS:
+            try:
+                day, _ = parse_curve(get(URL).json(), datetime.now(timezone.utc))
+                published.append((day, URL))
+            except (requests.RequestException, ValueError, KeyError, TypeError):
+                pass
         kind = "daily_treasury_real_yield_curve" if symbol.startswith("DFII") else "daily_treasury_yield_curve"
         url = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml"
         try:
@@ -149,11 +157,15 @@ def fred(symbol):
                 node=entry.find("a:content/m:properties",ns)
                 if node is not None:
                     records.append({child.tag.rsplit("}",1)[-1]:child.text for child in node})
-            return latest(pd.DataFrame(records),"NEW_DATE",TREASURY_FIELDS[symbol]),url
+            day = latest(pd.DataFrame(records), "NEW_DATE", TREASURY_FIELDS[symbol])
+            if day:
+                published.append((day, url))
         except (requests.RequestException, ET.ParseError, ValueError, KeyError):
             # Verify the same Treasury observation through FRED when the
             # publisher XML endpoint is unavailable.
             pass
+        if published:
+            return max(published, key=lambda result: result[0])
     if symbol in ("WALCL", "WRESBAL"):
         from scripts.sync_fred_verified_cache import _h41_current_frame
         frame = _h41_current_frame(get("https://www.federalreserve.gov/releases/h41/current/h41.htm").text, symbol)

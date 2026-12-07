@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import Mock
+
+import requests
 
 from macro_platform.vix_market import parse_cboe_quote, confirmed_close, append_confirmed_close, write_quote, read_quote
 
@@ -23,6 +26,24 @@ class VixMarketTests(unittest.TestCase):
         self.assertEqual(quote["value"],28.18)
         self.assertTrue(quote["delayed"])
         self.assertEqual(confirmed_close(quote,now=NOW),{"date":"2026-11-05","value":28.18})
+
+    def test_refused_cboe_quote_falls_back_to_dated_spot_index_only(self):
+        from macro_platform.vix_market import fetch_quote, YAHOO_URL
+        failed, alternate = Mock(), Mock()
+        failed.raise_for_status.side_effect = requests.HTTPError("403")
+        meta = {"symbol": "^VIX", "instrumentType": "INDEX", "regularMarketPrice": 22.75,
+                "regularMarketTime": datetime(2026, 11, 5, 21, 15, tzinfo=timezone.utc).timestamp()}
+        alternate.json.return_value = {"chart": {"result": [{"meta": meta}]}}
+        quote = fetch_quote(get=Mock(side_effect=[failed, alternate]), now=NOW)
+        self.assertEqual(quote["source_url"], YAHOO_URL)
+        self.assertIsNone(confirmed_close(quote, now=NOW))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "quote.json"
+            write_quote(quote, path)
+            self.assertEqual(read_quote((path,), now=NOW), quote)
+        meta["symbol"] = "VX=F"
+        with self.assertRaises(ValueError):
+            fetch_quote(get=Mock(side_effect=[failed, alternate]), now=NOW)
 
     def test_intraday_quotes_do_not_become_daily_closes(self):
         quote=parse_cboe_quote(payload(time="2026-11-05T12:45:16",value=26.14),now=NOW)

@@ -3,6 +3,9 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
+
+import requests
 
 import pandas as pd
 
@@ -26,6 +29,22 @@ class ChinaEquityTests(unittest.TestCase):
         self.assertEqual(completed_china_date("2026-11-01 08:00Z"), pd.Timestamp("2026-10-30"))
         self.assertEqual(completed_china_date("2026-10-31 08:00Z"), pd.Timestamp("2026-10-30"))
         self.assertEqual(completed_china_date("2026-11-02 08:00Z"), pd.Timestamp("2026-11-02"))
+
+    def test_incremental_csi_retry_preserves_history_and_discards_carry_in(self):
+        from scripts import update_china_equity_snapshot as updater
+        rows = [{"date": "2013-12-31", "close": 1000.}, {"date": "2026-10-26", "close": 1900.}]
+        result = Mock()
+        records = payload()
+        observations = records["data"][-2:]
+        boundary = (pd.Timestamp("2026-10-26") - pd.Timedelta(days=45)).strftime("%Y%m%d")
+        records["data"] = [dict(observations[0], tradeDate=boundary, close=7777), *observations]
+        result.json.return_value = records
+        with patch.object(updater.requests, "get", side_effect=[requests.Timeout(), result]) as get, \
+             patch.object(updater.time, "sleep"):
+            history = updater.collect_history("932000", rows)
+        self.assertEqual(get.call_count, 2)
+        self.assertEqual(get.call_args.kwargs["params"]["startDate"], boundary)
+        self.assertEqual(history.close.tolist(), [1000., 2000., 2200.])
 
     def test_official_identity_base_date_and_completed_session(self):
         frame = parse_csindex_history(payload(), "932000", now="2026-10-27 06:00Z")

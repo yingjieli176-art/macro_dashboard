@@ -241,7 +241,7 @@ def render_latest_vix_quote():
     st.markdown(f'**VIX（{label}）：{quote["value"]:.2f}**')
     st.caption(f'报价时间：{when.astimezone(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} 美东'
                f' / {when.astimezone(ZoneInfo("Asia/Shanghai")):%Y-%m-%d %H:%M:%S} 北京'
-               ' · Cboe延迟行情，非逐笔实时 · 页面打开时每两小时检查更新')
+               f' · {quote["source"]} · 打开时及每 6 小时检查更新')
 
 st.markdown("""
 <style>
