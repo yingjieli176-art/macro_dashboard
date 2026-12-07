@@ -5,16 +5,8 @@
   "source": "Cboe Daily Market Statistics",
   "source_url": "https://www.cboe.com/markets/us/options/market-statistics/daily",
   "source_template": "https://cdn.cboe.com/data/us/options/market_statistics/daily/{}_daily_options",
-  "updated_at": "2026-12-05T04:27:36.318686+00:00",
+  "updated_at": "2026-12-07T03:50:23.310614+00:00",
   "records": [
-    {
-      "observation_date": "2021-12-06",
-      "ratio": 2.38,
-      "call_volume": 562184,
-      "put_volume": 1338917,
-      "total_volume": 1901101,
-      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2021-12-06_daily_options"
-    },
     {
       "observation_date": "2021-12-07",
       "ratio": 1.84,
@@ -10227,8 +10219,8 @@
       }
     }
   ],
-  "record_count": 1256,
-  "coverage_start": "2021-12-06",
+  "record_count": 1255,
+  "coverage_start": "2021-12-07",
   "coverage_end": "2026-12-04",
   "fetch_errors": []
 }
