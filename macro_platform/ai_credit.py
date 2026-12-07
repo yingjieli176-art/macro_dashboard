@@ -320,7 +320,10 @@ def cds_summary(payload=None, *, nvidia_1y=None, series=CREDIT_SERIES, include_n
         asof = node.get("source_asof", payload.get("source_asof"))
         lag = ((date.fromisoformat(asof) - date.fromisoformat(last["observation_date"])).days
                if last and asof and reference is None else None)
-        status = ("公开报道时点报价" if points and key == SOFTBANK_KEY else
+        quote_age = ((date.today() - date.fromisoformat(last["observation_date"])).days
+                     if last and key == SOFTBANK_KEY else None)
+        status = (("公开报道时点报价 · 已过期（超过3个自然日）" if quote_age > 3 else "公开报道时点报价")
+                  if points and key == SOFTBANK_KEY else
                   "发行人页面成交参考" if reference else
                   "公开源未提供5Y CDS" if node.get("availability") == "not_published" else
                   "未取得可计价观测" if not points else
@@ -333,7 +336,8 @@ def cds_summary(payload=None, *, nvidia_1y=None, series=CREDIT_SERIES, include_n
                      "首个观测日": first.get("observation_date", "缺失"),
                      "源日历天数": calendar,
                      "源日历覆盖率（%）": round(len(points) / calendar * 100, 1) if calendar else None,
-                     "距源截止日（天）": lag, "数据状态": status,
+                     "距源截止日（天）": None if key == SOFTBANK_KEY else lag,
+                     "软银报价距今（天）": quote_age, "数据状态": status,
                      "口径": (f"公开成交参考 · {reference['reported_trade_count']} 笔 5Y 成交" if reference else
                             basis.get(node.get("quote_basis"), "日度成交汇总") if points else "暂无可计价CDS观测")})
     if not include_nvidia_1y or "sn_nvidia" not in series:
