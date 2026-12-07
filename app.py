@@ -3443,7 +3443,7 @@ def render_nvidia_cds():
 def render_infrastructure_cds():
     st.markdown(
         f'<div class="section-title">{MACRO_DISPLAY_NUMBER["infrastructure_cds"]}. 公司 5Y CDS · 信用利差</div>'
-        '<div class="section-description">甲骨文 Oracle · 博通 Broadcom · CoreWeave · SpaceX（bp）</div>',
+        '<div class="section-description">甲骨文 Oracle · 博通 Broadcom · CoreWeave · SpaceX · 软银 SoftBank Group（bp）</div>',
         unsafe_allow_html=True,
     )
     payload = _ai_credit.load_infrastructure_cds()
@@ -3457,6 +3457,8 @@ def render_infrastructure_cds():
         ("Open-Sourced Rates Observatory · Oracle、Broadcom、CoreWeave", _ai_credit.SOURCE_URL),
         ("CDS 统计方法", _ai_credit.METHOD_URL),
         ("DTCC SEC · SpaceX 公开成交", _ai_credit.SPACEX_SOURCE_URL),
+        *[(("SoftBank Group 5Y · 最新公开报道（非日收盘）"), row["source_url"])
+          for row in _ai_credit.load_softbank_quotes()[-1:]],
     ], "infrastructure_cds")
     st.markdown('<div class="chart-divider"></div>', unsafe_allow_html=True)
 
