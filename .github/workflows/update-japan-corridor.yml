@@ -1,15 +1,7 @@
 name: Refresh Japan rate corridor
 on:
-  schedule:
-    # BOJ API/final morning release and TONA afternoon/month-end release.
-    - cron: '23,53 0-3,7-11 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_japan_corridor.py
-      - macro_platform/japan_corridor.py
-      - .github/workflows/update-japan-corridor.yml
+  workflow_call:
 permissions:
   contents: write
 concurrency:

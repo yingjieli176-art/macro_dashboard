@@ -1,15 +1,7 @@
 name: Refresh completed MOVE index history
 on:
-  schedule:
-    - cron: '43 0,7,12 * * 1-6'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_move_index.py
-      - macro_platform/move_index.py
-      - .github/workflows/update-move-index.yml
-
+  workflow_call:
 permissions:
   contents: write
 

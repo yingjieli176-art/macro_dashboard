@@ -1,15 +1,7 @@
 name: Refresh public SPX dealer gamma exposure
 on:
-  schedule:
-    - cron: '43 0,7,12 * * 1-6'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_dealer_gamma.py
-      - macro_platform/dealer_gamma.py
-      - .github/workflows/update-dealer-gamma.yml
-
+  workflow_call:
 permissions:
   contents: write
 

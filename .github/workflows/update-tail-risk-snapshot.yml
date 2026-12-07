@@ -1,14 +1,7 @@
 name: Refresh official Cboe SKEW, VVIX, VIX9D and DSPX
 on:
-  schedule:
-    - cron: '47 0-6,12,22 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_tail_risk_snapshot.py
-      - macro_platform/tail_risk.py
-      - .github/workflows/update-tail-risk-snapshot.yml
+  workflow_call:
 permissions:
   contents: write
 concurrency:

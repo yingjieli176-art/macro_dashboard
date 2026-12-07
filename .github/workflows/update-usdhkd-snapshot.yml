@@ -1,15 +1,8 @@
 name: Update USDHKD snapshot
 
 on:
-  schedule:
-    - cron: '47 0,6,12,22 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_usdhkd_snapshot.py
-      - .github/workflows/update-usdhkd-snapshot.yml
-
+  workflow_call:
 permissions:
   contents: write
 

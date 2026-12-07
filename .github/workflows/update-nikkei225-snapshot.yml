@@ -1,14 +1,7 @@
 name: Refresh verified Nikkei 225 daily closes
 on:
-  schedule:
-    - cron: '45 7-10 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_nikkei225_snapshot.py
-      - macro_platform/market_history.py
-      - .github/workflows/update-nikkei225-snapshot.yml
+  workflow_call:
 permissions:
   contents: write
 concurrency:

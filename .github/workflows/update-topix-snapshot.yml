@@ -1,14 +1,7 @@
 name: Refresh verified TOPIX daily closes
 on:
-  schedule:
-    - cron: '30 7,9 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_topix_snapshot.py
-      - macro_platform/topix.py
-      - .github/workflows/update-topix-snapshot.yml
+  workflow_call:
 permissions:
   contents: write
 concurrency:

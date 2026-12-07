@@ -1,14 +1,7 @@
 name: Refresh completed crypto daily closes
 on:
-  schedule:
-    - cron: '10,40 0 * * *'
-    - cron: '20 1,3 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - macro_platform/crypto_closes.py
-      - .github/workflows/update-crypto-closes.yml
+  workflow_call:
 permissions:
   contents: write
 concurrency:

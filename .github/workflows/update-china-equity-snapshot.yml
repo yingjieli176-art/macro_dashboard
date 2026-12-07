@@ -1,14 +1,7 @@
 name: Refresh official CSI index price history
 on:
-  schedule:
-    - cron: '17 9,12,16,23 * * 1-5'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - macro_platform/china_equity.py
-      - scripts/update_china_equity_snapshot.py
-      - .github/workflows/update-china-equity-snapshot.yml
+  workflow_call:
 permissions:
   contents: write
 concurrency:
