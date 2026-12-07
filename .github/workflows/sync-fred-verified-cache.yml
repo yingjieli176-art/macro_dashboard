@@ -13,6 +13,7 @@ on:
     paths:
       - scripts/sync_fred_verified_cache.py
       - macro_platform/fred_observations.py
+      - macro_platform/treasury_current.py
       - .github/workflows/sync-fred-verified-cache.yml
 
 permissions:
@@ -67,7 +68,12 @@ jobs:
               print(sid, len(obj["records"]), obj["coverage_end"])
           assert present >= 2, "No valid partial Fed Policy chart"
           PY
+      - name: Supplement annual Treasury XML from the official current curve
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python -m macro_platform.treasury_current
       - name: Commit only verified observed FRED source values
+        if: ${{ !cancelled() }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -79,6 +85,10 @@ jobs:
           git commit -m 'data: refresh last-good FRED historical observations'
           bash scripts/push_snapshot.sh
 
+
+      - name: Check that Chart 3 has a complete recent Treasury curve
+        if: ${{ !cancelled() }}
+        run: python -m macro_platform.treasury_current --check
 
       - name: Fail if any active market series is still overdue after publication
         run: |
