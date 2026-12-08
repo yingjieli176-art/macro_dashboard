@@ -16374,7 +16374,20 @@
         "RP 120426 25",
         "RP 120426 26"
       ]
+    },
+    {
+      "observation_date": "2026-12-07",
+      "accepted_usd": 8000000.0,
+      "treasury_usd": 3000000.0,
+      "agency_usd": 2000000.0,
+      "mbs_usd": 3000000.0,
+      "morning_accepted_usd": 0.0,
+      "afternoon_accepted_usd": 8000000.0,
+      "operation_ids": [
+        "RP 120726 1",
+        "RP 120726 3"
+      ]
     }
   ],
-  "retrieved_at": "2026-12-07T07:40:38.921315+00:00"
+  "retrieved_at": "2026-12-08T02:09:42.978579+00:00"
 }
