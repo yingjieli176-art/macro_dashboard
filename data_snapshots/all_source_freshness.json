@@ -154,12 +154,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-08T07:17:59.318568+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_IG5",
@@ -167,12 +167,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-08T07:17:59.325579+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CFTC_ES_LEV_SHORT",
@@ -562,12 +562,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-08",
+      "repository_latest": "2026-12-09",
       "checked_at": "2026-12-08T07:18:11.377486+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-08",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_LOAN",
@@ -575,12 +575,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-08",
+      "repository_latest": "2026-12-09",
       "checked_at": "2026-12-08T07:18:11.377880+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-08",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_REPO",
@@ -601,12 +601,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-07",
+      "repository_latest": "2026-12-08",
       "checked_at": "2026-12-08T07:18:12.835317+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-07",
       "source_url": "https://www.boj.or.jp/en/statistics/market/short/mutan/d_release/md/2026/md20261207.xlsx",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "MOF_TBILL_3M_AVERAGE_AUCTION",
@@ -782,12 +782,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-08T07:17:59.312317+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_MICROSOFT_CDS_5Y",
@@ -1421,5 +1421,6 @@
   ],
   "elapsed_seconds": 39.88,
   "shared_http_requests": 5,
-  "shared_http_reuses": 1
+  "shared_http_reuses": 1,
+  "repository_reconciled_at": "2026-12-08T18:38:31.501902+00:00"
 }
