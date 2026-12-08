@@ -141,12 +141,12 @@
         25
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-06",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-07T08:39:28.191545+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-06",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/BTC-USD",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_HY5",
@@ -219,12 +219,12 @@
         23
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-07T08:39:46.548465+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CL%3DF",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "COR3M",
@@ -300,12 +300,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-07T08:39:21.510856+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DGS2",
@@ -313,12 +313,12 @@
         3
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-07T08:39:21.055296+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DGS30",
@@ -326,12 +326,12 @@
         3
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-07T08:39:21.516895+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DGS3MO",
@@ -339,12 +339,12 @@
         3
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-07T08:39:21.014373+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DSPX",
@@ -391,12 +391,12 @@
         25
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-06",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-07T08:39:28.485772+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-06",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/ETH-USD",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "EURUSD_1M_MINKABU",
@@ -495,12 +495,12 @@
         23
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-07T08:39:46.258964+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/HG%3DF",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "HKD=X",
@@ -562,12 +562,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-07",
+      "repository_latest": "2026-12-08",
       "checked_at": "2026-12-07T08:40:03.744070+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-07",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_LOAN",
@@ -575,12 +575,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-07",
+      "repository_latest": "2026-12-08",
       "checked_at": "2026-12-07T08:40:06.970016+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-07",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_REPO",
@@ -848,12 +848,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-07T08:39:56.138004+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=0&period2=1796632762&interval=1d&includePrePost=false",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SPX_GEX",
@@ -1199,12 +1199,12 @@
         23
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-03",
+      "repository_latest": "2026-12-04",
       "checked_at": "2026-12-07T08:40:01.043497+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-03",
       "source_url": "https://www.cmegroup.com/delivery_reports/Copper_Stocks.xls",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "disc_win_base_rate",
@@ -1304,12 +1304,12 @@
         23
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-07T08:40:01.765635+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "lme_stock_t",
@@ -1317,12 +1317,12 @@
         23
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-07",
       "checked_at": "2026-12-07T08:40:01.393484+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "m2_hkd",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 8.589,
   "shared_http_requests": 0,
   "shared_http_reuses": 0,
-  "repository_reconciled_at": "2026-12-07T08:41:41.372571+00:00"
+  "repository_reconciled_at": "2026-12-08T02:09:27.000294+00:00"
 }
