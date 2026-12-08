@@ -10,9 +10,9 @@
     "lme_price_stock": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash",
     "cochilco_inventory": "https://boletin.cochilco.cl/productos/boletin.asp?tabla=tabla4_2"
   },
-  "updated_at": "2026-12-07T07:39:46.090090+00:00",
-  "coverage_start": "2021-12-07",
-  "coverage_end": "2026-12-04",
+  "updated_at": "2026-12-08T02:08:54.331904+00:00",
+  "coverage_start": "2021-12-08",
+  "coverage_end": "2026-12-07",
   "counts": {
     "comex_price": 1257,
     "comex_stock": 1294,
@@ -22,15 +22,15 @@
     "vvix": 1254
   },
   "latest_by_field": {
-    "comex_price_usd_lb": "2026-12-04",
-    "comex_stock_t": "2026-12-03",
-    "lme_cash_usd_t": "2026-12-04",
-    "lme_3m_usd_t": "2026-12-04",
-    "lme_stock_t": "2026-12-04",
+    "comex_price_usd_lb": "2026-12-07",
+    "comex_stock_t": "2026-12-04",
+    "lme_cash_usd_t": "2026-12-07",
+    "lme_3m_usd_t": "2026-12-07",
+    "lme_stock_t": "2026-12-07",
     "cochilco_lme_stock_t": "2026-11-30",
-    "comex_stock_short_tons": "2026-12-03",
-    "wti_usd_bbl": "2026-12-04",
-    "vvix": "2026-12-04"
+    "comex_stock_short_tons": "2026-12-04",
+    "wti_usd_bbl": "2026-12-07",
+    "vvix": "2026-12-07"
   },
   "units": {
     "comex_price_usd_lb": "USD/lb",
@@ -42,19 +42,6 @@
     "vvix": "index points"
   },
   "records": [
-    {
-      "date": "2021-12-07",
-      "comex_price_usd_lb": 4.3379998207092285,
-      "comex_stock_t": 53225.0,
-      "lme_cash_usd_t": 9647.0,
-      "lme_3m_usd_t": 9606.0,
-      "lme_stock_t": 74225.0,
-      "cochilco_lme_stock_t": 74225.0,
-      "comex_stock_source": null,
-      "comex_stock_short_tons": null,
-      "wti_usd_bbl": 72.05000305175781,
-      "vvix": 117.92
-    },
     {
       "date": "2021-12-08",
       "comex_price_usd_lb": 4.390999794006348,
@@ -16893,15 +16880,28 @@
     {
       "date": "2026-12-04",
       "comex_price_usd_lb": 5.578000068664551,
-      "comex_stock_t": null,
+      "comex_stock_t": 755386.42464054,
       "lme_cash_usd_t": 12106.5,
       "lme_3m_usd_t": 12175.0,
       "lme_stock_t": 343825.0,
       "cochilco_lme_stock_t": null,
-      "comex_stock_source": null,
-      "comex_stock_short_tons": null,
+      "comex_stock_source": "https://www.cmegroup.com/delivery_reports/Copper_Stocks.xls",
+      "comex_stock_short_tons": 832671.0,
       "wti_usd_bbl": 83.1500015258789,
       "vvix": 101.44
+    },
+    {
+      "date": "2026-12-07",
+      "comex_price_usd_lb": 5.630000114440918,
+      "comex_stock_t": null,
+      "lme_cash_usd_t": 12075.5,
+      "lme_3m_usd_t": 12145.0,
+      "lme_stock_t": 340650.0,
+      "cochilco_lme_stock_t": null,
+      "comex_stock_source": null,
+      "comex_stock_short_tons": null,
+      "wti_usd_bbl": 81.16000366210938,
+      "vvix": 105.57
     }
   ]
 }
