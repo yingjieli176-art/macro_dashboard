@@ -12,3 +12,7 @@ xlrd==2.0.2
 # Original QCAM monthly FX volatility table extraction.
 pypdf==7.1.0
 fonttools==4.68.0
+
+# Use the same Hong Kong index and Yahoo source checks as the scheduled audit.
+akshare==1.20.75
+curl_cffi==0.13.0

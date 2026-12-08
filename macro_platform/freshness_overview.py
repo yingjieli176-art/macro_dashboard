@@ -1,7 +1,13 @@
 """One inventory for all plotted charts, including derived series."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 import math
+import subprocess
+import sys
+import tempfile
+import threading
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -131,16 +137,70 @@ def source_rows(path=SOURCE_REPORT):
                                  "SN_NEBIUS_CDS_5Y", "CDX_IG5_CDS_5Y"}]
 
 
+_audit_lock = threading.Lock()
+_audit_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="dashboard-source-audit")
+_audit_future = None
+_audit_started = 0.0
+
+
+def _check_all_sources():
+    root = SOURCE_REPORT.parents[1]
+    with tempfile.TemporaryDirectory() as folder:
+        output = Path(folder) / "source_dates.json"
+        subprocess.run([sys.executable, str(root / "scripts/probe_all_sources.py"), "--output", str(output)],
+                       cwd=root, check=True, timeout=1500, stdout=subprocess.DEVNULL)
+        checked_at, rows = source_rows(output)
+        if not rows:
+            raise ValueError("全量核对未返回指标")
+        return checked_at, rows
+
+
+def _current_audit():
+    global _audit_future, _audit_started
+    with _audit_lock:
+        if _audit_future is None or (_audit_future.done() and time.monotonic() - _audit_started >= 21600):
+            _audit_future = _audit_pool.submit(_check_all_sources)
+            _audit_started = time.monotonic()
+        return _audit_future
+
+
+def _display_source_audit(polling):
+    import streamlit as st
+    audit = _current_audit()
+    if polling and audit.done():
+        st.rerun()
+    if audit.done():
+        try:
+            checked_at, rows = audit.result()
+            origin = "页面全量核对"
+        except Exception:
+            st.warning("页面全量源站核对失败，以下显示最近一次后台报告。")
+            checked_at, rows = source_rows()
+            origin = "后台核对"
+    else:
+        st.caption("正在逐项核对全部已配置源指标，完成前显示最近一次后台报告。")
+        checked_at, rows = source_rows()
+        origin = "后台核对"
+    if not rows:
+        st.warning("暂无可显示的源站核对结果。")
+        return
+    st.caption(f"{origin} · {checked_at} · {len(rows)} 个源指标")
+    issues = [r for r in rows if r["核对结果"] != "与本次源站返回一致"]
+    if issues:
+        st.warning(f"{len(issues)} 个源指标需要单独说明")
+        st.dataframe(pd.DataFrame(issues), hide_index=True, width="stretch")
+    with st.expander("查看全部源指标核对明细"):
+        st.dataframe(pd.DataFrame(rows), hide_index=True, height=330, width="stretch")
+
+
 def render_freshness_overview(figures, *, quote_rows=None, news=None):
     import streamlit as st
+    polling = not _current_audit().done()
+    st.fragment(run_every=15 if polling else None)(_display_source_audit)(polling)
     plotted = figure_rows(figures)
     with st.expander(f"数据最新时间 · {max(len(MACRO_DISPLAY_NUMBER), max(figures, default=0))} 张图 / {len(plotted)} 条曲线", expanded=False):
         st.dataframe(pd.DataFrame(plotted)[["图表", "指标", "实际观测日", "频率", "状态"]],
                      hide_index=True, height=380, width="stretch")
-        checked_at, verified = source_rows()
-        if verified:
-            st.caption("源站逐项核对时间：" + checked_at + "。频率窗口仅作提醒，不代表已与源站最新数据一致。")
-            st.dataframe(pd.DataFrame(verified), hide_index=True, height=330, width="stretch")
         if quote_rows:
             st.markdown("**市场概览与自选报价**")
             st.dataframe(pd.DataFrame(quote_rows), hide_index=True, height=260, width="stretch")
