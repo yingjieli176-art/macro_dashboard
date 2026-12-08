@@ -3,10 +3,10 @@
   "source_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance",
   "series_id": "TGA_DAILY",
   "unit": "USD millions in source; dashboard USD trillions",
-  "fetched_at": 1796629265,
+  "fetched_at": 1796695805,
   "coverage_start": "2022-04-18",
-  "coverage_end": "2026-12-03",
-  "observation_count": 1160,
+  "coverage_end": "2026-12-04",
+  "observation_count": 1161,
   "records": [
     {
       "record_date": "2022-04-18",
@@ -7519,6 +7519,12 @@
       "account_type": "Treasury General Account (TGA) Closing Balance",
       "close_today_bal": "null",
       "open_today_bal": "888126"
+    },
+    {
+      "record_date": "2026-12-04",
+      "account_type": "Treasury General Account (TGA) Closing Balance",
+      "close_today_bal": "null",
+      "open_today_bal": "871712"
     }
   ]
 }
