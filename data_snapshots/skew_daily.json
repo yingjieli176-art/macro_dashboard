@@ -3,10 +3,10 @@
   "source": "Cboe Global Indices",
   "source_url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv",
   "unit": "index points",
-  "updated_at": "2026-12-08T02:09:28.744644+00:00",
+  "updated_at": "2026-12-08T07:17:20.711637+00:00",
   "coverage_start": "2021-12-08",
-  "coverage_end": "2026-12-04",
-  "record_count": 1252,
+  "coverage_end": "2026-12-07",
+  "record_count": 1253,
   "records": [
     {
       "observation_date": "2021-12-08",
@@ -5015,6 +5015,10 @@
     {
       "observation_date": "2026-12-04",
       "close": 152.23
+    },
+    {
+      "observation_date": "2026-12-07",
+      "close": 146.93
     }
   ]
 }

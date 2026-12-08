@@ -88,10 +88,15 @@
       "observation_date": "2026-12-07",
       "observation_timestamp": "2026-12-07T12:30:00+00:00",
       "value": -1.35
+    },
+    {
+      "observation_date": "2026-12-08",
+      "observation_timestamp": "2026-12-08T07:00:00+00:00",
+      "value": -1.37
     }
   ],
-  "record_count": 16,
+  "record_count": 17,
   "coverage_start": "2026-11-16",
-  "coverage_end": "2026-12-07",
-  "updated_at": "2026-12-08T02:08:50.374574+00:00"
+  "coverage_end": "2026-12-08",
+  "updated_at": "2026-12-08T07:19:50.414273+00:00"
 }
