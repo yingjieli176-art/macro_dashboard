@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "built": "2026-12-07",
-  "source_asof": "2026-12-06",
-  "source_calendar_count": 667,
+  "built": "2026-12-08",
+  "source_asof": "2026-12-07",
+  "source_calendar_count": 668,
   "source": "Open-Sourced Rates Observatory, irates.today",
   "source_url": "https://irates.today/chart_data.json",
   "methodology_url": "https://irates.today/capex.html#method",
@@ -2682,6 +2682,10 @@
         {
           "observation_date": "2026-12-06",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-07",
+          "spread_bps": null
         }
       ]
     },
@@ -5358,6 +5362,10 @@
         },
         {
           "observation_date": "2026-12-06",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-07",
           "spread_bps": null
         }
       ]
@@ -8036,6 +8044,10 @@
         {
           "observation_date": "2026-12-06",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-07",
+          "spread_bps": null
         }
       ]
     },
@@ -10712,6 +10724,10 @@
         },
         {
           "observation_date": "2026-12-06",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-07",
           "spread_bps": null
         }
       ]
@@ -13390,6 +13406,10 @@
         {
           "observation_date": "2026-12-06",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-07",
+          "spread_bps": null
         }
       ]
     },
@@ -16066,6 +16086,10 @@
         },
         {
           "observation_date": "2026-12-06",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-07",
           "spread_bps": null
         }
       ]
@@ -18744,6 +18768,10 @@
         {
           "observation_date": "2026-12-06",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-07",
+          "spread_bps": null
         }
       ]
     },
@@ -21421,9 +21449,13 @@
         {
           "observation_date": "2026-12-06",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-07",
+          "spread_bps": 1102.6
         }
       ]
     }
   },
-  "retrieved_at": "2026-12-08T02:08:33.971634+00:00"
+  "retrieved_at": "2026-12-08T18:37:39.455231+00:00"
 }
