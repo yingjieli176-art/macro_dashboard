@@ -9,7 +9,7 @@
     "https://www.hkab.org.hk/en/home"
   ],
   "transport_fallback": "r.jina.ai relay when direct api.hkma.gov.hk access is unavailable from CI",
-  "updated_at": "2026-12-08T02:09:35.516824+00:00",
+  "updated_at": "2026-12-08T18:38:47.833557+00:00",
   "source_errors": [],
   "coverage_start": "2025-06-06",
   "coverage_end": "2026-12-08",
@@ -5346,7 +5346,7 @@
       "outstanding_efbn": 1364138,
       "ow_lb_bf_disc_win": 1184091,
       "aggr_balance_bf_disc_win": 54021,
-      "hibor_overnight": 2.07,
+      "hibor_overnight": 2.39607,
       "hibor_3m": 3.15619,
       "disc_win_base_rate": 4.25,
       "cu_weakside": 7.85,
@@ -5676,19 +5676,19 @@
     },
     {
       "end_of_date": "2026-12-08",
-      "opening_balance": null,
-      "closing_balance": null,
-      "forecast_aggregate_bal_t1": null,
-      "outstanding_efbn": null,
-      "ow_lb_bf_disc_win": null,
-      "aggr_balance_bf_disc_win": null,
-      "hibor_overnight": 2.84691,
-      "hibor_3m": 3.58881,
-      "disc_win_base_rate": null,
-      "cu_weakside": null,
-      "cu_strongside": null,
+      "opening_balance": 54036,
+      "closing_balance": 54036,
+      "forecast_aggregate_bal_t1": 54065,
+      "outstanding_efbn": 1366307,
+      "ow_lb_bf_disc_win": 1163700,
+      "aggr_balance_bf_disc_win": 54036,
+      "hibor_overnight": 2.82905,
+      "hibor_3m": 3.59524,
+      "disc_win_base_rate": 4.25,
+      "cu_weakside": 7.85,
+      "cu_strongside": 7.75,
       "hibor_source": "https://www.hkab.org.hk/en/home",
-      "hibor_1m": 3.5431
+      "hibor_1m": 3.56595
     }
   ]
 }
