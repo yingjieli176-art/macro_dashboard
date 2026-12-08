@@ -100,6 +100,35 @@ class ThirtyYearTreasuryTests(unittest.TestCase):
             self.assertIn("pts", option["yAxis"][2]["name"])
             self.assertEqual(compact_parameter_labels(option)[index["name"]], "NASDAQ-100（纳斯达克100）〔R2 · pts〕")
 
+    def test_ndx_recovery_appends_the_trading_day_and_keeps_fred_history(self):
+        import json
+        import tempfile
+        from unittest.mock import Mock, patch
+        from scripts import sync_fred_verified_cache as sync
+        from app_test_helpers import load_functions
+
+        days = pd.bdate_range(end="2026-12-04", periods=15)
+        rows = [{"date": day.strftime("%Y-%m-%d"), "value": 26895.39} for day in days]
+        previous = {"series_id": "NASDAQ100", "coverage_end": rows[-1]["date"], "records": rows}
+        dates = pd.to_datetime(["2026-12-04", "2026-12-07"])
+        latest = pd.DataFrame({"date": dates, "value": [26895.390625, 26454.18359375]})
+        latest.attrs["latest_source_url"] = "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX"
+        with tempfile.TemporaryDirectory() as directory, patch.object(sync, "OUT", Path(directory)), \
+             patch.object(sync, "_fetch_yahoo_index", return_value=latest):
+            Path(directory, "NASDAQ100.json").write_text(json.dumps(previous))
+            saved = sync._supplement_nasdaq_history(Mock(), None)
+        self.assertEqual(saved["records"][:-1], rows)
+        self.assertEqual(saved["records"][-1], {"date": "2026-12-07", "value": 26454.18})
+        frame = pd.DataFrame({"observation_date": days, "NASDAQ100": [26895.39] * len(days)})
+        live = pd.DataFrame({"observation_date": dates, "close": [26895.39, 26454.18]})
+        helper = load_functions({"get_fred_series"}, {"pd": pd, "_fred_series": lambda _: frame,
+                                "_load_yahoo_histories": lambda symbols: {"^NDX": live}})
+        self.ns["get_fred_series"] = helper["get_fred_series"]
+        fig = self.ns["build_fig3"]("5Y")
+        option = build_adaptive_echarts_option(fig, "1Y")
+        self.assertEqual(option["series"][-1]["data"][-2:],
+                         [[day.isoformat(), value] for day, value in zip(dates, live.close)])
+
     def test_original_source_is_collected_and_included_in_chart_freshness_audit(self):
         from scripts.sync_fred_verified_cache import SERIES, TREASURY_FIELDS
         from scripts.probe_all_sources import jobs

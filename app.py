@@ -1552,11 +1552,15 @@ def chart_height(compact, normal): return compact if compact_mode else normal
 
 def get_fred_series(series_id):
     frame = _fred_series(series_id)
-    if series_id != "SP500" or _equity_drawdown is None:
+    if series_id == "NASDAQ100":
+        from macro_platform.tail_risk import completed_date
+        if not frame.empty and frame.observation_date.max().date() >= completed_date():
+            return frame
+        closes = _load_yahoo_histories(("^NDX",))["^NDX"]
+    elif series_id == "SP500" and _equity_drawdown is not None:
+        closes = _equity_drawdown.load_current_equity_history("SPX")
+    else:
         return frame
-    # The risk chart and the standalone equity chart use the same completed
-    # close. Preserve FRED's older history while admitting newer price data.
-    closes = _equity_drawdown.load_current_equity_history("SPX")
     if closes.empty:
         return frame
     if not frame.empty:
@@ -2003,11 +2007,13 @@ def get_yahoo_daily_history(symbol):
             result = ((response.json() or {}).get("chart") or {}).get("result") or []
             if len(result) != 1:
                 continue
-            if symbol == "DX-Y.NYB":
+            if symbol in ("DX-Y.NYB", "^NDX"):
                 meta = result[0].get("meta") or {}
                 if (meta.get("symbol"), meta.get("instrumentType"), meta.get("dataGranularity")) != (symbol, "INDEX", "1d"):
                     continue
             frame = completed_daily_closes(result[0])
+            if symbol == "^NDX":
+                frame["close"] = frame.close.round(2)
             if not frame.empty and (best.empty or frame.observation_date.max() > best.observation_date.max()):
                 best = frame
         except (requests.RequestException, ValueError, KeyError, TypeError):
@@ -2618,6 +2624,7 @@ def render_macro_chart_3(prebuilt_fig=None):
             ("美国30年期国债收益率（DGS30）", "https://fred.stlouisfed.org/series/DGS30"),
             ("美国财政部每日收益率曲线", "https://home.treasury.gov/resource-center/data-chart-center/interest-rates"),
             ("NASDAQ-100（FRED 日收盘）", "https://fred.stlouisfed.org/series/NASDAQ100"),
+            ("NASDAQ-100（补充已收盘交易日）", "https://finance.yahoo.com/quote/%5ENDX/history/"),
         ],
         prebuilt_fig=prebuilt_fig,
     )

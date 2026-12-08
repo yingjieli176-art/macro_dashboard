@@ -210,7 +210,8 @@ def _fetch_yahoo_index(session, series_id):
     """Read completed, unadjusted closes for the exact cash index."""
     from macro_platform.market_history import completed_daily_closes
 
-    symbol, encoded = {"SP500": ("^GSPC", "%5EGSPC"), "VIXCLS": ("^VIX", "%5EVIX")}[series_id]
+    symbol, encoded = {"SP500": ("^GSPC", "%5EGSPC"), "VIXCLS": ("^VIX", "%5EVIX"),
+                       "NASDAQ100": ("^NDX", "%5ENDX")}[series_id]
     cutoff = pd.Timestamp(completed_date())
     best = None
     for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
@@ -236,6 +237,36 @@ def _fetch_yahoo_index(session, series_id):
     if best is None:
         raise ValueError(f"No completed daily closes for {symbol}")
     return best
+
+
+def _supplement_nasdaq_history(session, fred):
+    """Keep FRED history and append only completed NDX closes beyond its last date."""
+    path = OUT / "NASDAQ100.json"
+    saved = json.loads(path.read_text()) if path.exists() else {}
+    if saved and saved.get("series_id") != "NASDAQ100":
+        raise ValueError("Wrong Nasdaq-100 snapshot identity")
+    rows = {r["date"]: r for r in saved.get("records", [])}
+    if fred:
+        rows.update({r["date"]: r for r in fred["records"]})
+    frame = _fetch_yahoo_index(session, "NASDAQ100")
+    latest = max(rows, default="")
+    new = [{"date": r.date.strftime("%Y-%m-%d"), "value": round(float(r.value), 2)}
+           for r in frame.itertuples() if r.date.strftime("%Y-%m-%d") > latest]
+    if not new:
+        # A runner can verify today's stored close while FRED is still behind.
+        last = frame.iloc[-1]
+        if (saved.get("coverage_end") == latest == last.date.strftime("%Y-%m-%d")
+                and rows[latest]["value"] == round(float(last.value), 2)
+                and (not fred or fred["coverage_end"] < latest)):
+            return saved
+        return fred
+    records = [rows[key] for key in sorted(rows)] + new
+    validate_observations(pd.DataFrame(records), "NASDAQ100", date_column="date",
+                          value_column="value", min_rows=12)
+    return {"series_id": "NASDAQ100", "records": records, "coverage_end": new[-1]["date"],
+            "fetched_at": int(time.time()), "source": "NASDAQ-100 completed index closes",
+            "source_series": "https://fred.stlouisfed.org/series/NASDAQ100",
+            "latest_source_url": frame.attrs["latest_source_url"]}
 
 
 def _fetch_vix_yahoo(session, series_id):
@@ -430,6 +461,11 @@ def refresh_one(series_id: str):
                     break
             except Exception as exc:
                 failures.append(f"{getattr(fetcher, '__name__', type(fetcher).__name__)}: {type(exc).__name__}: {exc}")
+        if series_id == "NASDAQ100" and (not best or best["coverage_end"] < completed_date().isoformat()):
+            try:
+                best = _supplement_nasdaq_history(session, best)
+            except (requests.RequestException, OSError, ValueError, KeyError, TypeError) as exc:
+                failures.append(f"NASDAQ-100 close: {exc}")
     return (series_id, best, "") if best is not None else (series_id, None, " | ".join(failures))
 
 

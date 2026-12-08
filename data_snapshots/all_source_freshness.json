@@ -1133,12 +1133,12 @@
         3
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
-      "checked_at": "2026-12-08T02:24:49.203743+00:00",
+      "repository_latest": "2026-12-07",
+      "checked_at": "2026-12-08T02:26:22.033133+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-07",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX",
-      "status": "pipeline_lag"
+      "status": "at_source_latest"
     },
     {
       "id": "aggr_balance_bf_disc_win",
