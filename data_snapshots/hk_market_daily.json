@@ -1,27 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T18:46:00.244824+00:00",
+  "updated_at": "2026-12-09T11:35:29.153883+00:00",
   "retention": "rolling 5 years plus one month buffer",
   "policy": "merge fresh observations into last-known-good history; never erase a usable series on fetch failure",
-  "coverage_start": "2021-11-08",
-  "coverage_end": "2026-12-08",
+  "coverage_start": "2021-11-09",
+  "coverage_end": "2026-12-09",
   "series": {
     "0700.HK": {
       "name": "Tencent Holdings",
       "unit": "HKD",
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
-      "record_count": 1250,
-      "coverage_start": "2021-11-08",
-      "coverage_end": "2026-12-07",
-      "last_successful_fetch": "2026-12-08T18:46:00.244824+00:00",
+      "record_count": 1251,
+      "coverage_start": "2021-11-09",
+      "coverage_end": "2026-12-09",
+      "last_successful_fetch": "2026-12-09T11:35:29.153883+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
-        {
-          "observation_date": "2021-11-08",
-          "close": 427.557007
-        },
         {
           "observation_date": "2021-11-09",
           "close": 427.741394
@@ -5017,6 +5013,14 @@
         {
           "observation_date": "2026-12-07",
           "close": 339.200012
+        },
+        {
+          "observation_date": "2026-12-08",
+          "close": 349.399994
+        },
+        {
+          "observation_date": "2026-12-09",
+          "close": 347.600006
         }
       ]
     },
@@ -5025,17 +5029,13 @@
       "unit": "HKD",
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
-      "record_count": 1250,
-      "coverage_start": "2021-11-08",
-      "coverage_end": "2026-12-07",
-      "last_successful_fetch": "2026-12-08T18:46:00.244824+00:00",
+      "record_count": 1251,
+      "coverage_start": "2021-11-09",
+      "coverage_end": "2026-12-09",
+      "last_successful_fetch": "2026-12-09T11:35:29.153883+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
-        {
-          "observation_date": "2021-11-08",
-          "close": 466.799988
-        },
         {
           "observation_date": "2021-11-09",
           "close": 465.0
@@ -10031,6 +10031,14 @@
         {
           "observation_date": "2026-12-07",
           "close": 363.0
+        },
+        {
+          "observation_date": "2026-12-08",
+          "close": 368.399994
+        },
+        {
+          "observation_date": "2026-12-09",
+          "close": 368.200012
         }
       ]
     },
@@ -10039,17 +10047,13 @@
       "unit": "points",
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
-      "record_count": 1250,
-      "coverage_start": "2021-11-08",
-      "coverage_end": "2026-12-07",
-      "last_successful_fetch": "2026-12-08T18:46:00.244824+00:00",
+      "record_count": 1251,
+      "coverage_start": "2021-11-09",
+      "coverage_end": "2026-12-09",
+      "last_successful_fetch": "2026-12-09T11:35:29.153883+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
-        {
-          "observation_date": "2021-11-08",
-          "close": 24763.769531
-        },
         {
           "observation_date": "2021-11-09",
           "close": 24813.130859
@@ -15045,6 +15049,14 @@
         {
           "observation_date": "2026-12-07",
           "close": 22351.859375
+        },
+        {
+          "observation_date": "2026-12-08",
+          "close": 22552.779297
+        },
+        {
+          "observation_date": "2026-12-09",
+          "close": 22443.289062
         }
       ]
     },
@@ -15053,17 +15065,13 @@
       "unit": "points",
       "source": "Sina Finance via AKShare",
       "price_basis": "raw_close",
-      "record_count": 1251,
-      "coverage_start": "2021-11-08",
+      "record_count": 1250,
+      "coverage_start": "2021-11-09",
       "coverage_end": "2026-12-08",
-      "last_successful_fetch": "2026-12-08T18:46:00.244824+00:00",
+      "last_successful_fetch": "2026-12-09T11:35:29.153883+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
-        {
-          "observation_date": "2021-11-08",
-          "close": 6193.97998
-        },
         {
           "observation_date": "2021-11-09",
           "close": 6221.8501
