@@ -1,0 +1,73 @@
+name: Refresh weekly-expiry SPX and NDX GEX
+on:
+  schedule:
+    - cron: '17 0,12 * * 1-6'
+  workflow_dispatch:
+    inputs:
+      session_date:
+        description: Completed U.S. trading session (YYYY-MM-DD)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas requests
+      - name: Check Massive for both indexes without writing data
+        env:
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          SESSION_DATE: ${{ inputs.session_date }}
+        run: |
+          python scripts/update_weekly_gamma.py --validate-date="$SESSION_DATE"
+          git diff --exit-code -- data_snapshots
+          test -z "$(git ls-files --others --exclude-standard -- data_snapshots)"
+
+  refresh:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && vars.WEEKLY_GEX_PUBLISH == 'true'
+    permissions:
+      contents: write
+    concurrency:
+      group: weekly-gex-data
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pandas requests
+      - name: Refresh available weekly GEX series
+        id: refresh
+        continue-on-error: true
+        env:
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+        run: python scripts/update_weekly_gamma.py
+      - name: Publish verified observations
+        run: |
+          snapshot=data_snapshots/weekly_gex_daily.json
+          if [ ! -f "$snapshot" ]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$snapshot"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: refresh weekly SPX and NDX net gamma'
+          bash scripts/push_snapshot.sh
+      - name: Report unavailable data
+        if: always() && steps.refresh.outcome == 'failure'
+        run: exit 1
