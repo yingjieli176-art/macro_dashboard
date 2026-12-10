@@ -3,10 +3,10 @@
   "name": "Cboe S&P 500 Constituent Volatility Index",
   "source": "Cboe Global Indices",
   "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIXEQ_History.csv",
-  "updated_at": "2026-12-09T11:38:10.727128+00:00",
-  "record_count": 3137,
+  "updated_at": "2026-12-10T00:49:47.846154+00:00",
+  "record_count": 3138,
   "coverage_start": "2014-06-19",
-  "coverage_end": "2026-12-08",
+  "coverage_end": "2026-12-09",
   "records": [
     {
       "observation_date": "2014-06-19",
@@ -12555,6 +12555,11 @@
     {
       "observation_date": "2026-12-08",
       "close": 46.69
+    },
+    {
+      "observation_date": "2026-12-09",
+      "close": 45.71
     }
-  ]
+  ],
+  "latest_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIXEQ?range=1mo&interval=1d"
 }
