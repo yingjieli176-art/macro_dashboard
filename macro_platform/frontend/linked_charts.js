@@ -242,15 +242,6 @@ export default function({data, parentElement}) {
     clockLine.dataset.testid = 'macroChartTime'; shell.append(clockLine);
   }
   clockLine.textContent = `最新数据：${latestObservation(data.option)}`;
-  // This row participates in the page layout, outside the ECharts canvas.
-  let readout = shell.querySelector('.macro-chart-readout');
-  if (!readout) {
-    readout = document.createElement('div');
-    readout.className = 'macro-chart-readout';
-    readout.style.cssText = 'height:28px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;white-space:nowrap;font:500 13px/24px system-ui;color:#172033;background:rgba(255,255,255,.65);scrollbar-width:thin';
-    element.before(readout);
-  }
-  readout.textContent = '';
   const labels = data.parameter_labels || {};
   const source = copy(data.option);
   source.useUTC = true;
@@ -534,29 +525,62 @@ export default function({data, parentElement}) {
     });
   }
 
+  function observationsAtPointer(params) {
+    const rows = (Array.isArray(params) ? params : [params]).filter(row => Array.isArray(row?.value));
+    const byDate = new Map();
+    for (const row of rows) {
+      const day = asTime(row.value[0]);
+      if (!byDate.has(day)) byDate.set(day, new Map());
+      byDate.get(day).set(row.seriesIndex, row);
+    }
+    // A cross-axis event can also contain a neighbour from one series.
+    // Keep a single observation date for both the label and its pointer.
+    const groups = [...byDate.values()].sort((a, b) => b.size - a.size);
+    return groups.length ? [...groups[0].values()] : [];
+  }
+
   function styleTooltip(option) {
-    option.tooltip = {...option.tooltip, trigger:'axis', renderMode:'html',
-      extraCssText:'display:none!important', formatter:params => {
-        const text = hasPriceGuides ? dailyPriceTooltip(params, shortNames) :
-          compactTooltip(params, {}, observationNotes);
-        const line = Array.from(new Set(text.split('\n'))).join('　·　');
-        if (readout.textContent !== line) readout.textContent = line;
-        return '';
+    option.grid.top += 32;
+    const escape = value => value.replace(/[&<>"]/g, ch => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[ch]));
+    option.tooltip = {...option.tooltip, trigger:'axis', renderMode:'html', confine:true,
+      transitionDuration:0, padding:[3, 7], backgroundColor:'rgba(255,255,255,.72)',
+      borderWidth:1, borderColor:'#94a3b8', shadowBlur:0,
+      textStyle:{color:'#172033',fontSize:12},
+      axisPointer:{...option.tooltip?.axisPointer,type:'line',axis:'x',lineStyle:{color:'#64748b',width:1,type:'solid'}},
+      extraCssText:'pointer-events:none;white-space:normal;overflow:visible;border-radius:3px;',
+      formatter:params => {
+        const rows = observationsAtPointer(params);
+        const text = hasPriceGuides ? dailyPriceTooltip(rows, shortNames) :
+          compactTooltip(rows, {}, observationNotes);
+        if (!text) return '';
+        const parts = [...new Set(text.split('\n'))].map(escape);
+        const arrow = 'position:absolute;left:var(--tip-x,50%);bottom:-5px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:rgba(255,255,255,.80);border:solid #94a3b8;border-width:0 1px 1px 0';
+        return '<div style="width:max-content;max-width:'+Math.max(80,element.clientWidth-32)+'px;line-height:17px">'+
+          parts.map(part=>'<span style="display:inline-block">'+part+'</span>').join(' · ')+
+          '</div><i aria-hidden="true" style="'+arrow+'"></i>';
+      },
+      position:(point, params, dom, _rect, size) => {
+        const row = observationsAtPointer(params)[0];
+        const px = Array.isArray(row?.value) ? chart.convertToPixel({xAxisIndex:0},row.value[0]) : point[0];
+        const x = Number.isFinite(px) ? px : point[0];
+        const left = Math.max(1,Math.min(x-size.contentSize[0]/2,size.viewSize[0]-size.contentSize[0]-1));
+        dom.style.setProperty('--tip-x', (x-left)+'px');
+        const top = chart.getModel().getComponent('grid').coordinateSystem.getRect().y;
+        return [left,Math.max(0,top-size.contentSize[1]-5)];
       }};
   }
 
   function updateLayout() {
     if (!chart || disposed) return;
-    readout.textContent = '';
     updateSeriesToggle();
     refreshPriceGuides(chart.getOption().dataZoom);
     const zooms = chart.getOption().dataZoom;
     const option = sizeBars(compactLegend(withDrawdownOverlay(axisLayout(presentation())), labels, element.clientWidth, selected), zooms);
+    styleTooltip(option);
     fitChartHeight(option);
     if (option.toolbox) option.toolbox.right = 54;
     // Price observations stay intact. Only derived paths and annotations
     // change with the selection; the live dataZoom bounds are preserved.
-    styleTooltip(option);
     const patch = {legend: option.legend, grid: option.grid,
       yAxis: option.yAxis, xAxis: option.xAxis, toolbox: option.toolbox, tooltip:option.tooltip};
     if (hasPriceGuides) {
