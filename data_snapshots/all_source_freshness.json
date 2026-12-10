@@ -154,12 +154,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-08",
+      "repository_latest": "2026-12-09",
       "checked_at": "2026-12-10T00:51:19.713280+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-08",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_IG5",
@@ -167,12 +167,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-08",
+      "repository_latest": "2026-12-09",
       "checked_at": "2026-12-10T00:51:19.719651+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-08",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CFTC_ES_LEV_SHORT",
@@ -562,12 +562,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-10T00:51:20.399652+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_LOAN",
@@ -575,12 +575,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-10T00:51:23.307014+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_REPO",
@@ -588,12 +588,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-09",
+      "repository_latest": "2026-12-10",
       "checked_at": "2026-12-10T00:51:23.307099+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-09",
       "source_url": "https://www.jsda.or.jp/shiryoshitsu/toukei/trr/files/trrts.xls",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_TONA",
@@ -601,12 +601,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-09",
+      "repository_latest": "2026-12-10",
       "checked_at": "2026-12-10T00:51:23.307071+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-09",
       "source_url": "https://www.boj.or.jp/en/statistics/market/short/mutan/d_release/mp/mp20261209.xlsx",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "MOF_TBILL_3M_AVERAGE_AUCTION",
@@ -756,12 +756,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-11-25",
+      "repository_latest": "2026-12-09",
       "checked_at": "2026-12-10T00:51:19.609949+00:00",
       "verification_method": "live",
       "source_latest": "2026-11-25",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_BROADCOM_CDS_5Y",
@@ -951,12 +951,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-09",
+      "repository_latest": "2026-12-10",
       "checked_at": "2026-12-10T00:52:20.306689+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-09",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_1M_MINKABU",
@@ -978,12 +978,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-09",
+      "repository_latest": "2026-12-10",
       "checked_at": "2026-12-10T00:52:19.580789+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-09",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_IV_QCAM",
@@ -1423,5 +1423,5 @@
   "elapsed_seconds": 25.632,
   "shared_http_requests": 19,
   "shared_http_reuses": 0,
-  "repository_reconciled_at": "2026-12-10T00:53:28.394772+00:00"
+  "repository_reconciled_at": "2026-12-10T19:46:17.554122+00:00"
 }
