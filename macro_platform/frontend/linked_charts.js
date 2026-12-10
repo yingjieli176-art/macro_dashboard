@@ -187,28 +187,6 @@ export function compactTooltip(params, labels, observationNotes = {}) {
   })].join('\n');
 }
 
-// Axis-triggered tooltips receive the visible series at the selected date.
-export function observationTooltipPosition(chart, pointer, params, size) {
-  const pixels = [];
-  for (const row of Array.isArray(params) ? params : [params]) {
-    if (!Array.isArray(row?.value) || !Number.isFinite(row.value[1])) continue;
-    const pixel = chart.convertToPixel({seriesIndex:row.seriesIndex}, row.value.slice(0, 2));
-    if (Array.isArray(pixel) && pixel.every(Number.isFinite) &&
-        chart.containPixel({gridIndex:0}, pixel)) pixels.push(pixel);
-  }
-  const [x, y] = pixels.reduce((top, point) => !top || point[1] < top[1] ? point : top, null) || pointer;
-  const [width, height] = size.contentSize, [viewWidth, viewHeight] = size.viewSize;
-  const gap = 10, margin = 3;
-  const clamp = (value, limit) => Math.max(margin, Math.min(value, limit - margin));
-  let left = x - width / 2, top = y - height - gap;
-  if (top < margin) {
-    // Near the top edge, put the box beside the point to keep it visible.
-    left = x + gap + width <= viewWidth ? x + gap : x - width - gap;
-    top = y - height / 2;
-  }
-  return [clamp(left, viewWidth - width), clamp(top, viewHeight - height)];
-}
-
 function merge(target, source) {
   for (const [key, value] of Object.entries(source)) {
     if (value && typeof value === "object" && !Array.isArray(value)) {
@@ -264,6 +242,15 @@ export default function({data, parentElement}) {
     clockLine.dataset.testid = 'macroChartTime'; shell.append(clockLine);
   }
   clockLine.textContent = `最新数据：${latestObservation(data.option)}`;
+  // This row participates in the page layout, outside the ECharts canvas.
+  let readout = shell.querySelector('.macro-chart-readout');
+  if (!readout) {
+    readout = document.createElement('div');
+    readout.className = 'macro-chart-readout';
+    readout.style.cssText = 'height:28px;box-sizing:border-box;overflow-x:auto;overflow-y:hidden;white-space:nowrap;font:500 13px/24px system-ui;color:#172033;background:rgba(255,255,255,.65);scrollbar-width:thin';
+    element.before(readout);
+  }
+  readout.textContent = '';
   const labels = data.parameter_labels || {};
   const source = copy(data.option);
   source.useUTC = true;
@@ -548,17 +535,19 @@ export default function({data, parentElement}) {
   }
 
   function styleTooltip(option) {
-    option.tooltip = {...option.tooltip, renderMode:'richText', confine:true,
-      backgroundColor:'rgba(255,255,255,0.70)', borderColor:'rgba(100,116,139,0.45)',
-      borderWidth:1, padding:[4, 7], shadowBlur:0,
-      textStyle:{...option.tooltip?.textStyle, color:'#172033'},
-      position:(point, params, _element, _rect, size) =>
-        observationTooltipPosition(chart, point, params, size),
-      ...(!hasPriceGuides ? {formatter:params => compactTooltip(params, labels, observationNotes)} : {})};
+    option.tooltip = {...option.tooltip, trigger:'axis', renderMode:'html',
+      extraCssText:'display:none!important', formatter:params => {
+        const text = hasPriceGuides ? dailyPriceTooltip(params, shortNames) :
+          compactTooltip(params, {}, observationNotes);
+        const line = Array.from(new Set(text.split('\n'))).join('　·　');
+        if (readout.textContent !== line) readout.textContent = line;
+        return '';
+      }};
   }
 
   function updateLayout() {
     if (!chart || disposed) return;
+    readout.textContent = '';
     updateSeriesToggle();
     refreshPriceGuides(chart.getOption().dataZoom);
     const zooms = chart.getOption().dataZoom;
