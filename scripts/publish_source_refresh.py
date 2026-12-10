@@ -21,7 +21,7 @@ def reconcile_report(root):
     if not path.exists():
         return
     sys.path.insert(0, str(root))
-    from scripts.probe_all_sources import jobs
+    from scripts.probe_all_sources import jobs, mark_pending_market_reports
     stored = {key: date for key, _, _, date, _ in jobs()}
     report = json.loads(path.read_text())
     rows = []
@@ -34,6 +34,7 @@ def reconcile_report(root):
                          "pipeline_lag" if date < source else "source_behind_repository" if date > source else
                          "snapshot_verified" if row.get("verification_method") == "snapshot" else "at_source_latest")
         rows.append(row)
+    mark_pending_market_reports(rows)
     report["sources"] = rows
     report["repository_reconciled_at"] = datetime.now(timezone.utc).isoformat()
     path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")

@@ -838,6 +838,21 @@ def check(job):
     return row
 
 
+def mark_pending_market_reports(rows):
+    # A recent completed US equity observation confirms that the exchange was open.
+    # A daily options report can be published later than the index close.
+    reference = max((r["source_latest"] for r in rows
+                     if r["id"] in {"SPX", "RSP", "^NDX"} and r.get("source_latest")
+                     and r.get("verification_method") == "live"), default=None)
+    daily = {"SPX", "RSP", "^NDX", "SP500", "VIXCLS", "VXVCLS", "VXNCLS",
+             "VVIX_TERM", "VIX9D", "DSPX", "SKEW", "VIXEQ", "COR3M", "MOVE", "SPX_PCR"}
+    for row in rows:
+        if (reference and row["id"] in daily and row["status"] == "at_source_latest"
+                and row["source_latest"] < reference):
+            row["status"] = "awaiting_publication"
+            row["live_probe_note"] = f"已核实美股交易日 {reference}，目前可核实的源数据截至 {row['source_latest']}。"
+
+
 def main():
     import argparse
     parser = argparse.ArgumentParser()
@@ -851,7 +866,7 @@ def main():
     config = jobs()
     current = {key: (charts, cadence) for key, charts, cadence, *_ in config}
     rows = [dict(row, charts=current[row["id"]][0]) for row in rows if row["id"] in current]
-    retry = {row["id"] for row in rows if row["status"] in ("unverified", "source_behind_repository", "pipeline_lag", "live_only")}
+    retry = {row["id"] for row in rows if row["status"] in ("unverified", "source_behind_repository", "pipeline_lag", "live_only", "awaiting_publication")}
     retry.update(job[0] for job in config if job[0] not in {row["id"] for row in rows})
     rows = [row for row in rows if row["id"] not in retry]
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -859,6 +874,7 @@ def main():
         for future in as_completed(tasks):
             row = future.result(); rows.append(row)
             print(row["id"], row["repository_latest"], "->", row["source_latest"], row["status"], flush=True)
+    mark_pending_market_reports(rows)
     payload = {"checked_at": datetime.now(timezone.utc).isoformat(), "chart_numbering": CHART_NUMBERING,
                "sources": sorted(rows,key=lambda r:r["id"]),
                "elapsed_seconds": round(time.monotonic()-started, 3), **_PROBE_STATS}

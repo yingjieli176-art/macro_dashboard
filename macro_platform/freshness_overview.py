@@ -125,6 +125,7 @@ def source_rows(path=SOURCE_REPORT):
             row["charts"] = [MACRO_DISPLAY_NUMBER["infrastructure_cds"]]
     labels = {"at_source_latest": "与本次源站返回一致",
               "snapshot_verified": "使用最近一次已验快照（实时接口限流）",
+              "awaiting_publication": "最新交易日数据待核实",
               "pipeline_lag": "本地落后源站",
               "source_behind_repository": "源站本次导出较旧，保留较新已验数据",
               "live_only": "页面实时构建，核对图表日期", "unverified": "源站尚未核实"}
