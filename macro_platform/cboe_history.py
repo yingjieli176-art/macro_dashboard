@@ -97,6 +97,34 @@ def supplement_closes(records, symbol, now, get, *, bounds=(0, math.inf)):
                     url = quote_url
         except (requests.RequestException, ValueError, KeyError, TypeError, OverflowError) as exc:
             print(f"Cboe {symbol} closing quote unavailable: {type(exc).__name__}")
+    if symbol in ("DSPX", "VIXEQ", "SKEW") and max(additions, default=last) < completed_date(now):
+        from macro_platform.market_history import completed_daily_closes
+        for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
+            mirror = f"https://{host}/v8/finance/chart/%5E{symbol}?range=1mo&interval=1d"
+            try:
+                response = get(mirror, headers={"User-Agent": "Mozilla/5.0"}, timeout=(5, 15))
+                response.raise_for_status()
+                nodes = response.json()["chart"]["result"]
+                if len(nodes) != 1:
+                    continue
+                meta = nodes[0]["meta"]
+                if (meta.get("symbol"), meta.get("instrumentType"), meta.get("dataGranularity")) != (
+                        "^" + symbol, "INDEX", "1d"):
+                    continue
+                bars = completed_daily_closes(nodes[0], now=now, include_saved=False)
+                closes = {r.observation_date.date(): round(float(r.close), 2) for r in bars.itertuples()}
+                # Verify the overlapping official close before accepting the mirror's newer bars.
+                if closes.get(last) != round(records[-1]["close"], 2):
+                    continue
+                newer = {day: value for day, value in closes.items()
+                         if max(additions, default=last) < day <= completed_date(now)
+                         and day.weekday() < 5 and bounds[0] <= value <= bounds[1]}
+                if newer:
+                    additions.update(newer)
+                    url = mirror
+                    break
+            except (requests.RequestException, KeyError, TypeError, ValueError, OverflowError):
+                continue
     if not additions:
         return records, None
     return records + [{"observation_date": day.isoformat(), "close": additions[day]}

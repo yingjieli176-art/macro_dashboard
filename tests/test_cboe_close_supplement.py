@@ -29,6 +29,27 @@ class CboeCloseSupplementTests(unittest.TestCase):
         payload["timestamp"] = "2026-11-09 20:00:00"
         self.assertEqual(supplement_closes(PREVIOUS, "VIXEQ", NOW, get), (PREVIOUS, None))
 
+    def test_dispersion_mirror_requires_matching_index_and_overlapping_close(self):
+        epoch = lambda day: int(datetime(2026, 11, day, 14, 30, tzinfo=timezone.utc).timestamp())
+        meta = {"symbol": "^DSPX", "instrumentType": "INDEX", "dataGranularity": "1d",
+                "exchangeTimezoneName": "America/New_York",
+                "currentTradingPeriod": {"regular": {"start": epoch(9), "end": epoch(9) + 23400}}}
+        closes = [47.42, 40.65]
+        node = {"meta": meta, "timestamp": [epoch(6), epoch(9)],
+                "indicators": {"quote": [{"close": closes}]}}
+        def get(url, **kwargs):
+            if "yahoo" in url:
+                return response({"chart": {"result": [node]}})
+            raise requests.HTTPError("Cboe unavailable")
+        records, url = supplement_closes(PREVIOUS, "DSPX", NOW, get)
+        self.assertIn("yahoo", url)
+        self.assertEqual(records[-1], {"observation_date": "2026-11-09", "close": 40.65})
+        closes[0] = 1
+        self.assertEqual(supplement_closes(PREVIOUS, "DSPX", NOW, get), (PREVIOUS, None))
+        closes[0] = 47.42
+        meta["symbol"] = "^SPX"
+        self.assertEqual(supplement_closes(PREVIOUS, "DSPX", NOW, get), (PREVIOUS, None))
+
     def test_only_confirmed_vix_close_can_supplement_the_chart_history(self):
         quote = {"symbol": "_VIX", "data": {"symbol": "^VIX", "security_type": "index",
                  "current_price": 19.92, "close": 19.92, "last_trade_time": "2026-11-09T16:15:01"}}

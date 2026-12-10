@@ -61,7 +61,7 @@ class WorkflowSafetyTests(unittest.TestCase):
         master = "dashboard-refresh.yml"
         events, content = workflow_events(master)
         self.assertEqual(events, {"schedule", "push", "workflow_dispatch"})
-        self.assertEqual(re.findall(r"cron: '([^']+)'", content), ["17 */6 * * *"])
+        self.assertEqual(re.findall(r"cron: '([^']+)'", content), ["17 4,10,16,22 * * *"])
         calls = re.findall(r"uses: \./\.github/workflows/(\S+)", content)
         reusable = set()
         for path in WORKFLOWS.glob("*.yml"):

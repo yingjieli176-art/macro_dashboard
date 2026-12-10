@@ -3,6 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 import math
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -143,22 +145,61 @@ _audit_future = None
 _audit_started = 0.0
 
 
+def _repair_page_snapshots(root, staging, report):
+    # Run the same collectors as CI against private copies. Page readers must
+    # never see partially written JSON or a collector's intermediate files.
+    for directory in ("scripts", "macro_platform", "data_snapshots"):
+        shutil.copytree(root / directory, staging / directory, ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copy2(root / "data.py", staging / "data.py")
+    snapshots = staging / "data_snapshots"
+    before = {p.relative_to(snapshots): p.read_bytes() for p in snapshots.rglob("*.json")}
+    subprocess.run([sys.executable, str(staging / "scripts/refresh_audited_sources.py"), str(report),
+                    "--output", str(staging / "recovery.json")],
+                   cwd=staging, check=True, timeout=1800, stdout=subprocess.DEVNULL)
+    for path in snapshots.rglob("*.json"):
+        name = path.relative_to(snapshots)
+        content = path.read_bytes()
+        previous = before.get(name)
+        if content == previous:
+            continue
+        target = root / "data_snapshots" / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as temp:
+            temp.write(content)
+        try:
+            # Preserve snapshots updated by a live feed or deployment during recovery.
+            if (target.read_bytes() if target.exists() else None) == previous:
+                os.replace(temp.name, target)
+        finally:
+            Path(temp.name).unlink(missing_ok=True)
+
+
 def _check_all_sources():
+    from scripts.refresh_audited_sources import recovery_plan
+
     root = SOURCE_REPORT.parents[1]
     with tempfile.TemporaryDirectory() as folder:
         output = Path(folder) / "source_dates.json"
-        subprocess.run([sys.executable, str(root / "scripts/probe_all_sources.py"), "--output", str(output)],
+        probe = [sys.executable, str(root / "scripts/probe_all_sources.py")]
+        subprocess.run([*probe, "--output", str(output)],
                        cwd=root, check=True, timeout=1500, stdout=subprocess.DEVNULL)
+        plan, _ = recovery_plan(json.loads(output.read_text()))
+        if plan:
+            _repair_page_snapshots(root, Path(folder), output)
+            verified = Path(folder) / "verified.json"
+            subprocess.run([*probe, "--retry-from", str(output), "--output", str(verified)],
+                           cwd=root, check=True, timeout=1500, stdout=subprocess.DEVNULL)
+            output = verified
         checked_at, rows = source_rows(output)
         if not rows:
             raise ValueError("全量核对未返回指标")
         return checked_at, rows
 
 
-def _current_audit():
+def _current_audit(*, opened=False):
     global _audit_future, _audit_started
     with _audit_lock:
-        if _audit_future is None or (_audit_future.done() and time.monotonic() - _audit_started >= 21600):
+        if _audit_future is None or (_audit_future.done() and (opened or time.monotonic() - _audit_started >= 21600)):
             _audit_future = _audit_pool.submit(_check_all_sources)
             _audit_started = time.monotonic()
         return _audit_future
@@ -178,7 +219,7 @@ def _display_source_audit(polling):
             checked_at, rows = source_rows()
             origin = "后台核对"
     else:
-        st.caption("正在逐项核对全部已配置源指标，完成前显示最近一次后台报告。")
+        st.caption("正在核对全部源指标并补取落后数据。完成前显示上次后台报告。")
         checked_at, rows = source_rows()
         origin = "后台核对"
     if not rows:
@@ -195,7 +236,9 @@ def _display_source_audit(polling):
 
 def render_freshness_overview(figures, *, quote_rows=None, news=None):
     import streamlit as st
-    polling = not _current_audit().done()
+    opened = not st.session_state.get("_source_audit_on_open")
+    polling = not _current_audit(opened=opened).done()
+    st.session_state["_source_audit_on_open"] = True
     st.fragment(run_every=15 if polling else None)(_display_source_audit)(polling)
     plotted = figure_rows(figures)
     with st.expander(f"数据最新时间 · {max(len(MACRO_DISPLAY_NUMBER), max(figures, default=0))} 张图 / {len(plotted)} 条曲线", expanded=False):

@@ -245,6 +245,14 @@ def hang_seng_sina():
 
 def yahoo(symbol):
     # Use the exact live request window and validation of the update job.
+    if symbol in ("BTC-USD", "ETH-USD"):
+        from macro_platform.crypto_closes import API, fetch_closes
+        today = datetime.now(timezone.utc).date()
+        closes = fetch_closes(symbol, today)
+        expected = (pd.Timestamp(today) - pd.Timedelta(days=1)).date().isoformat()
+        if expected not in closes:
+            raise ValueError(f"Coinbase has not confirmed the completed UTC candle for {expected}")
+        return expected, API.format(symbol=symbol)
     if symbol in ("^N225", "^HSI"):
         if symbol == "^N225":
             from scripts.update_nikkei225_snapshot import collect_history
