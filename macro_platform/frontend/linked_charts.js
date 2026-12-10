@@ -471,7 +471,6 @@ export default function({data, parentElement}) {
       axis.axisLabel = {...axis.axisLabel, show};
       if (!axis.axisLabel.formatter) axis.axisLabel.formatter = value =>
         Number.isFinite(value) ? value.toLocaleString('en-US',{maximumFractionDigits:2}) : '';
-      axis.axisPointer = {...axis.axisPointer, show};
       if (!show) axis.name = '';
       if (axis.position === 'right') axis.offset = show ? visibleRight++ * spacing : 0;
       else if (show) visibleLeft++;
@@ -527,20 +526,16 @@ export default function({data, parentElement}) {
 
   function observationsAtPointer(params) {
     const rows = (Array.isArray(params) ? params : [params]).filter(row => Array.isArray(row?.value));
-    const byDate = new Map();
-    for (const row of rows) {
-      const day = asTime(row.value[0]);
-      if (!byDate.has(day)) byDate.set(day, new Map());
-      byDate.get(day).set(row.seriesIndex, row);
-    }
-    // A cross-axis event can also contain a neighbour from one series.
-    // Keep a single observation date for both the label and its pointer.
-    const groups = [...byDate.values()].sort((a, b) => b.size - a.size);
-    return groups.length ? [...groups[0].values()] : [];
+    return rows.filter(row => row.axisDim === 'x' && asTime(row.value[0]) === asTime(row.axisValue));
   }
 
   function styleTooltip(option) {
     option.grid.top += 32;
+    option.xAxis.axisPointer = {...option.xAxis.axisPointer, show:true, snap:true, triggerTooltip:true,
+      label:{...option.xAxis.axisPointer?.label, show:true,
+        formatter:params => new Date(params.value).toISOString().slice(0,10)}};
+    // Include dynamically added drawdown axes as well as the original value axes.
+    for (const axis of option.yAxis) axis.axisPointer = {...axis.axisPointer, show:false, triggerTooltip:false};
     const escape = value => value.replace(/[&<>"]/g, ch => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[ch]));
     option.tooltip = {...option.tooltip, trigger:'axis', renderMode:'html', confine:true,
       transitionDuration:0, padding:[3, 7], backgroundColor:'rgba(255,255,255,.72)',
