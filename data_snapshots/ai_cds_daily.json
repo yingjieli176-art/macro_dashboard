@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "built": "2026-12-09",
-  "source_asof": "2026-12-08",
-  "source_calendar_count": 669,
+  "built": "2026-12-10",
+  "source_asof": "2026-12-09",
+  "source_calendar_count": 670,
   "source": "Open-Sourced Rates Observatory, irates.today",
   "source_url": "https://irates.today/chart_data.json",
   "methodology_url": "https://irates.today/capex.html#method",
@@ -2690,6 +2690,10 @@
         {
           "observation_date": "2026-12-08",
           "spread_bps": 142.0
+        },
+        {
+          "observation_date": "2026-12-09",
+          "spread_bps": 138.5
         }
       ]
     },
@@ -5375,6 +5379,10 @@
         {
           "observation_date": "2026-12-08",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-09",
+          "spread_bps": 143.0
         }
       ]
     },
@@ -8059,6 +8067,10 @@
         },
         {
           "observation_date": "2026-12-08",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-09",
           "spread_bps": null
         }
       ]
@@ -10745,6 +10757,10 @@
         {
           "observation_date": "2026-12-08",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-09",
+          "spread_bps": null
         }
       ]
     },
@@ -13429,6 +13445,10 @@
         },
         {
           "observation_date": "2026-12-08",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-09",
           "spread_bps": null
         }
       ]
@@ -16115,6 +16135,10 @@
         {
           "observation_date": "2026-12-08",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-09",
+          "spread_bps": null
         }
       ]
     },
@@ -18799,6 +18823,10 @@
         },
         {
           "observation_date": "2026-12-08",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-09",
           "spread_bps": null
         }
       ]
@@ -21485,14 +21513,13 @@
         {
           "observation_date": "2026-12-08",
           "spread_bps": 1132.4
+        },
+        {
+          "observation_date": "2026-12-09",
+          "spread_bps": null
         }
       ]
     }
   },
-  "retrieved_at": "2026-12-10T00:44:37.456878+00:00",
-  "nvidia_issuer_observation": {
-    "observation_date": "2026-12-09",
-    "spread_bps": 138.0,
-    "reported_trade_count": 4
-  }
+  "retrieved_at": "2026-12-10T19:45:28.356216+00:00"
 }
