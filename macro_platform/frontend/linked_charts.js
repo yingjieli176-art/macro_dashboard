@@ -187,6 +187,28 @@ export function compactTooltip(params, labels, observationNotes = {}) {
   })].join('\n');
 }
 
+// Axis-triggered tooltips receive the visible series at the selected date.
+export function observationTooltipPosition(chart, pointer, params, size) {
+  const pixels = [];
+  for (const row of Array.isArray(params) ? params : [params]) {
+    if (!Array.isArray(row?.value) || !Number.isFinite(row.value[1])) continue;
+    const pixel = chart.convertToPixel({seriesIndex:row.seriesIndex}, row.value.slice(0, 2));
+    if (Array.isArray(pixel) && pixel.every(Number.isFinite) &&
+        chart.containPixel({gridIndex:0}, pixel)) pixels.push(pixel);
+  }
+  const [x, y] = pixels.reduce((top, point) => !top || point[1] < top[1] ? point : top, null) || pointer;
+  const [width, height] = size.contentSize, [viewWidth, viewHeight] = size.viewSize;
+  const gap = 10, margin = 3;
+  const clamp = (value, limit) => Math.max(margin, Math.min(value, limit - margin));
+  let left = x - width / 2, top = y - height - gap;
+  if (top < margin) {
+    // Near the top edge, put the box beside the point to keep it visible.
+    left = x + gap + width <= viewWidth ? x + gap : x - width - gap;
+    top = y - height / 2;
+  }
+  return [clamp(left, viewWidth - width), clamp(top, viewHeight - height)];
+}
+
 function merge(target, source) {
   for (const [key, value] of Object.entries(source)) {
     if (value && typeof value === "object" && !Array.isArray(value)) {
@@ -525,6 +547,16 @@ export default function({data, parentElement}) {
     });
   }
 
+  function styleTooltip(option) {
+    option.tooltip = {...option.tooltip, renderMode:'richText', confine:true,
+      backgroundColor:'rgba(255,255,255,0.70)', borderColor:'rgba(100,116,139,0.45)',
+      borderWidth:1, padding:[4, 7], shadowBlur:0,
+      textStyle:{...option.tooltip?.textStyle, color:'#172033'},
+      position:(point, params, _element, _rect, size) =>
+        observationTooltipPosition(chart, point, params, size),
+      ...(!hasPriceGuides ? {formatter:params => compactTooltip(params, labels, observationNotes)} : {})};
+  }
+
   function updateLayout() {
     if (!chart || disposed) return;
     updateSeriesToggle();
@@ -535,7 +567,7 @@ export default function({data, parentElement}) {
     if (option.toolbox) option.toolbox.right = 54;
     // Price observations stay intact. Only derived paths and annotations
     // change with the selection; the live dataZoom bounds are preserved.
-    if (!hasPriceGuides) option.tooltip = {...option.tooltip, formatter:params => compactTooltip(params, labels, observationNotes)};
+    styleTooltip(option);
     const patch = {legend: option.legend, grid: option.grid,
       yAxis: option.yAxis, xAxis: option.xAxis, toolbox: option.toolbox, tooltip:option.tooltip};
     if (hasPriceGuides) {
@@ -571,8 +603,7 @@ export default function({data, parentElement}) {
     const option = compactLegend(withDrawdownOverlay(axisLayout(presentation())), labels, element.clientWidth, selected);
     option.series.forEach(series => {series.clip = true;});
     option.aria = {enabled:true};
-    option.tooltip = {...option.tooltip, renderMode:'richText',
-      ...(!hasPriceGuides ? {formatter:params => compactTooltip(params, labels, observationNotes)} : {})};
+    styleTooltip(option);
     // A new preset always applies its supplied window; manual zoom only
     // survives updates within that same preset.
     // Keep the presentation's reserved footer space when applying a time window.
