@@ -553,7 +553,7 @@ export default function({data, parentElement}) {
       axis.axisLine = {...axis.axisLine, show:axis.show !== false, onZero:false,
         lineStyle:{...axis.axisLine?.lineStyle, color:"#475569", width:1.5, type:"solid", opacity:1}};
       axis.splitLine = {...axis.splitLine, show:axis === guideAxis,
-        lineStyle:{...axis.splitLine?.lineStyle, color:'#a6afb8', width:1, type:'dashed', opacity:1}};
+        lineStyle:{...axis.splitLine?.lineStyle, color:'#b7bec6', width:1, type:'solid', opacity:1}};
     }
     for (const axis of option.yAxis) axis.axisPointer = {...axis.axisPointer,
       show:axis.show !== false, type:'line', snap:false, triggerTooltip:false, triggerEmphasis:false,
