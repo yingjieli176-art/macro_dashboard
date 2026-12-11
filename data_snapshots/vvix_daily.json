@@ -3,15 +3,11 @@
   "source": "Cboe Global Indices",
   "source_url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VVIX_History.csv",
   "unit": "index points",
-  "updated_at": "2026-12-10T00:45:19.576993+00:00",
-  "coverage_start": "2021-12-10",
-  "coverage_end": "2026-12-09",
+  "updated_at": "2026-12-11T01:21:11.467997+00:00",
+  "coverage_start": "2021-12-13",
+  "coverage_end": "2026-12-10",
   "record_count": 1254,
   "records": [
-    {
-      "observation_date": "2021-12-10",
-      "close": 113.85
-    },
     {
       "observation_date": "2021-12-13",
       "close": 121.07
@@ -5023,6 +5019,10 @@
     {
       "observation_date": "2026-12-09",
       "close": 99.33
+    },
+    {
+      "observation_date": "2026-12-10",
+      "close": 115.52
     }
   ]
 }
