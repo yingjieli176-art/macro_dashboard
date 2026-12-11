@@ -130,6 +130,15 @@ export function dailyPriceTooltip(params, labels) {
     return `${labels[index]} ${ratio ? '回撤比例' : '收盘'}：${text}`;
   })].join('\n');
 }
+export function thickenDataLines(option) {
+  for (const series of option.series) {
+    if (series.type !== 'line') continue;
+    const width = series.lineStyle?.width ?? 2;
+    if (width > 0) series.lineStyle = {...series.lineStyle, width:Number(width) + 1};
+  }
+  return option;
+}
+
 export function compactLegend(option, labels, width, selected = option.legend?.selected || {}) {
   const names = [...new Set(option.series.map(series => series.name))];
   const prior = option.legend || {};
@@ -606,7 +615,7 @@ export default function({data, parentElement}) {
     updateSeriesToggle();
     refreshPriceGuides(chart.getOption().dataZoom);
     const zooms = chart.getOption().dataZoom;
-    const option = sizeBars(compactLegend(withDrawdownOverlay(axisLayout(presentation())), labels, element.clientWidth, selected), zooms);
+    const option = sizeBars(compactLegend(thickenDataLines(withDrawdownOverlay(axisLayout(presentation()))), labels, element.clientWidth, selected), zooms);
     styleTooltip(option);
     fitChartHeight(option);
     if (option.toolbox) option.toolbox.right = 54;
@@ -644,7 +653,7 @@ export default function({data, parentElement}) {
         })
       : base.dataZoom.map(zoom=>({...zoom,startValue:presetStart(last,activePeriod),endValue:last}));
     if (hasPriceGuides) refreshPriceGuides(initialZoom);
-    const option = compactLegend(withDrawdownOverlay(axisLayout(presentation())), labels, element.clientWidth, selected);
+    const option = compactLegend(thickenDataLines(withDrawdownOverlay(axisLayout(presentation()))), labels, element.clientWidth, selected);
     option.series.forEach(series => {series.clip = true;});
     option.aria = {enabled:true};
     styleTooltip(option);
