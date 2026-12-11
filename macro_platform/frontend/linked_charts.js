@@ -521,7 +521,7 @@ export default function({data, parentElement}) {
       const tick = ticks[index];
       return {id:`macro-date-tick-${index}`,type:'text',$action:'replace',silent:true,
         ignore:!tick,x:tick ? left+width*tick.fraction : left,y,
-        style:{text:tick?.label || '',fill:'#475569',fontSize:width < 110 ? 8 : 9,
+        style:{text:tick?.label || '',fill:'#1e293b',fontWeight:600,fontSize:width < 110 ? 8 : 10,
           align:index === 0 ? 'left' : index === ticks.length-1 ? 'right' : 'center',
           verticalAlign:'top'}};
     });
