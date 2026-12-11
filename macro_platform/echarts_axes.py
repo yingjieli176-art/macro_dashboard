@@ -119,7 +119,7 @@ def _responsive_chart_layout(option, fig, axis_map):
     """
     option = _price_reference_annotations(option, fig)
     # Financial observation thresholds follow their own series axis, not the left axis.
-    thresholds = {"VIX/VIX3M (R1)": (1.0, "1.00"), "9D/30D (R1)": (1.0, "1.00"),
+    thresholds = {"VIX/VIX3M (R1)": (1.0, "1.00"), "VIX9D/VIX (R1)": (1.0, "1.00"),
                   "VVIX (R3)": (110.0, "110")}
     for series in option["series"]:
         threshold = thresholds.get(series["name"])
