@@ -2,6 +2,8 @@ name: Dashboard six-hour refresh
 on:
   schedule:
     - cron: '17 4,10,16,22 * * *'
+    # Catch both EST and EDT closes, with a second post-close recovery pass.
+    - cron: '35 20,21,23 * * 1-5'
   workflow_dispatch:
   push:
     branches: [main]
