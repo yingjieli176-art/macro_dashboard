@@ -25,6 +25,7 @@ class YenCarryTests(unittest.TestCase):
         self.assertAlmostEqual(rates.spread_pp.iloc[0], 3.15)
         self.assertTrue(rates.spread_pp.iloc[10:12].isna().all())
         fig = build_yen_carry_figure("1Y", us=us, japan=japan, fx=self.fx)
+        self.assertEqual(list(fig.data[0].x), list(self.days.delete([10, 11])))
         self.assertFalse(fig.data[0].connectgaps)
 
     def test_10y_spread_uses_long_yields_not_two_year_proxy(self):

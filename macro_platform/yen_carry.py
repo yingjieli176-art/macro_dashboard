@@ -210,6 +210,8 @@ def build_yen_carry_figure(date_range, *, us, japan, fx, positions=None, topix=N
     missing = []
     for frame, column, name, axis, color, dash, suffix in sources:
         view = frame.loc[frame.observation_date.ge(start)] if start is not None else frame
+        if column in ("spread_pp", "japan_curve_pp"):
+            view = view.dropna(subset=[column])
         if not view[column].notna().any():
             missing.append(name)
             continue

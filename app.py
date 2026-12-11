@@ -3415,6 +3415,7 @@ def render_nvidia_cds():
     figure = _ai_credit.build_cds_figure("5Y", payload=payload, hy_oas=hy_oas, ig_oas=ig_oas,
                                         cdx=cdx, include_nvidia_1y=False)
     _render_adaptive_macro_figure(figure, "nvidia_cds")
+    st.caption("公司 CDS 的圆点表示实际观测，线段连接相邻观测。两点之间的日期没有新增报价。")
     if not figure.data:
         st.info("暂未取得可绘制的CDS观测，请查看数据源更新状态。")
     if hy_oas.empty:
@@ -3463,6 +3464,7 @@ def render_infrastructure_cds():
     series = _ai_credit.INFRASTRUCTURE_SERIES
     figure = _ai_credit.build_cds_figure(payload=payload, series=series)
     _render_adaptive_macro_figure(figure, "infrastructure_cds")
+    st.caption("公司 CDS 的圆点表示实际观测，线段连接相邻观测。两点之间的日期没有新增报价。")
     st.dataframe(_ai_credit.cds_summary(payload, series=series), hide_index=True, width="stretch",
                  column_config={"最新CDS（bp）": st.column_config.NumberColumn(format="%.2f"),
                                 "源日历覆盖率（%）": st.column_config.NumberColumn(format="%.1f%%")})

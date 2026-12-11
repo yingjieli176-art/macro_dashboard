@@ -369,7 +369,8 @@ def build_cds_figure(date_range="5Y", payload=None, *, hy_oas=None, ig_oas=None,
         records = [r for r in records if cutoff is None or pd.Timestamp(r["observation_date"]) >= cutoff]
         if key == "sn_nvidia":
             records = _nvidia_chart_records(records, nvidia_issuer_reference(payload))
-        if not any(row["spread_bps"] is not None for row in records):
+        records = [row for row in records if row["spread_bps"] is not None]
+        if not records:
             missing.append(label)
             continue
         notes = {row["observation_date"]: row["observation_note"]
@@ -377,7 +378,7 @@ def build_cds_figure(date_range="5Y", payload=None, *, hy_oas=None, ig_oas=None,
         reported_points = node.get("quote_basis") == "reported_spot_quote"
         fig.add_trace(go.Scatter(
             x=[row["observation_date"] for row in records],
-            y=[row["spread_bps"] if row["spread_bps"] is not None else float("nan") for row in records],
+            y=[row["spread_bps"] for row in records],
             mode="markers" if reported_points else "lines+markers", name=label, connectgaps=False,
             line=dict(color=color, width=0 if reported_points else 2.1, dash="dash" if node.get("quote_basis") == "upfront_implied" else "solid"),
             marker=dict(size=7, color=color) if reported_points else dict(size=3.5),

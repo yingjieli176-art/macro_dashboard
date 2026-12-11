@@ -85,7 +85,7 @@ class AiCreditTests(unittest.TestCase):
         for adapter in (build_adaptive_echarts_option, build_safe_echarts_option):
             traces = {trace["name"]: trace for trace in adapter(fig, "1M")["series"]}
             main = traces["NVIDIA 5Y"]
-            self.assertEqual([point[1] for point in main["data"]], [135., None, 134., 139., 121., 124.])
+            self.assertEqual([point[1] for point in main["data"]], [135., 134., 139., 121., 124.])
             self.assertFalse(main["connectNulls"])
             self.assertEqual([name for name in traces if name.startswith("NVIDIA 5Y")], ["NVIDIA 5Y"])
             self.assertIn("补充成交", main["observationNotes"]["2026-11-09"])
@@ -282,7 +282,7 @@ class AiCreditTests(unittest.TestCase):
         self.assertEqual(table.loc["NVIDIA 5Y", "最新CDS（bp）"], 105.)
         self.assertEqual(table.loc["AMD 5Y", "实际观测日"], "2026-10-28")
 
-    def test_native_and_rescue_charts_keep_null_gaps_and_visible_isolated_observations(self):
+    def test_native_and_rescue_charts_connect_only_actual_observation_dates(self):
         for window in ("5Y", "1Y", "6M", "3M", "1M"):
             fig = cds.build_cds_figure(window, cds.parse_source(source()))
             self.assertEqual(len(fig.data), len(cds.CREDIT_SERIES))
@@ -290,7 +290,8 @@ class AiCreditTests(unittest.TestCase):
             for adapter in (build_adaptive_echarts_option, build_safe_echarts_option):
                 option = adapter(fig, window)
                 amd = next(s for s in option["series"] if s["name"] == "AMD 5Y")
-                self.assertEqual([p[1] for p in amd["data"]], [100., None, 110.])
+                self.assertEqual([(p[0][:10], p[1]) for p in amd["data"]],
+                                 [("2026-10-26", 100.), ("2026-10-28", 110.)])
                 self.assertTrue(amd["showSymbol"])
                 self.assertFalse(amd["connectNulls"])
             self.assertIn(cds.NVIDIA_1Y_NAME, fig.layout.meta["missing_series"])

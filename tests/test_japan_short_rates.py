@@ -46,7 +46,7 @@ class JapanShortRateTests(unittest.TestCase):
             self.assertEqual(set(traces), {JPY_3M_NAME, JPY_10Y_NAME, JPY_CURVE_NAME})
             curve = traces[JPY_CURVE_NAME]
             self.assertEqual(curve.y[-1], 1.5)
-            self.assertTrue(pd.isna(curve.y[list(curve.x).index(missing_day)]))
+            self.assertNotIn(missing_day, curve.x)
             self.assertFalse(curve.connectgaps)
             for adapter in (build_adaptive_echarts_option, build_safe_echarts_option):
                 option = adapter(fig, window)
