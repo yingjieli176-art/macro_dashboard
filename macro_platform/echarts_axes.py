@@ -118,6 +118,19 @@ def _responsive_chart_layout(option, fig, axis_map):
     geometry when a phone rotates or a browser window grows again.
     """
     option = _price_reference_annotations(option, fig)
+    # Financial observation thresholds follow their own series axis, not the left axis.
+    thresholds = {"VIX/VIX3M (R1)": (1.0, "1.00"), "9D/30D (R1)": (1.0, "1.00"),
+                  "VVIX (R3)": (110.0, "110")}
+    for series in option["series"]:
+        threshold = thresholds.get(series["name"])
+        if threshold is None:
+            continue
+        value, label = threshold
+        mark = series.setdefault("markLine", {"silent": True, "symbol": ["none", "none"], "data": []})
+        mark["data"].append({"name": "Observation threshold " + label, "yAxis": value,
+                             "lineStyle": {"color": "#a8b0ba", "width": 1, "type": "solid"},
+                             "label": {"show": True, "formatter": label, "position": "insideEndTop",
+                                       "fontSize": 10, "color": "#64748b"}})
     # Keep disabled legend labels and symbols readable on the white canvas.
     inactive_color = "#000000"
     option["legend"].update({"inactiveColor": inactive_color, "inactiveBorderColor": inactive_color})
