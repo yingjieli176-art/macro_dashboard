@@ -130,12 +130,25 @@ export function dailyPriceTooltip(params, labels) {
     return `${labels[index]} ${ratio ? '回撤比例' : '收盘'}：${text}`;
   })].join('\n');
 }
-export function thickenDataLines(option) {
-  for (const series of option.series) {
-    if (series.type !== 'line') continue;
+// Default series palette of the ECharts 6 engine bundled with the dashboard.
+const defaultLinePalette = ['#5070dd','#b6d634','#505372','#ff994d','#0ca8df','#ffd10a','#fb628b','#785db0','#3fbe95'];
+
+export function styleDataLines(option, parseColor) {
+  const palette = option.color?.length ? option.color : defaultLinePalette;
+  option.series.forEach((series, index) => {
+    if (series.type !== 'line') return;
     const width = series.lineStyle?.width ?? 2;
     if (width > 0) series.lineStyle = {...series.lineStyle, width:Number(width) + 1};
-  }
+    const original = series.lineStyle?.color ?? series.itemStyle?.color ?? palette[index % palette.length];
+    if (typeof original !== 'string') return;
+    const rgba = parseColor(original);
+    if (!rgba) return;
+    const hex = value => Math.round(value).toString(16).padStart(2, '0');
+    const color = '#' + rgba.slice(0, 3).map(channel => hex(channel * 0.80)).join('') +
+      (rgba[3] < 1 ? hex(rgba[3] * 255) : '');
+    series.lineStyle = {...series.lineStyle, color};
+    series.itemStyle = {...series.itemStyle, color};
+  });
   return option;
 }
 
@@ -271,7 +284,7 @@ export default function({data, parentElement}) {
     if (Number.isFinite(time) && Number.isFinite(point[1])) { first = Math.min(first, time); last = Math.max(last, time); }
   }
   if (first < last) base.xAxis = {...base.xAxis, min:first, max:last};
-  let chart, observer, disposed = false, frame = 0;
+  let parseColor, chart, observer, disposed = false, frame = 0;
   const stopResume = observePageResume(() => {
     if (disposed || !chart) return;
     cancelAnimationFrame(frame); frame = 0;
@@ -615,7 +628,7 @@ export default function({data, parentElement}) {
     updateSeriesToggle();
     refreshPriceGuides(chart.getOption().dataZoom);
     const zooms = chart.getOption().dataZoom;
-    const option = sizeBars(compactLegend(thickenDataLines(withDrawdownOverlay(axisLayout(presentation()))), labels, element.clientWidth, selected), zooms);
+    const option = sizeBars(compactLegend(styleDataLines(withDrawdownOverlay(axisLayout(presentation())), parseColor), labels, element.clientWidth, selected), zooms);
     styleTooltip(option);
     fitChartHeight(option);
     if (option.toolbox) option.toolbox.right = 54;
@@ -640,6 +653,7 @@ export default function({data, parentElement}) {
 
   loadEngine().then(echarts => {
     if (disposed) return;
+    parseColor = echarts.color.parse;
     const initialZoom = manualZoom && saved?.period === activePeriod && Array.isArray(saved?.zoom)
       ? saved.zoom.map(zoom => {
           // Reapply both boundaries. Do not silently jump back to the latest date.
@@ -653,7 +667,7 @@ export default function({data, parentElement}) {
         })
       : base.dataZoom.map(zoom=>({...zoom,startValue:presetStart(last,activePeriod),endValue:last}));
     if (hasPriceGuides) refreshPriceGuides(initialZoom);
-    const option = compactLegend(thickenDataLines(withDrawdownOverlay(axisLayout(presentation()))), labels, element.clientWidth, selected);
+    const option = compactLegend(styleDataLines(withDrawdownOverlay(axisLayout(presentation())), parseColor), labels, element.clientWidth, selected);
     option.series.forEach(series => {series.clip = true;});
     option.aria = {enabled:true};
     styleTooltip(option);
