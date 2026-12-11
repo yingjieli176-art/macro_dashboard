@@ -375,9 +375,9 @@ export default function({data, parentElement}) {
     if (active) option.grid.right += mobile ? spacing : 70;
     option.yAxis.push({id:'macro-peak-drawdown-axis', type:'value', gridIndex:0,
       position:'right', offset:rightAxes * spacing, name:active ? '回撤比例 (%)' : '',
-      nameLocation:'end', nameGap:12, nameTextStyle:{fontSize:11, align:'right'},
+      nameLocation:'end', nameGap:12, nameTextStyle:{fontSize:11, align:'right', color:'#1e293b', fontWeight:600},
       scale:true, show:active,
-      axisLabel:{formatter:value => `${Number(value.toFixed(2))}%`, fontSize:10,
+      axisLabel:{formatter:value => `${Number(value.toFixed(2))}%`, fontSize:10, color:'#1e293b', fontWeight:600,
         showMinLabel:false, showMaxLabel:false}, splitLine:{show:false},
       min:extent => Math.min(extent.min, 0)-Math.max((extent.max-extent.min)*.05,.05),
       max:extent => Math.max(extent.max, 0)+Math.max((extent.max-extent.min)*.05,.05)});
@@ -468,13 +468,16 @@ export default function({data, parentElement}) {
       axis.show = show;
       axis.axisLine = {...axis.axisLine, show: show && axis.axisLine?.show !== false};
       axis.axisTick = {...axis.axisTick, show, length:5, lineStyle:{...axis.axisTick?.lineStyle,color:'#64748b',width:1}};
-      axis.axisLabel = {...axis.axisLabel, show, color:'#334155', fontWeight:600};
+      axis.axisLabel = {...axis.axisLabel, show, color:'#1e293b', fontWeight:600};
+      axis.nameTextStyle = {...axis.nameTextStyle, color:'#1e293b', fontWeight:600};
       if (!axis.axisLabel.formatter) axis.axisLabel.formatter = value =>
         Number.isFinite(value) ? value.toLocaleString('en-US',{maximumFractionDigits:4}) : '';
       if (!show) axis.name = '';
       if (axis.position === 'right') axis.offset = show ? visibleRight++ * spacing : 0;
       else if (show) visibleLeft++;
     });
+    option.xAxis.axisLabel = {...option.xAxis.axisLabel, color:'#1e293b', fontWeight:600};
+    option.xAxis.nameTextStyle = {...option.xAxis.nameTextStyle, color:'#1e293b', fontWeight:600};
     option.grid.left = visibleLeft ? option.grid.left : 12;
     option.grid.right = visibleRight ? option.grid.right - (right.length - visibleRight) * lane : 12;
     return option;
