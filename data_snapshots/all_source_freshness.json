@@ -9,12 +9,12 @@
         17
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-11T01:29:49.675646+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "000852",
@@ -22,12 +22,12 @@
         17
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-11T01:29:49.676896+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0388.HK",
@@ -36,12 +36,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-11T01:29:19.613660+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/0388.HK",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0700.HK",
@@ -50,12 +50,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-11T01:29:19.460088+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/0700.HK",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "932000",
@@ -63,12 +63,12 @@
         17
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-11T01:29:50.005031+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BAMLC0A0CM",
@@ -404,12 +404,12 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-11T01:29:54.627777+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://fx.minkabu.jp/news/386802",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "FORLTTREASNET42609",
@@ -614,12 +614,12 @@
         14
       ],
       "cadence": "weekly",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-11T01:27:47.405163+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://www.mof.go.jp/jgbs/auction/calendar/tbill/tbill_nyusatsu/resul20261204.htm",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "MOVE",
@@ -875,7 +875,7 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-08",
+      "repository_latest": "2026-12-10",
       "checked_at": "2026-12-11T01:29:44.712830+00:00",
       "source_latest": null,
       "status": "unverified",
@@ -937,12 +937,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-11T01:29:57.061292+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://finance.yahoo.co.jp/quote/998405.T/history",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_1M_25D_RR_SAXO",
@@ -964,12 +964,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-11T01:29:54.628061+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://fx.minkabu.jp/news/386802",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_ATM_SAXO",
@@ -1105,12 +1105,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-09",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-11T01:29:19.781169+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://finance.sina.com.cn/stock/hkstock/HSI/klc2_kl.js",
-      "status": "pipeline_lag"
+      "status": "source_behind_repository"
     },
     {
       "id": "^N225",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 65.337,
   "shared_http_requests": 56,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-11T11:37:17.358493+00:00"
+  "repository_reconciled_at": "2026-12-11T11:40:30.119792+00:00"
 }
