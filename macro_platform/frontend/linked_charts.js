@@ -530,29 +530,47 @@ export default function({data, parentElement}) {
   }
 
   function styleTooltip(option) {
-    option.grid.top += 32;
+    const columns = element.clientWidth >= 850 ? 3 : element.clientWidth >= 520 ? 2 : 1;
+    const visible = option.series.filter(series => selected[series.name] !== false).length;
+    option.grid.top += 24 + 19 * Math.ceil(visible / columns);
     option.xAxis.axisPointer = {...option.xAxis.axisPointer, show:true, snap:true, triggerTooltip:true,
       label:{...option.xAxis.axisPointer?.label, show:true,
         formatter:params => new Date(params.value).toISOString().slice(0,10)}};
-    // Include dynamically added drawdown axes as well as the original value axes.
-    for (const axis of option.yAxis) axis.axisPointer = {...axis.axisPointer, show:false, triggerTooltip:false};
+    // Draw one horizontal guide at the cursor height. Only the date axis supplies tooltip data.
+    const guideAxis = option.yAxis.find(axis => axis.show !== false);
+    for (const axis of option.yAxis) axis.axisPointer = {...axis.axisPointer,
+      show:axis === guideAxis, type:'line', snap:false, triggerTooltip:false, triggerEmphasis:false,
+      lineStyle:{color:'#64748b',width:1,type:'dashed'}, label:{show:false}};
     const escape = value => value.replace(/[&<>"]/g, ch => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[ch]));
     option.tooltip = {...option.tooltip, trigger:'axis', renderMode:'html', confine:true,
       transitionDuration:0, padding:[3, 7], backgroundColor:'rgba(255,255,255,.72)',
       borderWidth:1, borderColor:'#94a3b8', shadowBlur:0,
       textStyle:{color:'#172033',fontSize:12},
-      axisPointer:{...option.tooltip?.axisPointer,type:'line',axis:'x',lineStyle:{color:'#64748b',width:1,type:'solid'}},
+      axisPointer:{...option.tooltip?.axisPointer,type:'line',axis:'x',lineStyle:{color:'#64748b',width:1,type:'dashed'}},
       extraCssText:'pointer-events:none;white-space:normal;overflow:visible;border-radius:3px;',
       formatter:params => {
         const rows = observationsAtPointer(params);
-        const text = hasPriceGuides ? dailyPriceTooltip(rows, shortNames) :
-          compactTooltip(rows, {}, observationNotes);
-        if (!text) return '';
-        const parts = [...new Set(text.split('\n'))].map(escape);
+        if (!rows.length) return '';
+        const day = new Date(asTime(rows[0].value[0])).toISOString().slice(0,10);
+        const items = rows.map(row => {
+          const line = (hasPriceGuides ? dailyPriceTooltip([row], shortNames) :
+            compactTooltip([row], {}, observationNotes)).split('\n').slice(1).join(' ');
+          const split = line.lastIndexOf('：');
+          const name = split < 0 ? row.seriesName : line.slice(0, split);
+          const value = split < 0 ? line : line.slice(split + 1);
+          const axis = option.yAxis[option.series[row.seriesIndex]?.yAxisIndex || 0];
+          const unit = (labels[row.seriesName] || '').match(/〔[^〕]*? · ([^〕]+)〕$/)?.[1]
+            || (axis?.name?.includes('%') ? '%' : '');
+          const suffix = unit && !value.includes(unit) ? (unit === '%' ? '%' : ' '+unit) : '';
+          const color = /^#[\da-f]{3,8}$/i.test(row.color) ? row.color : '#64748b';
+          return '<span style="overflow-wrap:anywhere"><span style="color:'+color+'">●</span> '+
+            escape(name)+' <b>'+escape(value+suffix)+'</b></span>';
+        });
         const arrow = 'position:absolute;left:var(--tip-x,50%);bottom:-5px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:rgba(255,255,255,.80);border:solid #94a3b8;border-width:0 1px 1px 0';
-        return '<div style="width:max-content;max-width:'+Math.max(80,element.clientWidth-32)+'px;line-height:17px">'+
-          parts.map(part=>'<span style="display:inline-block">'+part+'</span>').join(' · ')+
-          '</div><i aria-hidden="true" style="'+arrow+'"></i>';
+        return '<div style="width:max-content;max-width:'+Math.max(80,element.clientWidth-32)+'px;line-height:18px;font-variant-numeric:tabular-nums">'+
+          '<b>'+day+'</b><div style="display:grid;grid-template-columns:repeat('+Math.min(columns, items.length)+
+          ',minmax(0,auto));gap:1px 14px">'+items.join('')+'</div></div><i aria-hidden="true" style="'+arrow+'"></i>';
+
       },
       position:(point, params, dom, _rect, size) => {
         const row = observationsAtPointer(params)[0];
