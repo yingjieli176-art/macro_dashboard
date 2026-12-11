@@ -868,6 +868,9 @@ def main():
     rows = [dict(row, charts=current[row["id"]][0]) for row in rows if row["id"] in current]
     retry = {row["id"] for row in rows if row["status"] in ("unverified", "source_behind_repository", "pipeline_lag", "live_only", "awaiting_publication")}
     retry.update(job[0] for job in config if job[0] not in {row["id"] for row in rows})
+    # Daily observations can advance while recovery runs across a market close.
+    # Never carry a previous daily success into the final verification pass.
+    retry.update(key for key, (_, cadence) in current.items() if cadence == "daily")
     rows = [row for row in rows if row["id"] not in retry]
     with ThreadPoolExecutor(max_workers=3) as pool:
         tasks = [pool.submit(check, job) for job in config if not args.retry_from or job[0] in retry]
