@@ -517,7 +517,7 @@ export default function({data, parentElement}) {
     const ticks = evenDateTicks(lower, upper, width);
     // Fixed, independent IDs avoid graphic-group child reuse dropping labels
     // after resize. Unused slots are hidden when a narrow view needs fewer.
-    return Array.from({length:11}, (_,index) => {
+    const labels = Array.from({length:11}, (_,index) => {
       const tick = ticks[index];
       return {id:`macro-date-tick-${index}`,type:'text',$action:'replace',silent:true,
         ignore:!tick,x:tick ? left+width*tick.fraction : left,y,
@@ -525,6 +525,14 @@ export default function({data, parentElement}) {
           align:index === 0 ? 'left' : index === ticks.length-1 ? 'right' : 'center',
           verticalAlign:'top'}};
     });
+    const marks = Array.from({length:11}, (_,index) => {
+      const tick = ticks[index];
+      const x = tick ? left+width*tick.fraction : left;
+      return {id:`macro-date-mark-${index}`,type:'line',$action:'replace',silent:true,
+        ignore:!tick,z:10,shape:{x1:x,y1:y-12,x2:x,y2:y-6},
+        style:{stroke:'#475569',lineWidth:1.2}};
+    });
+    return [...labels, ...marks];
   }
 
   function observationsAtPointer(params) {
