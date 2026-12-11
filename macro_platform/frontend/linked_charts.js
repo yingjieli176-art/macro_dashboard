@@ -377,7 +377,8 @@ export default function({data, parentElement}) {
       position:'right', offset:rightAxes * spacing, name:active ? '回撤比例 (%)' : '',
       nameLocation:'end', nameGap:12, nameTextStyle:{fontSize:11, align:'right', color:'#1e293b', fontWeight:600},
       scale:true, show:active,
-      axisLabel:{formatter:value => `${Number(value.toFixed(2))}%`, fontSize:10, color:'#1e293b', fontWeight:600,
+      axisTick:{show:active,length:8,lineStyle:{color:'#273447',width:2}},
+      axisLabel:{formatter:value => `${Number(value.toFixed(2))}%`, margin:11,fontSize:11, color:'#0f172a', fontWeight:700,
         showMinLabel:false, showMaxLabel:false}, splitLine:{show:false},
       min:extent => Math.min(extent.min, 0)-Math.max((extent.max-extent.min)*.05,.05),
       max:extent => Math.max(extent.max, 0)+Math.max((extent.max-extent.min)*.05,.05)});
@@ -467,8 +468,8 @@ export default function({data, parentElement}) {
       axis.id = `macro-axis-${index}`;
       axis.show = show;
       axis.axisLine = {...axis.axisLine, show: show && axis.axisLine?.show !== false};
-      axis.axisTick = {...axis.axisTick, show, length:5, lineStyle:{...axis.axisTick?.lineStyle,color:'#64748b',width:1}};
-      axis.axisLabel = {...axis.axisLabel, show, color:'#1e293b', fontWeight:600};
+      axis.axisTick = {...axis.axisTick, show, length:8, lineStyle:{...axis.axisTick?.lineStyle,color:'#273447',width:2,opacity:1}};
+      axis.axisLabel = {...axis.axisLabel, show, margin:11, color:'#0f172a', fontWeight:700,fontSize:Math.max(11,Number(axis.axisLabel?.fontSize)||0)};
       axis.nameTextStyle = {...axis.nameTextStyle, color:'#1e293b', fontWeight:600};
       if (!axis.axisLabel.formatter) axis.axisLabel.formatter = value =>
         Number.isFinite(value) ? value.toLocaleString('en-US',{maximumFractionDigits:4}) : '';
@@ -505,23 +506,20 @@ export default function({data, parentElement}) {
     if (chart && chart.getHeight() !== height) chart.resize({height});
   }
 
-  function endpointDate(option, zooms) {
-    const zoom = (zooms || [])[0] || {};
-    const start = asTime(zoom.startValue);
-    const end = asTime(zoom.endValue);
-    const lower = Math.max(first, Number.isFinite(start) ? start : first+(last-first)*(zoom.start ?? 0)/100);
-    const upper = Math.min(last, Number.isFinite(end) ? end : first+(last-first)*(zoom.end ?? 100)/100);
-    const left = Number(option.grid.left) || 0;
-    const width = Math.max(1, element.clientWidth-left-(Number(option.grid.right)||0));
-    const y = (chart?.getHeight() || parseFloat(element.style.height))-Number(option.grid.bottom)+12;
+  function endpointDate() {
+    const model = chart.getModel();
+    const rect = model.getComponent('grid').coordinateSystem.getRect();
+    const [lower, upper] = model.getComponent('xAxis').axis.scale.getExtent();
+    const left = rect.x, width = rect.width, baseline = rect.y + rect.height;
+    const y = baseline + 12;
     const ticks = evenDateTicks(lower, upper, width);
     // Fixed, independent IDs avoid graphic-group child reuse dropping labels
     // after resize. Unused slots are hidden when a narrow view needs fewer.
     const labels = Array.from({length:11}, (_,index) => {
       const tick = ticks[index];
       return {id:`macro-date-tick-${index}`,type:'text',$action:'replace',silent:true,
-        ignore:!tick,x:tick ? left+width*tick.fraction : left,y,
-        style:{text:tick?.label || '',fill:'#1e293b',fontWeight:600,fontSize:width < 110 ? 8 : 10,
+        ignore:!tick,z:20,x:tick ? left+width*tick.fraction : left,y,
+        style:{text:tick?.label || '',fill:'#0f172a',fontWeight:700,fontSize:width < 110 ? 10 : 12,
           align:index === 0 ? 'left' : index === ticks.length-1 ? 'right' : 'center',
           verticalAlign:'top'}};
     });
@@ -529,10 +527,12 @@ export default function({data, parentElement}) {
       const tick = ticks[index];
       const x = tick ? left+width*tick.fraction : left;
       return {id:`macro-date-mark-${index}`,type:'line',$action:'replace',silent:true,
-        ignore:!tick,z:10,shape:{x1:x,y1:y-12,x2:x,y2:y-6},
-        style:{stroke:'#475569',lineWidth:1.2}};
+        ignore:!tick,z:20,shape:{x1:x,y1:baseline,x2:x,y2:baseline+9},
+        style:{stroke:'#273447',lineWidth:2.5}};
     });
-    return [...labels, ...marks];
+    return [{id:'macro-time-baseline', type:'line', silent:true, z:10,
+      shape:{x1:left,y1:baseline,x2:left+width,y2:baseline},
+      style:{stroke:'#475569',lineWidth:1.5}}, ...labels, ...marks];
   }
 
   function observationsAtPointer(params) {
@@ -616,9 +616,9 @@ export default function({data, parentElement}) {
       patch.series = option.series.map(series => ({name:series.name,
         ...(series.type === 'bar' ? {barWidth:series.barWidth} : {})}));
     }
-    patch.graphic = [...(patch.graphic || []), ...endpointDate(option, chart.getOption().dataZoom)];
     patch.xAxis = {...patch.xAxis,axisLabel:{...patch.xAxis.axisLabel,show:false},axisTick:{show:false}};
     chart.setOption(patch, {silent:true, replaceMerge:['yAxis']});
+    chart.setOption({graphic:endpointDate()}, {silent:true});
     parentElement.__macroChartState = {selected:copy(selected), zoom:chart.getOption().dataZoom,
       period:activePeriod, manualZoom, lockLatest};
   }
@@ -657,9 +657,9 @@ export default function({data, parentElement}) {
     // Replace the whole option when Streamlit reuses a mounted chart element.
     option.xAxis.axisLabel = {...option.xAxis.axisLabel,show:false};
     option.xAxis.axisTick = {show:false};
-    option.graphic = endpointDate(option, option.dataZoom);
     chart.setOption(option, {notMerge:true});
     if (hasPriceGuides) updateLayout();
+    else chart.setOption({graphic:endpointDate()}, {silent:true});
     chart.getZr().flush();
     element.setAttribute('aria-busy', 'false');
     if (seriesToggle) {
