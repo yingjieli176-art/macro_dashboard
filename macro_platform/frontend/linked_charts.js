@@ -467,8 +467,8 @@ export default function({data, parentElement}) {
       axis.id = `macro-axis-${index}`;
       axis.show = show;
       axis.axisLine = {...axis.axisLine, show: show && axis.axisLine?.show !== false};
-      axis.axisTick = {...axis.axisTick, show: show && axis.axisTick?.show !== false};
-      axis.axisLabel = {...axis.axisLabel, show};
+      axis.axisTick = {...axis.axisTick, show, length:5, lineStyle:{...axis.axisTick?.lineStyle,color:'#64748b',width:1}};
+      axis.axisLabel = {...axis.axisLabel, show, color:'#334155', fontWeight:600};
       if (!axis.axisLabel.formatter) axis.axisLabel.formatter = value =>
         Number.isFinite(value) ? value.toLocaleString('en-US',{maximumFractionDigits:4}) : '';
       if (!show) axis.name = '';
