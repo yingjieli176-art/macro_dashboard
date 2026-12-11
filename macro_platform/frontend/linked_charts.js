@@ -470,7 +470,7 @@ export default function({data, parentElement}) {
       axis.axisTick = {...axis.axisTick, show: show && axis.axisTick?.show !== false};
       axis.axisLabel = {...axis.axisLabel, show};
       if (!axis.axisLabel.formatter) axis.axisLabel.formatter = value =>
-        Number.isFinite(value) ? value.toLocaleString('en-US',{maximumFractionDigits:2}) : '';
+        Number.isFinite(value) ? value.toLocaleString('en-US',{maximumFractionDigits:4}) : '';
       if (!show) axis.name = '';
       if (axis.position === 'right') axis.offset = show ? visibleRight++ * spacing : 0;
       else if (show) visibleLeft++;
@@ -539,8 +539,9 @@ export default function({data, parentElement}) {
     // Draw one horizontal guide at the cursor height. Only the date axis supplies tooltip data.
     const guideAxis = option.yAxis.find(axis => axis.show !== false);
     for (const axis of option.yAxis) axis.axisPointer = {...axis.axisPointer,
-      show:axis === guideAxis, type:'line', snap:false, triggerTooltip:false, triggerEmphasis:false,
-      lineStyle:{color:'#64748b',width:1,type:'dashed'}, label:{show:false}};
+      show:axis.show !== false, type:'line', snap:false, triggerTooltip:false, triggerEmphasis:false,
+      lineStyle:{color:axis === guideAxis ? '#64748b' : 'transparent',width:1,type:'dashed'}, label:{show:axis.show !== false,
+        precision: 'auto', formatter: params => Number(params.value).toLocaleString('en-US',{maximumFractionDigits:4})}};
     const escape = value => value.replace(/[&<>"]/g, ch => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"}[ch]));
     option.tooltip = {...option.tooltip, trigger:'axis', renderMode:'html', confine:true,
       transitionDuration:0, padding:[3, 7], backgroundColor:'rgba(255,255,255,.72)',
