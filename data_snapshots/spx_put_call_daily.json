@@ -5,7 +5,7 @@
   "source": "Cboe Daily Market Statistics",
   "source_url": "https://www.cboe.com/markets/us/options/market-statistics/daily",
   "source_template": "https://cdn.cboe.com/data/us/options/market_statistics/daily/{}_daily_options",
-  "updated_at": "2026-12-11T01:21:38.231413+00:00",
+  "updated_at": "2026-12-11T11:37:42.804986+00:00",
   "records": [
     {
       "observation_date": "2021-12-13",
@@ -10219,11 +10219,28 @@
         "excluded_spxo_put_volume": 897,
         "method": "OCC cleared sides / 2; matched to Cboe calls and puts; SPXO excluded"
       }
+    },
+    {
+      "observation_date": "2026-12-10",
+      "ratio": 1.01,
+      "call_volume": 3144513,
+      "put_volume": 3188915,
+      "total_volume": 6333428,
+      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-10_daily_options",
+      "occ_source_url": "https://marketdata.theocc.com/volume-query?reportDate=20261210&format=csv&volumeQueryType=O&symbolType=U&symbol=SPX&reportType=D&accountType=ALL&productKind=OIND&porc=BOTH",
+      "reconciliation": {
+        "expanded_product": "SPX + SPXW + SPXO",
+        "expanded_call_volume": 3145007,
+        "expanded_put_volume": 3195173,
+        "excluded_spxo_call_volume": 494,
+        "excluded_spxo_put_volume": 6258,
+        "method": "OCC cleared sides / 2; matched to Cboe calls and puts; SPXO excluded"
+      }
     }
   ],
-  "record_count": 1253,
+  "record_count": 1254,
   "coverage_start": "2021-12-13",
-  "coverage_end": "2026-12-08",
+  "coverage_end": "2026-12-10",
   "fetch_errors": [
     {
       "date": "2026-12-09",
