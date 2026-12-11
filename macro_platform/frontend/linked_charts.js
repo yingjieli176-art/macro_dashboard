@@ -549,6 +549,11 @@ export default function({data, parentElement}) {
         formatter:params => new Date(params.value).toISOString().slice(0,10)}};
     // Draw one horizontal guide at the cursor height. Only the date axis supplies tooltip data.
     const guideAxis = option.yAxis.find(axis => axis.show !== false);
+    // Use one visible scale so differently spaced axes do not superimpose grids.
+    for (const axis of option.yAxis) {
+      axis.splitLine = {...axis.splitLine, show:axis === guideAxis,
+        lineStyle:{...axis.splitLine?.lineStyle, color:'#a6afb8', width:1, type:'dashed', opacity:1}};
+    }
     for (const axis of option.yAxis) axis.axisPointer = {...axis.axisPointer,
       show:axis.show !== false, type:'line', snap:false, triggerTooltip:false, triggerEmphasis:false,
       lineStyle:{color:axis === guideAxis ? '#64748b' : 'transparent',width:1,type:'dashed'}, label:{show:axis.show !== false,
