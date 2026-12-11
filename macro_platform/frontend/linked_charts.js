@@ -467,7 +467,6 @@ export default function({data, parentElement}) {
       }
       axis.id = `macro-axis-${index}`;
       axis.show = show;
-      axis.axisLine = {...axis.axisLine, show: show && axis.axisLine?.show !== false};
       axis.axisTick = {...axis.axisTick, show, length:8, lineStyle:{...axis.axisTick?.lineStyle,color:'#273447',width:2,opacity:1}};
       axis.axisLabel = {...axis.axisLabel, show, margin:11, color:'#0f172a', fontWeight:700,fontSize:Math.max(11,Number(axis.axisLabel?.fontSize)||0)};
       axis.nameTextStyle = {...axis.nameTextStyle, color:'#1e293b', fontWeight:600};
@@ -551,6 +550,8 @@ export default function({data, parentElement}) {
     const guideAxis = option.yAxis.find(axis => axis.show !== false);
     // Use one visible scale so differently spaced axes do not superimpose grids.
     for (const axis of option.yAxis) {
+      axis.axisLine = {...axis.axisLine, show:axis.show !== false, onZero:false,
+        lineStyle:{...axis.axisLine?.lineStyle, color:"#475569", width:1.5, type:"solid", opacity:1}};
       axis.splitLine = {...axis.splitLine, show:axis === guideAxis,
         lineStyle:{...axis.splitLine?.lineStyle, color:'#a6afb8', width:1, type:'dashed', opacity:1}};
     }
