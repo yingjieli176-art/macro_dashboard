@@ -1935,9 +1935,9 @@ def build_fig10(date_range):
     except Exception:
         short = pd.DataFrame(columns=["observation_date", "VIX9D"])
     short = sources["VIXCLS"].merge(short, on="observation_date", how="outer").sort_values("observation_date")
-    short["9D/30D"] = short["VIX9D"] / short["VIXCLS"].where(short["VIXCLS"].gt(0))
-    add_line(fig, filter_range(short, date_range), "9D/30D", "9D/30D (R1)", 2.2, "dot", "y2", " x")
-    fig.update_traces(line_color="#0891b2", selector=dict(name="9D/30D (R1)"))
+    short["VIX9D/VIX"] = short["VIX9D"] / short["VIXCLS"].where(short["VIXCLS"].gt(0))
+    add_line(fig, filter_range(short, date_range), "VIX9D/VIX", "VIX9D/VIX (R1)", 2.2, "dot", "y2", " x")
+    fig.update_traces(line_color="#0891b2", selector=dict(name="VIX9D/VIX (R1)"))
     try:
         pc = filter_range(daily_mean(load_spx_put_call_snapshot(), "SPX_PCR", 63), date_range)
     except Exception:
@@ -1977,7 +1977,7 @@ def build_fig10(date_range):
         ("SKEW 5D MA (R2)", "#92400e", "solid", 2.4),
         ("VVIX (R3)", "#dc2626", "solid", 2.2),
         ("VVIX/VIX (R4)", "#be185d", "dashdot", 2.2),
-        ("9D/30D (R1)", "#0891b2", "dot", 2.2),
+        ("VIX9D/VIX (R1)", "#0891b2", "dot", 2.2),
         ("SPX P/C 63D MA (R6)", "#15803d", "solid", 2.4),
         (_dealer_gamma.SERIES_NAME, "#334155", "solid", 2.8),
     ):
@@ -2928,7 +2928,7 @@ def render_macro_chart_9(prebuilt_fig=None):
 def render_macro_chart_10(prebuilt_fig=None):
     st.markdown(
         f'<div class="section-title">{MACRO_DISPLAY_NUMBER[10]}. VIX & VIX3M Term Structure</div>'
-        '<div class="section-description">VIX（30天≈1M） · VIX3M（VXV，约3个月） · DSPX（标普500离散度） · VIX/VXV · 9D/30D · SPX P/C 63日均（独立 R6） · SKEW 5日均 (R2) · VVIX (R3) · VVIX/VIX (R4) · GEX 做市商伽马（十亿美元，R5）</div>',
+        '<div class="section-description">VIX（30天≈1M） · VIX3M（VXV，约3个月） · DSPX（标普500离散度） · VIX/VXV · VIX9D/VIX · SPX P/C 63日均（独立 R6） · SKEW 5日均 (R2) · VVIX (R3) · VVIX/VIX (R4) · GEX 做市商伽马（十亿美元，R5）</div>',
         unsafe_allow_html=True,
     )
     base_fig = prebuilt_fig if prebuilt_fig is not None else _safe_macro_build(
