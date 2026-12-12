@@ -10,7 +10,7 @@
     "lme_price_stock": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash",
     "cochilco_inventory": "https://boletin.cochilco.cl/productos/boletin.asp?tabla=tabla4_2"
   },
-  "updated_at": "2026-12-12T08:15:08.486453+00:00",
+  "updated_at": "2026-12-12T10:42:15.133909+00:00",
   "coverage_start": "2021-12-13",
   "coverage_end": "2026-12-11",
   "counts": {
