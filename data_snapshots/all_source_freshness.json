@@ -535,12 +535,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-12",
+      "repository_latest": "2026-12-13",
       "checked_at": "2026-12-12T10:50:58.372370+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-12",
       "source_url": "https://www.federalreserve.gov/datadownload/Choose.aspx?rel=PRATES",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JPY=X",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 64.17,
   "shared_http_requests": 39,
   "shared_http_reuses": 21,
-  "repository_reconciled_at": "2026-12-13T02:03:44.875166+00:00"
+  "repository_reconciled_at": "2026-12-13T02:07:14.450207+00:00"
 }
