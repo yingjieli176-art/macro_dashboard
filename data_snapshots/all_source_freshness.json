@@ -141,12 +141,12 @@
         25
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-12",
       "checked_at": "2026-12-12T10:51:02.719927+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_HY5",
@@ -154,12 +154,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-12T10:51:31.451680+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_IG5",
@@ -167,12 +167,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-12T10:51:31.460539+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CFTC_ES_LEV_SHORT",
@@ -391,12 +391,12 @@
         25
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-12",
       "checked_at": "2026-12-12T10:51:02.747042+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://api.exchange.coinbase.com/products/ETH-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "EURUSD_1M_MINKABU",
@@ -562,12 +562,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-12",
+      "repository_latest": "2026-12-13",
       "checked_at": "2026-12-12T10:51:31.555650+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-12",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_LOAN",
@@ -575,12 +575,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-12",
+      "repository_latest": "2026-12-13",
       "checked_at": "2026-12-12T10:51:32.240760+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-12",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_REPO",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 64.17,
   "shared_http_requests": 39,
   "shared_http_reuses": 21,
-  "repository_reconciled_at": "2026-12-12T10:52:04.488504+00:00"
+  "repository_reconciled_at": "2026-12-13T02:03:44.875166+00:00"
 }
