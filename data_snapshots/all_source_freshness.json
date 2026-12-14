@@ -36,12 +36,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:23.396372+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/0388.HK",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0700.HK",
@@ -50,12 +50,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:23.206319+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/0700.HK",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "932000",
@@ -404,12 +404,12 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:58.153618+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://fx.minkabu.jp/news/386919",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "FORLTTREASNET42609",
@@ -535,12 +535,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-13",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:20.895386+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-13",
       "source_url": "https://www.federalreserve.gov/datadownload/Choose.aspx?rel=PRATES",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JPY=X",
@@ -937,12 +937,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:19:00.555387+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://finance.yahoo.co.jp/quote/998405.T/history",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_1M_25D_RR_SAXO",
@@ -964,12 +964,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:58.153846+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://fx.minkabu.jp/news/386919",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_ATM_SAXO",
@@ -1105,12 +1105,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:23.554162+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://finance.sina.com.cn/stock/hkstock/HSI/klc2_kl.js",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "^N225",
@@ -1265,12 +1265,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-13T19:18:52.246783+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_2y",
@@ -1278,12 +1278,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-13T19:18:51.467387+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_30y",
@@ -1291,12 +1291,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-11",
       "checked_at": "2026-12-13T19:18:52.247290+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "lme_3m_usd_t",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 65.346,
   "shared_http_requests": 43,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-14T10:01:12.308402+00:00"
+  "repository_reconciled_at": "2026-12-14T10:04:29.637123+00:00"
 }
