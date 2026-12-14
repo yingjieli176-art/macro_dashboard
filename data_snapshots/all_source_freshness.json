@@ -141,12 +141,12 @@
         25
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-12",
+      "repository_latest": "2026-12-13",
       "checked_at": "2026-12-13T19:18:25.063629+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-12",
       "source_url": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_HY5",
@@ -391,12 +391,12 @@
         25
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-12",
+      "repository_latest": "2026-12-13",
       "checked_at": "2026-12-13T19:18:25.093771+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-12",
       "source_url": "https://api.exchange.coinbase.com/products/ETH-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "EURUSD_1M_MINKABU",
@@ -588,12 +588,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:58.153549+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://www.jsda.or.jp/shiryoshitsu/toukei/trr/files/trrts.xls",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_TONA",
@@ -601,12 +601,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:56.098907+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://www.boj.or.jp/en/statistics/market/short/mutan/d_release/mp/mp20261211.xlsx",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "MOF_TBILL_3M_AVERAGE_AUCTION",
@@ -950,12 +950,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:19:02.268015+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_1M_MINKABU",
@@ -977,12 +977,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:19:01.837051+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_IV_QCAM",
@@ -1119,12 +1119,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:25.133329+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?period1=1607887130&period2=1797189530&interval=1d&events=history&includePrePost=false",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "^NDX",
@@ -1225,12 +1225,12 @@
         20
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:47.695120+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_3m",
@@ -1238,12 +1238,12 @@
         20
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:50.347668+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_overnight",
@@ -1251,12 +1251,12 @@
         20
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-13T19:18:47.389046+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_10y",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 65.346,
   "shared_http_requests": 43,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-13T19:19:28.062911+00:00"
+  "repository_reconciled_at": "2026-12-14T10:01:12.308402+00:00"
 }
