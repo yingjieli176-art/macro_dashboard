@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T07:45:30.988782+00:00",
+  "updated_at": "2026-12-15T15:06:49.231476+00:00",
   "retention": "rolling 5 years plus one month buffer",
   "policy": "merge fresh observations into last-known-good history; never erase a usable series on fetch failure",
   "coverage_start": "2021-11-15",
-  "coverage_end": "2026-12-14",
+  "coverage_end": "2026-12-15",
   "series": {
     "0700.HK": {
       "name": "Tencent Holdings",
       "unit": "HKD",
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
-      "record_count": 1250,
+      "record_count": 1251,
       "coverage_start": "2021-11-15",
-      "coverage_end": "2026-12-14",
-      "last_successful_fetch": "2026-12-15T07:45:30.988782+00:00",
+      "coverage_end": "2026-12-15",
+      "last_successful_fetch": "2026-12-15T15:06:49.231476+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -5017,6 +5017,10 @@
         {
           "observation_date": "2026-12-14",
           "close": 351.200012
+        },
+        {
+          "observation_date": "2026-12-15",
+          "close": 345.399994
         }
       ]
     },
@@ -5025,10 +5029,10 @@
       "unit": "HKD",
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
-      "record_count": 1250,
+      "record_count": 1251,
       "coverage_start": "2021-11-15",
-      "coverage_end": "2026-12-14",
-      "last_successful_fetch": "2026-12-15T07:45:30.988782+00:00",
+      "coverage_end": "2026-12-15",
+      "last_successful_fetch": "2026-12-15T15:06:49.231476+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -10031,6 +10035,10 @@
         {
           "observation_date": "2026-12-14",
           "close": 356.799988
+        },
+        {
+          "observation_date": "2026-12-15",
+          "close": 353.600006
         }
       ]
     },
@@ -10039,10 +10047,10 @@
       "unit": "points",
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
-      "record_count": 1250,
+      "record_count": 1251,
       "coverage_start": "2021-11-15",
-      "coverage_end": "2026-12-14",
-      "last_successful_fetch": "2026-12-15T07:45:30.988782+00:00",
+      "coverage_end": "2026-12-15",
+      "last_successful_fetch": "2026-12-15T15:06:49.231476+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -15045,6 +15053,10 @@
         {
           "observation_date": "2026-12-14",
           "close": 22332.369141
+        },
+        {
+          "observation_date": "2026-12-15",
+          "close": 22126.359375
         }
       ]
     },
@@ -15053,10 +15065,10 @@
       "unit": "points",
       "source": "Sina Finance via AKShare",
       "price_basis": "raw_close",
-      "record_count": 1250,
+      "record_count": 1251,
       "coverage_start": "2021-11-15",
-      "coverage_end": "2026-12-14",
-      "last_successful_fetch": "2026-12-15T07:45:30.988782+00:00",
+      "coverage_end": "2026-12-15",
+      "last_successful_fetch": "2026-12-15T15:06:49.231476+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -20059,6 +20071,10 @@
         {
           "observation_date": "2026-12-14",
           "close": 3632.82007
+        },
+        {
+          "observation_date": "2026-12-15",
+          "close": 3596.52002
         }
       ]
     }
