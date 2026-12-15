@@ -116,12 +116,12 @@
     },
     {
       "observation_date": "2026-12-15",
-      "observation_timestamp": "2026-12-15T07:00:00+00:00",
+      "observation_timestamp": "2026-12-15T12:30:00+00:00",
       "value": -1.45
     }
   ],
   "record_count": 22,
   "coverage_start": "2026-11-16",
   "coverage_end": "2026-12-15",
-  "updated_at": "2026-12-15T07:43:12.762014+00:00"
+  "updated_at": "2026-12-15T15:04:31.492718+00:00"
 }
