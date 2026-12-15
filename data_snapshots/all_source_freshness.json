@@ -154,12 +154,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-15T07:52:51.369045+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_IG5",
@@ -167,12 +167,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-15T07:52:51.377127+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CFTC_ES_LEV_SHORT",
@@ -562,12 +562,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-15T07:52:51.391101+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_LOAN",
@@ -575,12 +575,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-15T07:52:51.476473+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_REPO",
@@ -601,12 +601,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T07:52:51.925185+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://www.boj.or.jp/en/statistics/market/short/mutan/d_release/md/2026/md20261214.xlsx",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "MOF_TBILL_3M_AVERAGE_AUCTION",
@@ -769,12 +769,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-03",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-15T07:52:51.317627+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-03",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_COREWEAVE_CDS_5Y",
@@ -1304,12 +1304,12 @@
         23
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-15T07:52:50.905854+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "lme_stock_t",
@@ -1317,12 +1317,12 @@
         23
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-15T07:52:50.841634+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "m2_hkd",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 63.533,
   "shared_http_requests": 42,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-15T07:53:23.494702+00:00"
+  "repository_reconciled_at": "2026-12-15T15:05:15.174768+00:00"
 }
