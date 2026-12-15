@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "built": "2026-12-12",
-  "source_asof": "2026-12-11",
-  "source_calendar_count": 672,
+  "built": "2026-12-14",
+  "source_asof": "2026-12-13",
+  "source_calendar_count": 674,
   "source": "Open-Sourced Rates Observatory, irates.today",
   "source_url": "https://irates.today/chart_data.json",
   "methodology_url": "https://irates.today/capex.html#method",
@@ -2702,6 +2702,14 @@
         {
           "observation_date": "2026-12-11",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-12",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-13",
+          "spread_bps": null
         }
       ]
     },
@@ -5398,6 +5406,14 @@
         },
         {
           "observation_date": "2026-12-11",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-12",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-13",
           "spread_bps": null
         }
       ]
@@ -8096,6 +8112,14 @@
         {
           "observation_date": "2026-12-11",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-12",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-13",
+          "spread_bps": null
         }
       ]
     },
@@ -10792,6 +10816,14 @@
         },
         {
           "observation_date": "2026-12-11",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-12",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-13",
           "spread_bps": null
         }
       ]
@@ -13490,6 +13522,14 @@
         {
           "observation_date": "2026-12-11",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-12",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-13",
+          "spread_bps": null
         }
       ]
     },
@@ -16186,6 +16226,14 @@
         },
         {
           "observation_date": "2026-12-11",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-12",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-13",
           "spread_bps": null
         }
       ]
@@ -18884,6 +18932,14 @@
         {
           "observation_date": "2026-12-11",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-12",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-13",
+          "spread_bps": null
         }
       ]
     },
@@ -21581,9 +21637,17 @@
         {
           "observation_date": "2026-12-11",
           "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-12",
+          "spread_bps": null
+        },
+        {
+          "observation_date": "2026-12-13",
+          "spread_bps": null
         }
       ]
     }
   },
-  "retrieved_at": "2026-12-14T10:00:18.036521+00:00"
+  "retrieved_at": "2026-12-15T07:43:15.670479+00:00"
 }

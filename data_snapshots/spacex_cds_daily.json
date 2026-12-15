@@ -1,7 +1,7 @@
 {
   "series": "sn_spacex",
   "source_url": "https://pddata.dtcc.com/ppd/secdashboard",
-  "source_asof": "2026-12-13",
+  "source_asof": "2026-12-14",
   "records": [
     {
       "observation_date": "2026-10-27",
@@ -57,6 +57,11 @@
       "observation_date": "2026-12-11",
       "spread_bps": 305.0,
       "trade_count": 3
+    },
+    {
+      "observation_date": "2026-12-14",
+      "spread_bps": 307.5,
+      "trade_count": 2
     }
   ]
 }
