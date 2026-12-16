@@ -44,7 +44,7 @@ FAMILIES = {
     "sync_tga_daily_snapshot.py": {"TGA_DAILY"},
     "update_vixeq_snapshot.py": {"VIXEQ"},
     "update_tail_risk_snapshot.py": {"SKEW", "VVIX", "VVIX_TERM", "VIX9D", "DSPX"},
-    "update_spx_put_call_snapshot.py": {"SPX_PCR"},
+    "update_spx_put_call_snapshot.py": {"SPX_PCR", "INDEX_PCR", "EQUITY_PCR", "ETP_PCR", "TOTAL_PCR"},
     "update_nikkei225_snapshot.py": {"^N225"},
     "update_srf_usage.py": {"SRF_USAGE"},
     "update_ai_cds_snapshot.py": {"CDX_HY5", "CDX_IG5", "NVIDIA_CDS_5Y", "SN_AMD_CDS_5Y", "SN_ALPHABET_CDS_5Y",

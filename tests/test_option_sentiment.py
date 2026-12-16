@@ -1,0 +1,25 @@
+import unittest
+import pandas as pd
+from macro_platform.option_sentiment import CATEGORIES, parse_categories, compute_sentiment
+
+class OptionSentimentTests(unittest.TestCase):
+    def test_volume_reconciliation_and_missing(self):
+        payload = {"ratios": []}
+        for key, (name, volume) in CATEGORIES.items():
+            payload["ratios"].append({"name": name, "value": 0.5})
+            payload[volume] = [{"name": "VOLUME", "call": 200, "put": 100, "total": 300},
+                               {"name": "OPEN INTEREST", "call": 1, "put": 100, "total": 101}]
+        self.assertEqual(parse_categories(payload)["EQUITY_PCR"], 0.5)
+        payload["EQUITY OPTIONS"][0]["total"] = 301
+        with self.assertRaises(ValueError):
+            parse_categories(payload)
+
+    def test_no_cross_date_division(self):
+        dates = pd.bdate_range("2026-01-01", periods=8)
+        categories = pd.DataFrame({"observation_date": dates, "INDEX_PCR": 1.2,
+            "EQUITY_PCR": 0.6, "ETP_PCR": 1.0, "TOTAL_PCR": 0.9})
+        spx = pd.DataFrame({"observation_date": dates.delete(5), "SPX_PCR": 1.5})
+        result = compute_sentiment(categories, spx, 1)
+        self.assertAlmostEqual(result.loc[dates[0], "SPX_EQUITY"], 2.5)
+        self.assertTrue(pd.isna(result.loc[dates[5], "SPX_EQUITY"]))
+        self.assertAlmostEqual(result.loc[dates[0], "INDEX_EQUITY"], 2.0)

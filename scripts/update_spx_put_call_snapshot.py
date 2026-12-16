@@ -14,6 +14,8 @@ sys.path.insert(0, str(ROOT))
 from macro_platform.spx_options import (PRODUCT, EXPANDED_PRODUCT, SOURCE_TEMPLATE,
     OCC_VOLUME_URL, occ_volume_params, parse_daily, parse_expanded_daily)
 
+from macro_platform.option_sentiment import parse_categories, FIELDS
+
 OUT = ROOT / "data_snapshots/spx_put_call_daily.json"
 
 
@@ -24,13 +26,19 @@ def fetch_daily(day, now=None):
     response.raise_for_status()
     payload = response.json()
     if PRODUCT in payload:
-        return parse_daily(payload, day, now=now)
-    if EXPANDED_PRODUCT in payload:
+        row = parse_daily(payload, day, now=now)
+    elif EXPANDED_PRODUCT in payload:
         occ = requests.get(OCC_VOLUME_URL, params=occ_volume_params(day),
                            headers={"User-Agent": "MacroDashboard/1.0"}, timeout=25)
         occ.raise_for_status()
-        return parse_expanded_daily(payload, day, occ.text, now=now)
-    return parse_daily(payload, day, now=now)
+        row = parse_expanded_daily(payload, day, occ.text, now=now)
+    else:
+        row = parse_daily(payload, day, now=now)
+    try:
+        row.update(parse_categories(payload))
+    except (ValueError, KeyError, TypeError, OverflowError) as error:
+        print("Category P/C unavailable:", day, str(error), flush=True)
+    return row
 
 
 def refresh(previous, now, fetch=fetch_daily, backfill=False):
@@ -38,7 +46,11 @@ def refresh(previous, now, fetch=fetch_daily, backfill=False):
     existing = {r["observation_date"]: r for r in previous.get("records", []) if r["observation_date"] >= start}
     from macro_platform.spx_options import completed_report_date
     end = pd.Timestamp(completed_report_date(now))
-    begin = pd.Timestamp(start) if backfill or len(existing) < 700 else end - pd.Timedelta(days=14)
+    category_count = sum(all(field in row for field in FIELDS) for row in existing.values())
+    last_attempt = pd.to_datetime(previous.get("category_backfill_attempt"), utc=True, errors="coerce")
+    category_backfill = category_count < 700 and (pd.isna(last_attempt) or
+                        pd.Timestamp(now) - last_attempt >= pd.Timedelta(days=7))
+    begin = pd.Timestamp(start) if backfill or len(existing) < 700 or category_backfill else end - pd.Timedelta(days=14)
     days = [d.strftime("%Y-%m-%d") for d in pd.bdate_range(begin, end)]
     downloaded, errors = [], []
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -47,6 +59,15 @@ def refresh(previous, now, fetch=fetch_daily, backfill=False):
             try:
                 row = future.result()
                 if row is not None:
+                    # Preserve independently validated old categories if a revised source omits them.
+                    prior = existing.get(row["observation_date"], {})
+                    if not all(field in row for field in FIELDS):
+                        for field in FIELDS:
+                            prefix = field.removesuffix("_PCR")
+                            for suffix in ("_PCR", "_CALL", "_PUT", "_TOTAL"):
+                                key = prefix + suffix
+                                if key in prior:
+                                    row[key] = prior[key]
                     existing[row["observation_date"]] = row
                     downloaded.append(row)
             except Exception as exc:
@@ -62,11 +83,13 @@ def refresh(previous, now, fetch=fetch_daily, backfill=False):
     records = [existing[k] for k in sorted(existing)]
     if len(records) < 700:
         raise RuntimeError(f"SPX history too short: {len(records)}; saved snapshot retained")
-    if records == previous.get("records"):
+    if records == previous.get("records") and not category_backfill:
         return None
     return dict(product=PRODUCT, ratio_basis="put_volume/call_volume", unit="ratio", source="Cboe Daily Market Statistics",
                 source_url="https://www.cboe.com/markets/us/options/market-statistics/daily",
                 source_template=SOURCE_TEMPLATE, updated_at=now.isoformat(), records=records,
+                category_backfill_attempt=now.isoformat() if category_backfill else previous.get("category_backfill_attempt"),
+                category_record_count=sum(all(field in row for field in FIELDS) for row in records),
                 record_count=len(records), coverage_start=records[0]["observation_date"],
                 coverage_end=records[-1]["observation_date"], fetch_errors=errors)
 

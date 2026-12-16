@@ -55,7 +55,7 @@ SPECS = [
     ("vvix_daily.json", "observation_date", "", ["close"]),
     ("vix9d_daily.json", "observation_date", "", ["close"]),
     ("dspx_daily.json", "observation_date", "", ["close"]),
-    ("spx_put_call_daily.json", "observation_date", "", ["ratio"]),
+    ("spx_put_call_daily.json", "observation_date", "", ["ratio", "INDEX_PCR", "EQUITY_PCR", "ETP_PCR", "TOTAL_PCR"]),
     ("cor1m_daily.json", "observation_date", "", ["close"]),
     ("cor3m_daily.json", "observation_date", "", ["close"]),
     ("hkma_monetary_statistics.json", "end_of_month", "hk_6_range",
