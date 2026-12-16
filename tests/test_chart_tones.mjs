@@ -12,7 +12,7 @@ styleDataLines(chart, parse);
 const [line, hidden, bar] = chart.series;
 assert.equal(line.lineStyle.width, 2.9);
 assert.equal(line.lineStyle.type, 'dashed');
-assert.equal(line.lineStyle.color, '#bc5950');
+assert.equal(line.lineStyle.color, '#b35b54');
 assert.equal(line.itemStyle.color, line.lineStyle.color);
 assert.equal(hidden.lineStyle.width, 0);
 assert.equal(bar.itemStyle.color, '#15803d');

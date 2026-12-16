@@ -135,13 +135,13 @@ const defaultLinePalette = ['#5070dd','#b6d634','#505372','#ff994d','#0ca8df','#
 
 // Keep hue associations across plots and avoid neon colors on white.
 const chartTones = {
-  '#5070dd':'#5476aa', '#b6d634':'#859545', '#505372':'#585f78',
-  '#ff994d':'#c07c48', '#0ca8df':'#398da9', '#ffd10a':'#b38a35',
-  '#fb628b':'#bf657c', '#785db0':'#82689f', '#3fbe95':'#42947b',
-  '#15803d':'#43805b', '#1d4ed8':'#466eac', '#dc2626':'#bc5950',
-  '#7c3aed':'#7967ad', '#334155':'#505e70', '#0f766e':'#317a79',
-  '#c2410c':'#b36a38', '#a21caf':'#a15786', '#9333ea':'#9158a1',
-  '#db2777':'#b7567c', '#0891b2':'#36869d', '#b91c1c':'#a44845'
+  '#5070dd':'#5876a3', '#b6d634':'#86944d', '#505372':'#595f75',
+  '#ff994d':'#b97d50', '#0ca8df':'#418ba4', '#ffd10a':'#ae8a40',
+  '#fb628b':'#b7677c', '#785db0':'#80699a', '#3fbe95':'#4a927c',
+  '#15803d':'#487e5e', '#1d4ed8':'#4a6ea4', '#dc2626':'#b35b54',
+  '#7c3aed':'#7868a6', '#334155':'#515e6e', '#0f766e':'#387877',
+  '#c2410c':'#ac6b3f', '#a21caf':'#9a5983', '#9333ea':'#8c5a9a',
+  '#db2777':'#ae597a', '#0891b2':'#3e8498', '#b91c1c':'#9b4a48'
 };
 
 export function styleDataLines(option, parseColor) {
@@ -157,7 +157,9 @@ export function styleDataLines(option, parseColor) {
     const hex = value => Math.round(value).toString(16).padStart(2, '0');
     const rgb = rgba.slice(0, 3);
     const key = '#' + rgb.map(hex).join('');
-    const tone = chartTones[key] ?? '#' + rgb.map(channel => hex(channel * 0.68 + 38)).join('');
+    const gray = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    const tone = chartTones[key] ?? '#' + rgb.map(channel =>
+      hex((channel * 0.88 + gray * 0.12) * 0.68 + 38)).join('');
     const color = tone +
       (rgba[3] < 1 ? hex(rgba[3] * 255) : '');
     series.lineStyle = {...series.lineStyle, color};
