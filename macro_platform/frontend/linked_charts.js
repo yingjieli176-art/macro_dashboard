@@ -571,7 +571,7 @@ export default function({data, parentElement}) {
     panel.className = 'macro-guide-panel';
     panel.hidden = true;
     panel.style.cssText = 'padding:8px 12px;background:#f5f8fa;color:#334155;font-size:13px;border-radius:6px';
-    panel.textContent = '勾选显示参考线 · 分位数按当前区间计算，固定值按 Y 轴单位输入';
+    panel.textContent = '仅列出已显示的指标 · 修改即显示参考线，取消勾选可隐藏 · 其他指标请先点亮图例';
     element.before(panel);
     button.onclick = () => {
       panel.hidden = !panel.hidden;
@@ -621,27 +621,46 @@ export default function({data, parentElement}) {
         unit.textContent = fixed ? '' : '%';
       }
       syncInput();
+      function enableGuide() {
+        check.checked = true;
+        state.enabled = true;
+        updateLayout();
+      }
       mode.onchange = () => {
         state.mode = mode.value;
         syncInput();
-        updateLayout();
+        enableGuide();
       };
       const output = document.createElement('output');
       row.append(label, select, mode, input, unit, output);
       panel.append(row);
-      rows.push({index, series, state, output});
+      function syncVisibility() {
+        const first = series.findIndex(item => selected[item.name] !== false);
+        row.style.display = first < 0 ? 'none' : 'flex';
+        series.forEach((item, i) => {
+          select.options[i].hidden = selected[item.name] === false;
+          select.options[i].disabled = select.options[i].hidden;
+        });
+        if (first >= 0 && selected[series[state.source].name] === false) {
+          state.source = first;
+          select.selectedIndex = first;
+          check.checked = state.enabled = false;
+        }
+      }
+      syncVisibility();
+      rows.push({index, series, state, output, syncVisibility});
       check.onchange = () => {
         state.enabled = check.checked;
         updateLayout();
       };
       select.onchange = () => {
         state.source = select.selectedIndex;
-        updateLayout();
+        enableGuide();
       };
       input.oninput = () => {
         if (input.value && input.validity.valid) {
           state[state.mode] = input.valueAsNumber;
-          updateLayout();
+          enableGuide();
         }
       };
       input.onchange = syncInput;
@@ -775,6 +794,7 @@ export default function({data, parentElement}) {
   function updateLayout() {
     if (!chart || disposed) return;
     updateSeriesToggle();
+    for (const row of rows) row.syncVisibility();
     refreshPriceGuides(chart.getOption().dataZoom);
     const zooms = chart.getOption().dataZoom;
     const option = sizeBars(compactLegend(styleDataLines(withDrawdownOverlay(axisLayout(presentation())), parseColor), labels, element.clientWidth, selected), zooms);
