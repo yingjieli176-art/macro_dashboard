@@ -684,7 +684,7 @@ export default function({data, parentElement}) {
         ignore ? '区间内无数据' : '= ' + formatted;
       graphics.push({id, type:'line', $action:'replace', silent:true, ignore, z:7,
         shape:{x1:rect.x, x2:rect.x + rect.width, y1:y ?? 0, y2:y ?? 0},
-        style:{stroke:color, lineWidth:1.2, lineDash:[6,4]}});
+        style:{stroke:color, lineWidth:1.5}});
       const right = chart.getModel().getComponent('yAxis', index).option.position === 'right';
       graphics.push({id:id + '-label', type:'text', $action:'replace', silent:true, ignore, z:8,
         x:right ? rect.x + rect.width - 3 : rect.x + 3, y:y ?? 0,
@@ -742,8 +742,10 @@ export default function({data, parentElement}) {
     for (const axis of option.yAxis) {
       axis.axisLine = {...axis.axisLine, show:axis.show !== false, onZero:false,
         lineStyle:{...axis.axisLine?.lineStyle, color:"#8594a3", width:1.5, type:"solid", opacity:1}};
-      axis.splitLine = {...axis.splitLine, show:axis.show !== false,
-        lineStyle:{...axis.splitLine?.lineStyle, color:axis === guideAxis ? '#cdd4da' : '#e1e6ea', width:1, type:'solid', opacity:1}};
+      // Alternate grid strokes on one visible axis without reducing tick precision.
+      axis.splitLine = {...axis.splitLine, show:axis === guideAxis,
+        lineStyle:{...axis.splitLine?.lineStyle, color:['#b5c1ce', 'transparent'],
+          width:1, type:'dashed', opacity:0.42}};
     }
     for (const axis of option.yAxis) axis.axisPointer = {...axis.axisPointer,
       show:axis.show !== false, type:'line', snap:false, triggerTooltip:false, triggerEmphasis:false,
