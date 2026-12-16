@@ -25,19 +25,28 @@ def fetch_daily(day, now=None):
         return None  # No report on holidays or before publication; never write a zero.
     response.raise_for_status()
     payload = response.json()
-    if PRODUCT in payload:
-        row = parse_daily(payload, day, now=now)
-    elif EXPANDED_PRODUCT in payload:
-        occ = requests.get(OCC_VOLUME_URL, params=occ_volume_params(day),
-                           headers={"User-Agent": "MacroDashboard/1.0"}, timeout=25)
-        occ.raise_for_status()
-        row = parse_expanded_daily(payload, day, occ.text, now=now)
-    else:
-        row = parse_daily(payload, day, now=now)
     try:
-        row.update(parse_categories(payload))
+        categories = parse_categories(payload)
     except (ValueError, KeyError, TypeError, OverflowError) as error:
-        print("Category P/C unavailable:", day, str(error), flush=True)
+        print("::warning::Category P/C unavailable:", day, str(error), flush=True)
+        categories = {}
+    try:
+        if PRODUCT in payload:
+            row = parse_daily(payload, day, now=now)
+        elif EXPANDED_PRODUCT in payload:
+            occ = requests.get(OCC_VOLUME_URL, params=occ_volume_params(day),
+                               headers={"User-Agent": "MacroDashboard/1.0"}, timeout=25)
+            occ.raise_for_status()
+            row = parse_expanded_daily(payload, day, occ.text, now=now)
+        else:
+            row = parse_daily(payload, day, now=now)
+    except (requests.RequestException, ValueError, KeyError, TypeError, OverflowError) as error:
+        if not categories:
+            raise
+        # The four Cboe totals do not depend on OCC's SPXO reconciliation.
+        row = {"observation_date": day, "source_url": SOURCE_TEMPLATE.format(day),
+               "_spx_error": str(error)[:180]}
+    row.update(categories)
     return row
 
 
@@ -52,6 +61,9 @@ def refresh(previous, now, fetch=fetch_daily, backfill=False):
                         pd.Timestamp(now) - last_attempt >= pd.Timedelta(days=7))
     begin = pd.Timestamp(start) if backfill or len(existing) < 700 or category_backfill else end - pd.Timedelta(days=14)
     days = [d.strftime("%Y-%m-%d") for d in pd.bdate_range(begin, end)]
+    # Retry holes on known report dates even after the initial history pass.
+    days = sorted(set(days).union(d for d, r in existing.items()
+                                 if "ratio" not in r or not all(f in r for f in FIELDS)))
     downloaded, errors = [], []
     with ThreadPoolExecutor(max_workers=8) as pool:
         jobs = {pool.submit(fetch, day, now): day for day in days}
@@ -61,6 +73,9 @@ def refresh(previous, now, fetch=fetch_daily, backfill=False):
                 if row is not None:
                     # Preserve independently validated old categories if a revised source omits them.
                     prior = existing.get(row["observation_date"], {})
+                    if "_spx_error" in row:
+                        errors.append({"date": jobs[future], "error": row.pop("_spx_error")})
+                        row = {**prior, **row}
                     if not all(field in row for field in FIELDS):
                         for field in FIELDS:
                             prefix = field.removesuffix("_PCR")
@@ -81,8 +96,13 @@ def refresh(previous, now, fetch=fetch_daily, backfill=False):
     if not downloaded:
         raise RuntimeError("No verified SPX reports downloaded; saved snapshot retained")
     records = [existing[k] for k in sorted(existing)]
-    if len(records) < 700:
+    spx_dates = [r["observation_date"] for r in records if "ratio" in r]
+    if len(spx_dates) < 700:
         raise RuntimeError(f"SPX history too short: {len(records)}; saved snapshot retained")
+    for field in FIELDS:
+        latest = max((r["observation_date"] for r in records if field in r), default="")
+        if latest < spx_dates[-1]:
+            print(f"::warning::{field} last observed {latest or 'never'}, SPX through {spx_dates[-1]}")
     if records == previous.get("records") and not category_backfill:
         return None
     return dict(product=PRODUCT, ratio_basis="put_volume/call_volume", unit="ratio", source="Cboe Daily Market Statistics",
@@ -90,8 +110,8 @@ def refresh(previous, now, fetch=fetch_daily, backfill=False):
                 source_template=SOURCE_TEMPLATE, updated_at=now.isoformat(), records=records,
                 category_backfill_attempt=now.isoformat() if category_backfill else previous.get("category_backfill_attempt"),
                 category_record_count=sum(all(field in row for field in FIELDS) for row in records),
-                record_count=len(records), coverage_start=records[0]["observation_date"],
-                coverage_end=records[-1]["observation_date"], fetch_errors=errors)
+                record_count=len(records), coverage_start=spx_dates[0],
+                coverage_end=spx_dates[-1], fetch_errors=errors)
 
 
 def main():

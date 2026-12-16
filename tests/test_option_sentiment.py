@@ -34,3 +34,16 @@ class OptionSentimentTests(unittest.TestCase):
         trace = next(t for t in fig.data if t.name == "VVIX (R3)")
         self.assertEqual(pd.Timestamp(trace.x[-1]), dates[-1])
         self.assertEqual(trace.y[-1], 110)
+
+    def test_category_history_survives_spx_failure(self):
+        from unittest.mock import patch, Mock
+        from scripts.update_spx_put_call_snapshot import fetch_daily
+        payload = {"ratios": []}
+        for name, volume in CATEGORIES.values():
+            payload["ratios"].append({"name": name, "value": 0.5})
+            payload[volume] = [{"name": "VOLUME", "call": 20, "put": 10, "total": 30}]
+        with patch("scripts.update_spx_put_call_snapshot.requests.get",
+                   return_value=Mock(status_code=200, json=lambda: payload)):
+            row = fetch_daily("2026-12-09")
+        self.assertEqual(row["INDEX_PCR"], 0.5)
+        self.assertNotIn("ratio", row)
