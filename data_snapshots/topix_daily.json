@@ -3,10 +3,6 @@
   "source_url": "https://finance.yahoo.co.jp/quote/998405.T/history",
   "records": [
     {
-      "observation_date": "2021-12-09",
-      "close": 1990.79
-    },
-    {
       "observation_date": "2021-12-10",
       "close": 1975.48
     },
@@ -4901,6 +4897,10 @@
     {
       "observation_date": "2026-12-15",
       "close": 3785.84
+    },
+    {
+      "observation_date": "2026-12-16",
+      "close": 3748.34
     }
   ]
 }
