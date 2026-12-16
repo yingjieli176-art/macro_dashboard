@@ -404,12 +404,12 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T01:12:57.799970+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://fx.minkabu.jp/news/387171",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "FORLTTREASNET42609",
@@ -874,12 +874,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-16T01:12:45.935588+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-14_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-15，目前可核实的源数据截至 2026-12-14。"
     },
     {
@@ -964,12 +964,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T01:12:57.800190+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://fx.minkabu.jp/news/387171",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_ATM_SAXO",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 67.988,
   "shared_http_requests": 56,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-16T04:46:59.888365+00:00"
+  "repository_reconciled_at": "2026-12-16T04:50:15.605620+00:00"
 }
