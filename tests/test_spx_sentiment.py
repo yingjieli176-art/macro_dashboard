@@ -105,7 +105,7 @@ class SpxSentimentTests(unittest.TestCase):
         fig = ns["build_fig10"]("1M")
         traces = {t.name: t for t in fig.data}
         self.assertEqual(list(pd.Series(traces["VIX/VIX3M (R1)"].y).dropna()), [.8, 0.])
-        self.assertEqual(list(pd.Series(traces["9D/30D (R1)"].y).dropna()), [.9])
+        self.assertEqual(list(pd.Series(traces["VIX9D/VIX (R1)"].y).dropna()), [.9])
         self.assertEqual(list(pd.Series(traces["VVIX/VIX (R4)"].y).dropna()), [5.])
         self.assertEqual(list(pd.Series(traces["SPX P/C 63D MA (R6)"].y).dropna()), [1.13])
         for adapter in (build_adaptive_echarts_option, build_safe_echarts_option):
@@ -114,7 +114,7 @@ class SpxSentimentTests(unittest.TestCase):
             axes = {series["name"]: series["yAxisIndex"] for series in option["series"]}
             self.assertEqual(axes["VIX/VIX3M (R1)"], 1)
             self.assertEqual(axes["VVIX/VIX (R4)"], 4)
-            self.assertEqual(axes["9D/30D (R1)"], 1)
+            self.assertEqual(axes["VIX9D/VIX (R1)"], 1)
             self.assertEqual(axes["SPX P/C 63D MA (R6)"], 6)
             self.assertTrue(all(axis["scale"] for axis in option["yAxis"]))
             self.assertFalse(any("VIX3M−VIX" in name for name in axes))

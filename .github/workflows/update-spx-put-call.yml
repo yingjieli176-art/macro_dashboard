@@ -1,10 +1,5 @@
 name: Refresh official SPX put-call volume history
 on:
-  push:
-    branches: [main]
-    paths:
-      - scripts/update_spx_put_call_snapshot.py
-      - macro_platform/option_sentiment.py
   workflow_dispatch:
   workflow_call:
 permissions:
