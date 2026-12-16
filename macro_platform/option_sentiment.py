@@ -78,7 +78,6 @@ def compute_sentiment(categories, spx, window=5):
     source = {field: _series(categories, field) for field in FIELDS}
     source["SPX_PCR"] = _series(spx, "SPX_PCR")
     # Calculate separately on actual reported dates, then align only identical dates.
-    daily = pd.concat(source, axis=1).sort_index()
     averaged = pd.concat({key: series.rolling(window, min_periods=window).mean()
                           for key, series in source.items()}, axis=1).sort_index()
     denominator = averaged["EQUITY_PCR"].where(averaged["EQUITY_PCR"].gt(0))
@@ -101,8 +100,7 @@ def build_figure(categories=None, spx=None, vvix=None, vix9d=None, vix=None, win
     base = _series(vix, "VIXCLS")
     # Use actual common dates; never carry a previous day's denominator forward.
     data = data.join((short / base.where(base.gt(0))).rename("VIX9D/VIX"), how="outer")
-    if vvix is not None:
-        data["VVIX"] = _series(vvix, "VVIX")
+    data = data.join(_series(vvix, "VVIX").rename("VVIX"), how="outer")
     fig = go.Figure()
     specs = [
         ("SPX_PCR", "SPX P/C", "y", "#15803d"),

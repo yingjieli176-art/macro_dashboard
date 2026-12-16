@@ -23,3 +23,14 @@ class OptionSentimentTests(unittest.TestCase):
         self.assertAlmostEqual(result.loc[dates[0], "SPX_EQUITY"], 2.5)
         self.assertTrue(pd.isna(result.loc[dates[5], "SPX_EQUITY"]))
         self.assertAlmostEqual(result.loc[dates[0], "INDEX_EQUITY"], 2.0)
+
+    def test_later_vvix_date_kept(self):
+        from macro_platform.option_sentiment import build_figure
+        dates = pd.bdate_range("2026-01-01", periods=8)
+        spx = pd.DataFrame({"observation_date": dates[:7], "SPX_PCR": 1.2})
+        empty = pd.DataFrame({"observation_date": [], "INDEX_PCR": [], "EQUITY_PCR": [], "ETP_PCR": [], "TOTAL_PCR": []})
+        vvix = pd.DataFrame({"observation_date": dates, "VVIX": 110.0})
+        fig = build_figure(categories=empty, spx=spx, vvix=vvix, window=1)
+        trace = next(t for t in fig.data if t.name == "VVIX (R3)")
+        self.assertEqual(pd.Timestamp(trace.x[-1]), dates[-1])
+        self.assertEqual(trace.y[-1], 110)
