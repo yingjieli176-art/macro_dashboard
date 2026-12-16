@@ -93,6 +93,7 @@ def compute_sentiment(categories, spx, window=5):
 
 def build_figure(categories=None, spx=None, vvix=None, vix9d=None, vix=None, window=5):
     import plotly.graph_objects as go
+    from macro_platform.market_history import us_regular_closed
     categories = load_categories() if categories is None else categories
     spx = load_spx_put_call_snapshot() if spx is None else spx
     data = compute_sentiment(categories, spx, window)
@@ -122,8 +123,11 @@ def build_figure(categories=None, spx=None, vvix=None, vix9d=None, vix=None, win
             continue
         # Distinct axes, shared time axis. Calendar holidays are not fabricated.
         values = data[field].sort_index()
+        # Keep actual holiday prints and every missing regular session.
+        closed = [day for day in values.index[values.isna()] if us_regular_closed(day)]
+        values = values.drop(index=closed)
         fig.add_trace(go.Scatter(x=values.index, y=values, name=name, yaxis=axis, mode="lines",
-                                 line={"color": color, "width": 2.4}, connectgaps=False,
+                                 meta={"session_calendar": "us_regular"}, line={"color": color, "width": 2.4}, connectgaps=False,
                                  hovertemplate="%{y:.3f}<extra>%{fullData.name}</extra>"))
     fig.update_layout(yaxis={"title": "P/C · x"},
                       meta={"missing_series": missing, "axis_order": ["y", "y2", "y3", "y4", "y5"],

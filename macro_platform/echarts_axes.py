@@ -286,6 +286,24 @@ def _trace_geometry(series, trace):
                             "data": [{"yAxis": 0}]})
 
 
+def _closed_session_gap(trace, day):
+    # A different series can have genuine observations on a US holiday.
+    # Only omit *empty* points for known regular-session series.
+    meta = getattr(trace, "meta", None)
+    calendar = meta.get("session_calendar") if isinstance(meta, dict) else None
+    if calendar is None:
+        name = (getattr(trace, "name", None) or "").strip()
+        if not name.startswith(("SPX ", "SPX/", "S&P 500", "NASDAQ-100", "RSP ",
+                                "VVIX ", "VVIX/", "VIX9D/", "VXN−VIX", "VIXEQ",
+                                "COR3M", "DSPX", "SKEW ", "Index P/C", "Equity P/C",
+                                "ETP P/C", "Total P/C")):
+            return False
+    elif calendar != "us_regular":
+        return False
+    from macro_platform.market_history import us_regular_closed
+    return us_regular_closed(day)
+
+
 def build_safe_echarts_option(fig, date_range="1Y"):
     """Minimal native ECharts rescue path, independent of the rich adapter.
 
@@ -331,6 +349,8 @@ def build_safe_echarts_option(fig, date_range="1Y"):
             # Keep the original date and a null gap even if this source did
             # not report a value. Skipping points shifts sparse chart series
             # and would silently fabricate a continuous line.
+            if value is None and _closed_session_gap(trace, when):
+                continue
             points.append([when.isoformat(), value])
             if value is not None:
                 latest = when if latest is None else max(latest, when)
@@ -452,8 +472,10 @@ def build_adaptive_echarts_option(fig, date_range="1Y"):
                 if timestamp.tzinfo is not None:
                     timestamp = timestamp.tz_localize(None)
                 timestamp_text = timestamp.isoformat()
-                number = float(y)
+                number = float("nan") if y is None or y is pd.NA else float(y)
                 if not math.isfinite(number):
+                    if _closed_session_gap(trace, timestamp):
+                        continue
                     number = None
                 else:
                     number = round(number, 8)

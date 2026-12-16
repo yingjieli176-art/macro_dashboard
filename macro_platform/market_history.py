@@ -163,6 +163,12 @@ def _us_business_day():
     return pd.offsets.CustomBusinessDay(calendar=calendar)
 
 
+def us_regular_closed(day):
+    """Regular US equity/options calendar, for missing chart points only."""
+    stamp = pd.Timestamp(day).normalize()
+    return stamp == pd.Timestamp("2025-01-09") or not _us_business_day().is_on_offset(stamp)
+
+
 def latest_us_session(now=None):
     """Last regular US equity trading date after the close publication buffer."""
     from macro_platform.tail_risk import completed_date
