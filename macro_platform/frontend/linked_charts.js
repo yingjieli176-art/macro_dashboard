@@ -709,7 +709,7 @@ export default function({data, parentElement}) {
       graphics.push({id:id + '-label', type:'text', $action:'replace', silent:true, ignore, z:8,
         x:right ? rect.x + rect.width - 3 : rect.x + 3, y:y ?? 0,
         style:{text:ignore ? '' : item.name + (fixed ? ' 固定值' : ' P' + state.percent) + ' · ' + formatted,
-          fontSize:11, fill:color, backgroundColor:'rgba(255,255,255,.92)', padding:[2,3],
+          fontSize:11, fill:color, padding:[2,3],
           width:Math.max(20, rect.width - 14), overflow:'truncate',
           align:right ? 'right' : 'left', verticalAlign:y < rect.y + 22 ? 'top' : 'bottom'}});
     }
