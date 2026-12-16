@@ -1,6 +1,52 @@
 // App-owned component. Never reach into Streamlit's React internals.
 const copy = value => JSON.parse(JSON.stringify(value));
 
+const guideFile = 'static/chart_guides.json';
+const guideApi = 'https://api.github.com/repos/yingjieli176-art/macro_dashboard/contents/' + guideFile;
+
+async function readGuideFile(token) {
+  const headers = token ? {Authorization:'Bearer ' + token} : {};
+  const response = await fetch(guideApi + '?ref=main', {
+    headers, cache:'no-store', signal:AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error('GitHub 读取失败 (' + response.status + ')，请检查授权或稍后重试');
+  const file = await response.json();
+  const bytes = Uint8Array.from(atob(file.content), char => char.charCodeAt(0));
+  return {sha:file.sha, charts:JSON.parse(new TextDecoder().decode(bytes))};
+}
+
+async function sharedGuides() {
+  if (!window.__macroGuideLoad) {
+    window.__macroGuideLoad = readGuideFile().then(file => file.charts).catch(async () => {
+      const response = await fetch('app/' + guideFile, {cache:'no-store'});
+      if (!response.ok) throw new Error('共享参考线加载失败，请刷新重试');
+      return response.json();
+    });
+  }
+  return window.__macroGuideLoad;
+}
+
+async function uploadGuides(key, original, draft, token) {
+  const {sha, charts} = await readGuideFile(token);
+  const remote = charts[key] || [];
+  if (JSON.stringify(remote) === JSON.stringify(draft)) return charts;
+  if (JSON.stringify(remote) !== JSON.stringify(original)) {
+    throw new Error('该图已被其他人修改，请刷新核对后再保存');
+  }
+  if (draft.length) charts[key] = draft;
+  else delete charts[key];
+  const bytes = new TextEncoder().encode(JSON.stringify(charts, null, 2) + '\n');
+  const content = btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
+  const response = await fetch(guideApi, {
+    method:'PUT', signal:AbortSignal.timeout(20000),
+    headers:{Authorization:'Bearer ' + token, 'Content-Type':'application/json'},
+    body:JSON.stringify({branch:'main', sha, content, message:'Update shared chart guides: ' + key})
+  });
+  if (response.status === 409) throw new Error('配置已更新，请重试保存');
+  if (!response.ok) throw new Error('GitHub 保存失败 (' + response.status + ')，请检查仓库写入权限');
+  return charts;
+}
+
 // Resuming a tab must not wait for a previously suspended animation frame.
 export function observePageResume(resume, doc = document, win = window) {
   const visible = () => { if (!doc.hidden) resume(); };
@@ -576,11 +622,13 @@ export default function({data, parentElement}) {
     if (chart && chart.getHeight() !== height) chart.resize({height});
   }
 
-  // Store controls on the chart element so data refreshes retain this chart's choices.
-  const guides = element.__percentileGuides ||= new Map();
-  const rows = [];
+  const guideKey = (legendKey || '').split('_schema_')[0];
+  const drafts = window.__macroGuideDrafts ||= new Map();
+  let rows = [];
+  let syncControls = () => {};
+  let previousCount = 0;
   function installGuides(option) {
-    if (!tools) return;
+    if (!tools || !guideKey) return;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'macro-chart-series-toggle macro-guide-edit';
@@ -590,117 +638,159 @@ export default function({data, parentElement}) {
     const panel = document.createElement('div');
     panel.className = 'macro-guide-panel';
     panel.hidden = true;
-    panel.style.cssText = 'padding:8px 12px;background:#f5f8fa;color:#334155;font-size:13px;border-radius:6px';
-    panel.textContent = '仅列出已显示的指标 · 修改即显示参考线，取消勾选可隐藏 · 其他指标请先点亮图例';
+    panel.style.cssText = 'padding:10px 12px;background:#f5f8fa;color:#334155;font-size:13px;border-radius:6px';
+    panel.innerHTML = `
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <select aria-label="指标与 Y 轴" style="max-width:100%"></select>
+        <select aria-label="参考线类型"><option value="fixed">固定值</option><option value="percent">分位数 (%)</option></select>
+        <input type="number" step="any" required aria-label="参考线数值" placeholder="输入数值" style="width:110px">
+        <button type="button" disabled>增加</button>
+        <button type="button" disabled>保存到 GitHub</button>
+      </div>
+      <div hidden style="margin-top:8px">
+        <input type="password" autocomplete="off" aria-label="GitHub 写入令牌" placeholder="GitHub 写入令牌" style="max-width:100%">
+        仅用于本次写入 macro_dashboard，保存后所有访客可见
+      </div>
+      <div role="status" style="margin-top:6px">正在加载共享参考线…</div>
+      <div></div>`;
     element.before(panel);
-    button.onclick = () => {
-      panel.hidden = !panel.hidden;
-      button.setAttribute('aria-expanded', String(!panel.hidden));
-      button.textContent = panel.hidden ? '修改参考线' : '完成';
+    const [form, auth, status, list] = panel.children;
+    const [source, mode, input, add, save] = form.children;
+    const token = auth.firstElementChild;
+    const entry = drafts.get(guideKey) || {open:false, busy:false};
+    drafts.set(guideKey, entry);
+    function toggle(open) {
+      entry.open = open;
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? '完成' : '修改参考线';
+      if (!open) { token.value = ''; auth.hidden = true; }
+    }
+    toggle(entry.open);
+    button.onclick = () => toggle(panel.hidden);
+    const choices = new Map();
+    for (const series of option.series) {
+      const index = series.yAxisIndex || 0;
+      const name = option.yAxis[index].name || base.yAxis[index]?.name || 'Y' + (index + 1);
+      const choice = new Option(name + ' · ' + series.name, series.name);
+      source.add(choice);
+      choices.set(series.name, {series, index, choice});
+    }
+    const dirty = () => JSON.stringify(entry.draft) !== JSON.stringify(entry.original);
+    syncControls = () => {
+      for (const [name, {choice}] of choices) {
+        choice.hidden = choice.disabled = selected[name] === false;
+      }
+      if (!source.value || selected[source.value] === false) {
+        source.value = [...choices.keys()].find(name => selected[name] !== false) || '';
+      }
+      add.disabled = !entry.draft || entry.busy || !source.value;
+      save.disabled = entry.busy || !dirty();
     };
-    option.yAxis.forEach((axis, index) => {
-      const series = option.series.filter(item => (item.yAxisIndex || 0) === index);
-      if (!series.length) return;
-      const name = axis.name || base.yAxis[index]?.name || 'Y' + (index + 1);
-      const key = JSON.stringify([legendKey, index, series.map(item => item.name)]);
-      const state = guides.get(key) || {enabled:false, source:0, percent:50};
-      state.mode ??= 'fixed';
-      guides.set(key, state);
-      const row = document.createElement('div');
-      row.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0';
-      const label = document.createElement('label');
-      const check = document.createElement('input');
-      check.type = 'checkbox';
-      check.checked = state.enabled;
-      label.append(check, ' ' + name);
-      const select = document.createElement('select');
-      select.setAttribute('aria-label', name + ' 数据序列');
-      select.style.maxWidth = '100%';
-      series.forEach(item => select.add(new Option(item.name)));
-      select.selectedIndex = state.source;
-      const mode = document.createElement('select');
-      mode.setAttribute('aria-label', name + ' 参考线类型');
-      mode.add(new Option('固定值', 'fixed'));
-      mode.add(new Option('分位数 (%)', 'percent'));
-      mode.value = state.mode;
-      const input = document.createElement('input');
-      input.type = 'number';
-      input.step = 'any';
-      input.style.width = '106px';
-      const unit = document.createElement('span');
-      function syncInput() {
-        const fixed = state.mode === 'fixed';
-        if (fixed && state.fixed == null) {
-          const bounds = chart.getModel().getComponent('xAxis').axis.scale.getExtent();
-          state.fixed = visiblePercentile(series[state.source].data, ...bounds, state.percent) ?? 0;
-        }
-        input.min = fixed ? '' : '0';
-        input.max = fixed ? '' : '100';
-        input.setAttribute('aria-label', name + (fixed ? ' 固定值' : ' 分位数'));
-        input.value = state[state.mode];
-        unit.textContent = fixed ? '' : '%';
+    function render() {
+      if (disposed) return;
+      list.replaceChildren();
+      rows = [];
+      entry.draft.forEach((line, position) => {
+        const match = choices.get(line.name);
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #dce3ea;padding:6px 0';
+        const output = document.createElement('span');
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = '删除';
+        remove.disabled = entry.busy;
+        remove.style.marginLeft = 'auto';
+        remove.onclick = () => {
+          entry.draft.splice(position, 1);
+          entry.message = '';
+          render();
+        };
+        const label = line.mode === 'fixed' ? '固定值 ' + line.value : 'P' + line.value;
+        row.append(line.name + ' · ' + label, output, remove);
+        list.append(row);
+        if (!match) { output.textContent = '当前无此指标'; return; }
+        rows.push({index:match.index, item:match.series, output, line});
+      });
+      status.textContent = entry.message || (dirty() ? '更改尚未保存' : '已保存 ' + entry.draft.length + ' 条');
+      syncControls();
+      updateLayout();
+    }
+    mode.onchange = () => {
+      const percent = mode.value === 'percent';
+      input.min = percent ? '0' : '';
+      input.max = percent ? '100' : '';
+      input.value = percent ? '50' : '';
+    };
+    add.onclick = () => {
+      if (!input.reportValidity() || !source.value || !Number.isFinite(input.valueAsNumber)) return;
+      const line = {name:source.value, mode:mode.value, value:input.valueAsNumber};
+      if (entry.draft.some(item => item.name === line.name && item.mode === line.mode && item.value === line.value)) {
+        status.textContent = '该参考线已存在';
+        return;
       }
-      syncInput();
-      function enableGuide() {
-        check.checked = true;
-        state.enabled = true;
-        updateLayout();
+      entry.draft.push(line);
+      entry.message = '';
+      input.value = '';
+      render();
+      input.focus();
+    };
+    input.onkeydown = event => {
+      if (event.key === 'Enter') { event.preventDefault(); add.click(); }
+    };
+    save.onclick = async () => {
+      if (entry.busy || !dirty()) return;
+      if (!token.value.trim()) {
+        auth.hidden = false;
+        token.focus();
+        status.textContent = '输入令牌后再次点击保存，或按回车';
+        return;
       }
-      mode.onchange = () => {
-        state.mode = mode.value;
-        syncInput();
-        enableGuide();
-      };
-      const output = document.createElement('output');
-      row.append(label, select, mode, input, unit, output);
-      panel.append(row);
-      function syncVisibility() {
-        const first = series.findIndex(item => selected[item.name] !== false);
-        row.style.display = first < 0 ? 'none' : 'flex';
-        series.forEach((item, i) => {
-          select.options[i].hidden = selected[item.name] === false;
-          select.options[i].disabled = select.options[i].hidden;
-        });
-        if (first >= 0 && selected[series[state.source].name] === false) {
-          state.source = first;
-          select.selectedIndex = first;
-          check.checked = state.enabled = false;
-        }
+      entry.busy = true;
+      entry.message = '正在同步到 GitHub…';
+      const credential = token.value.trim();
+      token.value = '';
+      auth.hidden = true;
+      render();
+      try {
+        const charts = await uploadGuides(guideKey, entry.original, entry.draft, credential);
+        window.__macroGuideLoad = Promise.resolve(charts);
+        entry.original = copy(entry.draft);
+        entry.message = '已同步到 GitHub · ' + entry.draft.length + ' 条';
+      } catch (error) {
+        entry.message = error.message + ' · 请重试';
+      } finally {
+        entry.busy = false;
+        entry.render?.();
       }
-      syncVisibility();
-      rows.push({index, series, state, output, syncVisibility});
-      check.onchange = () => {
-        state.enabled = check.checked;
-        updateLayout();
-      };
-      select.onchange = () => {
-        state.source = select.selectedIndex;
-        enableGuide();
-      };
-      input.oninput = () => {
-        if (input.value && input.validity.valid) {
-          state[state.mode] = input.valueAsNumber;
-          enableGuide();
-        }
-      };
-      input.onchange = syncInput;
+    };
+    token.onkeydown = event => { if (event.key === 'Enter') save.click(); };
+    entry.render = render;
+    if (entry.draft) render();
+    else sharedGuides().then(charts => {
+      if (disposed || entry.draft) return;
+      entry.original = charts[guideKey] || [];
+      entry.draft = copy(entry.original);
+      render();
+    }).catch(() => {
+      window.__macroGuideLoad = null;
+      status.textContent = '共享参考线读取失败，请刷新重试';
     });
   }
 
   function guideGraphics(rect, lower, upper) {
     const graphics = [];
-    for (const {index, series, state, output} of rows) {
-      const item = series[state.source];
-      const id = 'macro-percentile-' + index;
-      const active = state.enabled && selected[item.name] !== false;
-      const fixed = state.mode === 'fixed';
-      const value = !active ? null : fixed ? state.fixed :
-        visiblePercentile(item.data, lower, upper, state.percent);
+    for (const [slot, {index, item, line, output}] of rows.entries()) {
+      const id = 'macro-percentile-' + slot;
+      const active = selected[item.name] !== false;
+      const fixed = line.mode === 'fixed';
+      const value = !active ? null : fixed ? line.value :
+        visiblePercentile(item.data, lower, upper, line.value);
       const y = value === null ? null : chart.convertToPixel({yAxisIndex:index}, value);
       const ignore = !Number.isFinite(y);
       const color = item.lineStyle?.color || item.itemStyle?.color || '#506780';
       const formatted = fixed ? String(value) : value?.toLocaleString('en-US', {maximumSignificantDigits:6});
-      output.textContent = !state.enabled ? '' : !active ? '图例已隐藏' :
+      output.textContent = !active ? '图例已隐藏' :
         ignore ? '区间内无数据' : '= ' + formatted;
       graphics.push({id, type:'line', $action:'replace', silent:true, ignore, z:7,
         shape:{x1:rect.x, x2:rect.x + rect.width, y1:y ?? 0, y2:y ?? 0},
@@ -708,11 +798,16 @@ export default function({data, parentElement}) {
       const right = chart.getModel().getComponent('yAxis', index).option.position === 'right';
       graphics.push({id:id + '-label', type:'text', $action:'replace', silent:true, ignore, z:8,
         x:right ? rect.x + rect.width - 3 : rect.x + 3, y:y ?? 0,
-        style:{text:ignore ? '' : item.name + (fixed ? ' 固定值' : ' P' + state.percent) + ' · ' + formatted,
+        style:{text:ignore ? '' : item.name + (fixed ? ' 固定值' : ' P' + line.value) + ' · ' + formatted,
           fontSize:11, fill:color, padding:[2,3],
           width:Math.max(20, rect.width - 14), overflow:'truncate',
           align:right ? 'right' : 'left', verticalAlign:y < rect.y + 22 ? 'top' : 'bottom'}});
     }
+    for (let slot = rows.length; slot < previousCount; slot++) {
+      const id = 'macro-percentile-' + slot;
+      graphics.push({id, $action:'remove'}, {id:id + '-label', $action:'remove'});
+    }
+    previousCount = rows.length;
     return graphics;
   }
 
@@ -814,7 +909,7 @@ export default function({data, parentElement}) {
   function updateLayout() {
     if (!chart || disposed) return;
     updateSeriesToggle();
-    for (const row of rows) row.syncVisibility();
+    syncControls();
     refreshPriceGuides(chart.getOption().dataZoom);
     const zooms = chart.getOption().dataZoom;
     const option = sizeBars(compactLegend(styleDataLines(withDrawdownOverlay(axisLayout(presentation())), parseColor), labels, element.clientWidth, selected), zooms);
@@ -826,10 +921,10 @@ export default function({data, parentElement}) {
       axis.max ??= null;
     }
     // Keep an out-of-range level visible, respecting existing price and drawdown bounds.
-    for (const {index, series, state} of rows) {
-      if (!state.enabled || state.mode !== 'fixed' || selected[series[state.source].name] === false) continue;
+    for (const {index, item, line} of rows) {
+      if (line.mode !== 'fixed' || selected[item.name] === false) continue;
       const axis = option.yAxis[index];
-      const level = state.fixed;
+      const level = line.value;
       for (const side of ['min', 'max']) {
         const original = axis[side];
         axis[side] = extent => {
@@ -900,7 +995,7 @@ export default function({data, parentElement}) {
     option.xAxis.axisTick = {show:false};
     chart.setOption(option, {notMerge:true});
     installGuides(option);
-    if (hasPriceGuides || rows.some(row => row.state.enabled)) updateLayout();
+    if (hasPriceGuides || rows.length) updateLayout();
     else chart.setOption({graphic:endpointDate()}, {silent:true});
     chart.getZr().flush();
     element.setAttribute('aria-busy', 'false');
@@ -993,6 +1088,8 @@ export default function({data, parentElement}) {
   });
 
   return () => {
+    const entry = drafts.get(guideKey);
+    if (entry) delete entry.render;
     shell.querySelector('.macro-guide-edit')?.remove();
     shell.querySelector('.macro-guide-panel')?.remove();
     disposed = true; stopResume(); cancelAnimationFrame(frame); observer?.disconnect();
