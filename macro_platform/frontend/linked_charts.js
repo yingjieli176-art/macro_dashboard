@@ -302,6 +302,18 @@ export default function({data, parentElement}) {
     for (const key of ['startValue', 'endValue']) if (zoom[key] != null) zoom[key] = asTime(zoom[key]);
   }
   const base = copy(source);
+  // Policy boundaries follow the observed facility rates on the left axis.
+  const policyLabels = {
+    SRF: 'SRF（常备回购利率 · 理论上限）〔左轴 · %〕',
+    'ON RRP': 'ON RRP（隔夜逆回购利率 · 理论下限）〔左轴 · %〕',
+  };
+  for (const series of base.series) {
+    if (!Object.hasOwn(policyLabels, series.name)) continue;
+    labels[series.name] = policyLabels[series.name];
+    series.step = 'end';
+    series.lineStyle = {...series.lineStyle, type:'dashed', width:1.2};
+    if (base.legend?.selected) base.legend.selected[series.name] = true;
+  }
   const isGamma = series => /^GEX\b/i.test(series.name);
   for (const series of base.series.filter(isGamma)) {
     const mark = series.markLine ||= {silent:true, symbol:'none', data:[]};
