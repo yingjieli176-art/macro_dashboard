@@ -302,6 +302,14 @@ export default function({data, parentElement}) {
     for (const key of ['startValue', 'endValue']) if (zoom[key] != null) zoom[key] = asTime(zoom[key]);
   }
   const base = copy(source);
+  const isGamma = series => /^GEX\b/i.test(series.name);
+  for (const series of base.series.filter(isGamma)) {
+    const mark = series.markLine ||= {silent:true, symbol:'none', data:[]};
+    if (!mark.data.some(line => line.yAxis === 0)) {
+      mark.data.push({name:'GEX 0', yAxis:0, label:{show:false},
+        lineStyle:{color:'#8191a2', width:1.2, type:'dashed'}});
+    }
+  }
   const observationNotes = Object.fromEntries(base.series.filter(series => series.observationNotes)
     .map(series => [series.name, series.observationNotes]));
   delete base.media;
@@ -497,7 +505,7 @@ export default function({data, parentElement}) {
     let visibleRight = 0, visibleLeft = 0;
     axes.forEach((axis, index) => {
       const show = used.has(index);
-      axis.scale = !base.series.some(series => series.type === 'bar' &&
+      axis.scale = !base.series.some(series => (series.type === 'bar' || isGamma(series)) &&
         (series.yAxisIndex || 0) === index && selected[series.name] !== false);
       // Price guides are annotations, not observations. Include visible
       // assets' high/latest levels in the viewport's native dynamic extent.
@@ -584,7 +592,7 @@ export default function({data, parentElement}) {
       const name = axis.name || base.yAxis[index]?.name || 'Y' + (index + 1);
       const key = JSON.stringify([legendKey, index, series.map(item => item.name)]);
       const state = guides.get(key) || {enabled:false, source:0, percent:50};
-      state.mode ??= 'percent';
+      state.mode ??= 'fixed';
       guides.set(key, state);
       const row = document.createElement('div');
       row.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0';
@@ -600,8 +608,8 @@ export default function({data, parentElement}) {
       select.selectedIndex = state.source;
       const mode = document.createElement('select');
       mode.setAttribute('aria-label', name + ' 参考线类型');
-      mode.add(new Option('分位数', 'percent'));
       mode.add(new Option('固定值', 'fixed'));
+      mode.add(new Option('分位数 (%)', 'percent'));
       mode.value = state.mode;
       const input = document.createElement('input');
       input.type = 'number';
@@ -742,10 +750,8 @@ export default function({data, parentElement}) {
     for (const axis of option.yAxis) {
       axis.axisLine = {...axis.axisLine, show:axis.show !== false, onZero:false,
         lineStyle:{...axis.axisLine?.lineStyle, color:"#8594a3", width:1.5, type:"solid", opacity:1}};
-      // Alternate grid strokes on one visible axis without reducing tick precision.
-      axis.splitLine = {...axis.splitLine, show:axis === guideAxis,
-        lineStyle:{...axis.splitLine?.lineStyle, color:['#b5c1ce', 'transparent'],
-          width:1, type:'dashed', opacity:0.42}};
+      axis.splitLine = {show:false};
+      axis.minorSplitLine = {show:false};
     }
     for (const axis of option.yAxis) axis.axisPointer = {...axis.axisPointer,
       show:axis.show !== false, type:'line', snap:false, triggerTooltip:false, triggerEmphasis:false,
