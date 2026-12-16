@@ -154,12 +154,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-16T04:55:45.473729+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_IG5",
@@ -167,12 +167,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-16T04:55:45.481482+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CFTC_ES_LEV_SHORT",
@@ -730,12 +730,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-16T04:55:45.243173+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_AMAZON_CDS_5Y",
@@ -743,12 +743,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-04",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-16T04:55:45.378264+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-04",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_AMD_CDS_5Y",
@@ -782,12 +782,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-10",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-16T04:55:45.400672+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-10",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_MICROSOFT_CDS_5Y",
@@ -795,12 +795,12 @@
         9
       ],
       "cadence": "daily",
-      "repository_latest": "2026-11-24",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-16T04:55:45.359458+00:00",
       "verification_method": "live",
       "source_latest": "2026-11-24",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_ORACLE_CDS_5Y",
@@ -950,12 +950,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:52.513452+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_1M_MINKABU",
@@ -977,12 +977,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:52.098040+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_IV_QCAM",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 65.877,
   "shared_http_requests": 42,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-16T04:56:18.566974+00:00"
+  "repository_reconciled_at": "2026-12-16T19:57:08.229203+00:00"
 }
