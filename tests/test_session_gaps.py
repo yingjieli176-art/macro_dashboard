@@ -14,10 +14,8 @@ class SessionGaps(unittest.TestCase):
         categories = pd.DataFrame({"observation_date": days,
                                    **{key: [1 + i % 5 for i in range(len(days))] for key in FIELDS}})
         spx = pd.DataFrame({"observation_date": days.drop(missing), "SPX_PCR": 1.1})
-        fig = build_figure(categories, spx, pd.DataFrame({"observation_date": days, "VVIX": 110}),
-                           pd.DataFrame({"observation_date": days, "VIX9D": 19}),
-                           pd.DataFrame({"observation_date": dates, "VIXCLS": 20}), window=5)
-        self.assertEqual(len(fig.data), 11)
+        fig = build_figure(categories, spx, window=5)
+        self.assertEqual(len(fig.data), 9)
         for trace in fig.data:
             values = pd.Series(trace.y, index=pd.to_datetime(trace.x))
             self.assertTrue(values.index.intersection(holidays).empty)

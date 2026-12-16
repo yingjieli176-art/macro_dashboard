@@ -196,8 +196,6 @@ CHART_PARAMETER_GUIDES = {
         ("SPX / Index / Equity / ETP / Total P/C", "Cboe每日认沽成交量除以认购成交量；SPX仅含SPX+SPXW，其余按Cboe分类，非美国所有交易所总量。可选日值或5/20/63交易日简单均值。"),
         ("SPX、Index、ETP / Equity P/C（R1）", "同日、同周期的分类P/C除以个股P/C；分母为零或任一缺失则不计算。指数与个股成交结构的背离，不是机构与散户净仓位比。"),
         ("P/C Z-score Spread（R2）", "Index与Equity日P/C各按此前252个有效日标准化后相减。0为相对中性参考；差值自身并非标准正态变量。"),
-        ("VVIX（R3）", "VIX自身隐含波动率指数，110为观察参考。"),
-        ("VIX9D/VIX（R4）", "同日9天隐含波动率除以30天隐含波动率，1为期限结构参考。"),
     ),
     "us_index_cot": (
         ("ES 杠杆基金空仓", "标普500 E-mini 期货的杠杆基金空头合约张数。"),

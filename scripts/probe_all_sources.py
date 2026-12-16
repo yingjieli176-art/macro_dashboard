@@ -626,7 +626,7 @@ def jobs():
         output.append((field, [sentiment_chart], "daily",
                        snapshot("spx_put_call_daily.json", "observation_date", field),
                        lambda field=field: category_pc(field)))
-    output = [(key, sorted(set(charts + [sentiment_chart])) if key in {"SPX_PCR", "VVIX_TERM", "VIX9D", "VIXCLS"} else charts,
+    output = [(key, sorted(set(charts + [sentiment_chart])) if key == "SPX_PCR" else charts,
                cadence, stored, fetch) for key, charts, cadence, stored, fetch in output]
     # Copper no longer plots VVIX; the active term chart is audited as VVIX_TERM.
     for field, charts in (("m2_hkd", [5]), ("m3_hkd", [5])):

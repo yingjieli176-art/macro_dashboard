@@ -166,7 +166,7 @@ from macro_platform import parameter_guide as _parameter_guide
 if not getattr(_parameter_guide, "EXPLICIT_TREASURY_YIELD_LABELS", False):
     _parameter_guide = importlib.reload(_parameter_guide)
 from macro_platform.parameter_guide import readable_display_text
-CHART_BUILD = "V1.7.19_option_sentiment"
+CHART_BUILD = "V1.7.20_pc_only"
 PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "editable": False, "displaylogo": False, "responsive": True}
 WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"
@@ -2932,17 +2932,9 @@ def render_macro_chart_9(prebuilt_fig=None):
 
 def _build_option_sentiment(window=5):
     from macro_platform.option_sentiment import build_figure
-    def safe(getter, field):
-        try:
-            return getter()
-        except Exception:
-            return pd.DataFrame(columns=["observation_date", field])
-    fig = build_figure(window=window,
-        vvix=safe(lambda: load_tail_risk_snapshot("VVIX"), "VVIX"),
-        vix9d=safe(lambda: load_tail_risk_snapshot("VIX9D"), "VIX9D"),
-        vix=safe(lambda: get_fred_series("VIXCLS"), "VIXCLS"))
+    fig = build_figure(window=window)
     fig = apply_chart_style(fig, chart_height(310, 420), "5Y")
-    fig.update_layout(xaxis_domain=[0, 0.63], margin_r=230)
+    fig.update_layout(xaxis_domain=[0, 0.83], margin_r=125)
     return fig
 
 
@@ -2951,7 +2943,7 @@ def _render_option_sentiment():
     number = MACRO_DISPLAY_NUMBER["option_sentiment"]
     st.markdown(f'<div class="section-title">{number}. Options Sentiment & P/C Divergence · 期权情绪与背离</div>'
                 '<div class="section-description">SPX / Index / Equity / ETP / Total P/C（左轴） · '
-                'SPX、Index、ETP / Equity P/C（R1） · Z-score Spread（R2） · VVIX（R3） · VIX9D/VIX（R4）</div>',
+                'SPX、Index、ETP / Equity P/C（R1） · Z-score Spread（R2）</div>',
                 unsafe_allow_html=True)
     label = st.segmented_control("P/C周期", options=["Daily", "5D", "20D", "63D"],
                                  default="5D", key="option_sentiment_ma") or "5D"
@@ -2961,8 +2953,7 @@ def _render_option_sentiment():
     st.caption("P/C为Cboe成交量口径，非OCC全市场；SPX只含SPX+SPXW。均线为日P/C的简单平均，"
                "背离按同日均线相除。Z差为日Index和Equity各自相对此前252个交易日的标准分之差，不随均线周期改变。"
                "成交量不能识别净多空、开平仓或机构身份；未取得数据保留缺失。")
-    add_sources([("Cboe · Daily Options Statistics", "https://www.cboe.com/markets/us/options/market-statistics/daily/"),
-                 ("FRED · VIXCLS", "https://fred.stlouisfed.org/series/VIXCLS")], "option_sentiment")
+    add_sources([("Cboe · Daily Options Statistics", "https://www.cboe.com/markets/us/options/market-statistics/daily/")], "option_sentiment")
     st.markdown('<div class="chart-divider"></div>', unsafe_allow_html=True)
 
 

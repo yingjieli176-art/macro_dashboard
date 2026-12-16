@@ -91,17 +91,12 @@ def compute_sentiment(categories, spx, window=5):
     return averaged
 
 
-def build_figure(categories=None, spx=None, vvix=None, vix9d=None, vix=None, window=5):
+def build_figure(categories=None, spx=None, window=5):
     import plotly.graph_objects as go
     from macro_platform.market_history import us_regular_closed
     categories = load_categories() if categories is None else categories
     spx = load_spx_put_call_snapshot() if spx is None else spx
     data = compute_sentiment(categories, spx, window)
-    short = _series(vix9d, "VIX9D")
-    base = _series(vix, "VIXCLS")
-    # Use actual common dates; never carry a previous day's denominator forward.
-    data = data.join((short / base.where(base.gt(0))).rename("VIX9D/VIX"), how="outer")
-    data = data.join(_series(vvix, "VVIX").rename("VVIX"), how="outer")
     fig = go.Figure()
     specs = [
         ("SPX_PCR", "SPX P/C", "y", "#15803d"),
@@ -113,8 +108,6 @@ def build_figure(categories=None, spx=None, vvix=None, vix9d=None, vix=None, win
         ("INDEX_EQUITY", "Index/Equity P/C (R1)", "y2", "#c2410c"),
         ("ETP_EQUITY", "ETP/Equity P/C (R1)", "y2", "#a21caf"),
         ("Z_SPREAD", "P/C Z-score Spread (R2)", "y3", "#9333ea"),
-        ("VVIX", "VVIX (R3)", "y4", "#b91c1c"),
-        ("VIX9D/VIX", "VIX9D/VIX (R4)", "y5", "#0891b2"),
     ]
     missing = []
     for field, name, axis, color in specs:
@@ -130,11 +123,11 @@ def build_figure(categories=None, spx=None, vvix=None, vix9d=None, vix=None, win
                                  meta={"session_calendar": "us_regular"}, line={"color": color, "width": 2.4}, connectgaps=False,
                                  hovertemplate="%{y:.3f}<extra>%{fullData.name}</extra>"))
     fig.update_layout(yaxis={"title": "P/C · x"},
-                      meta={"missing_series": missing, "axis_order": ["y", "y2", "y3", "y4", "y5"],
-                            "preserve_axis_titles": ["y", "y2", "y3", "y4", "y5"]})
-    for i, title in enumerate(("R1 · P/C divergence · x", "R2 · Z spread", "R3 · VVIX · pts", "R4 · VIX9D/VIX · x"), 2):
+                      meta={"missing_series": missing, "axis_order": ["y", "y2", "y3"],
+                            "preserve_axis_titles": ["y", "y2", "y3"]})
+    for i, title in enumerate(("R1 · P/C divergence · x", "R2 · Z spread"), 2):
         fig.update_layout(**{"yaxis" + str(i): dict(title=title, overlaying="y", side="right",
-                                                   anchor="free", position=0.68 + (i-2)*0.10,
+                                                   anchor="free", position=0.87 + (i-2)*0.10,
                                                    showgrid=False, fixedrange=True)})
-    fig.update_layout(xaxis_domain=[0, 0.63])
+    fig.update_layout(xaxis_domain=[0, 0.83])
     return fig

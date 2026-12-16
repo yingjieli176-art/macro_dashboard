@@ -1,5 +1,5 @@
 {
-  "release": "V1.7.18_sg_gasoline",
+  "release": "V1.7.20_pc_only",
   "repository": "yingjieli176-art/macro_dashboard",
   "branch": "main",
   "entrypoint": "app.py",
