@@ -102,12 +102,12 @@
         20
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:14:12.338329+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://finance.yahoo.com/quote/1288.HK/history/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BANK_AH_CCB",
@@ -115,12 +115,12 @@
         20
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:14:12.829502+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://finance.yahoo.com/quote/0939.HK/history/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BANK_AH_ICBC",
@@ -128,12 +128,12 @@
         20
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:14:12.625256+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://finance.yahoo.com/quote/1398.HK/history/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BTC-USD",
@@ -271,12 +271,12 @@
         2
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:33.985776+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DFII5",
@@ -284,12 +284,12 @@
         16
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:33.983342+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DGS10",
@@ -300,12 +300,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:33.964786+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DGS2",
@@ -313,12 +313,12 @@
         3
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:33.762515+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DGS30",
@@ -326,12 +326,12 @@
         3
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:33.974028+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DGS3MO",
@@ -339,12 +339,12 @@
         3
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:33.374414+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DSPX",
@@ -352,12 +352,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:59.632221+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/DSPX_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DX-Y.NYB",
@@ -417,12 +417,12 @@
         15
       ],
       "cadence": "monthly",
-      "repository_latest": "2026-09-01",
+      "repository_latest": "2026-10-01",
       "checked_at": "2026-12-15T15:11:19.627897+00:00",
       "verification_method": "live",
       "source_latest": "2026-09-01",
       "source_url": "https://fred.stlouisfed.org/series/FORLTTREASNET42609",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "FORLTTREASPOS42609",
@@ -430,12 +430,12 @@
         15
       ],
       "cadence": "monthly",
-      "repository_latest": "2026-09-01",
+      "repository_latest": "2026-10-01",
       "checked_at": "2026-12-15T15:11:19.627652+00:00",
       "verification_method": "live",
       "source_latest": "2026-09-01",
       "source_url": "https://fred.stlouisfed.org/series/FORLTTREASPOS42609",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "FORLTTREASVALCHG42609",
@@ -443,12 +443,12 @@
         15
       ],
       "cadence": "monthly",
-      "repository_latest": "2026-09-01",
+      "repository_latest": "2026-10-01",
       "checked_at": "2026-12-15T15:11:39.488167+00:00",
       "verification_method": "live",
       "source_latest": "2026-09-01",
       "source_url": "https://fred.stlouisfed.org/series/FORLTTREASVALCHG42609",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "FORTREASPOS42609",
@@ -456,12 +456,12 @@
         15
       ],
       "cadence": "monthly",
-      "repository_latest": "2026-09-01",
+      "repository_latest": "2026-10-01",
       "checked_at": "2026-12-15T15:11:14.067009+00:00",
       "verification_method": "live",
       "source_latest": "2026-09-01",
       "source_url": "https://fred.stlouisfed.org/series/FORTREASPOS42609",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "GC=F",
@@ -482,12 +482,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:34.828145+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/GVZ_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "HG=F",
@@ -508,12 +508,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:34.919697+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/HKD%3DX",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "HSTECH",
@@ -535,12 +535,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-15T15:13:33.034226+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.federalreserve.gov/datadownload/Choose.aspx?rel=PRATES",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JPY=X",
@@ -549,12 +549,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:35.069068+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JPY%3DX",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_DEPOSIT",
@@ -628,12 +628,12 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:14:13.457011+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EMOVE",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "NVIDIA_CDS_5Y",
@@ -654,12 +654,12 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:14:06.176617+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/OVX_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "RRPONTSYAWARD",
@@ -667,23 +667,23 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:33.035036+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://markets.newyorkfed.org/api/rp/results/search.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "RRPONTSYD",
       "charts": [],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:34.280537+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://markets.newyorkfed.org/api/rp/results/search.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "RSP",
@@ -717,12 +717,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:59.374308+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_ALPHABET_CDS_5Y",
@@ -861,12 +861,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:14:13.023605+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://squeezemetrics.com/monitor/static/DIX.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SPX_PCR",
@@ -887,12 +887,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:33.334011+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://fred.stlouisfed.org/series/SRFTSYD",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SRF_USAGE",
@@ -900,12 +900,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:14:06.283416+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://www.newyorkfed.org/markets/desk-operations/repo",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "T10YIE",
@@ -913,23 +913,23 @@
         2
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:34.273237+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://fred.stlouisfed.org/series/T10YIE",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "TGA_DAILY",
       "charts": [],
       "cadence": "daily",
-      "repository_latest": "2026-12-11",
+      "repository_latest": "2026-12-14",
       "checked_at": "2026-12-15T15:14:05.382839+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-11",
       "source_url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "TOPIX",
@@ -1003,12 +1003,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:59.615587+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "VIXCLS",
@@ -1017,12 +1017,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:34.285436+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "VIXEQ",
@@ -1030,12 +1030,12 @@
         4
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:59.155475+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIXEQ_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "VVIX_TERM",
@@ -1043,12 +1043,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:59.512306+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VVIX_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "VXNCLS",
@@ -1056,12 +1056,12 @@
         4
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:34.416680+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "VXVCLS",
@@ -1069,12 +1069,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:13:34.518707+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "WALCL",
@@ -1265,12 +1265,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:14:03.883820+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_2y",
@@ -1278,12 +1278,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:14:03.514253+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_30y",
@@ -1291,12 +1291,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-15T15:14:03.884883+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "lme_3m_usd_t",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 63.534,
   "shared_http_requests": 40,
   "shared_http_reuses": 21,
-  "repository_reconciled_at": "2026-12-16T01:03:52.925900+00:00"
+  "repository_reconciled_at": "2026-12-16T01:07:21.419349+00:00"
 }
