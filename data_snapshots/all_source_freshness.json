@@ -588,12 +588,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T01:12:57.799893+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.jsda.or.jp/shiryoshitsu/toukei/trr/files/trrts.xls",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_TONA",
@@ -1225,12 +1225,12 @@
         20
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T01:12:46.902298+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_3m",
@@ -1238,12 +1238,12 @@
         20
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T01:12:48.907280+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_overnight",
@@ -1251,12 +1251,12 @@
         20
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T01:12:46.109795+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_10y",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 67.988,
   "shared_http_requests": 56,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-16T01:13:29.092332+00:00"
+  "repository_reconciled_at": "2026-12-16T04:46:59.888365+00:00"
 }
