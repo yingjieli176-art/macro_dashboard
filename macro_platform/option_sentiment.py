@@ -99,12 +99,12 @@ def build_figure(categories=None, spx=None, window=5):
     data = compute_sentiment(categories, spx, window)
     fig = go.Figure()
     specs = [
-        ("SPX_PCR", "SPX P/C", "y", "#15803d"),
+        ("SPX_PCR", "SPX P/C", "y", "#226849"),
         ("INDEX_PCR", "Index P/C", "y", "#1d4ed8"),
         ("EQUITY_PCR", "Equity P/C", "y", "#dc2626"),
         ("ETP_PCR", "ETP P/C", "y", "#7c3aed"),
         ("TOTAL_PCR", "Total P/C", "y", "#334155"),
-        ("SPX_EQUITY", "SPX/Equity P/C (R1)", "y2", "#0f766e"),
+        ("SPX_EQUITY", "SPX/Equity P/C (R1)", "y2", "#164696"),
         ("INDEX_EQUITY", "Index/Equity P/C (R1)", "y2", "#c2410c"),
         ("ETP_EQUITY", "ETP/Equity P/C (R1)", "y2", "#a21caf"),
         ("Z_SPREAD", "P/C Z-score Spread (R2)", "y3", "#9333ea"),
