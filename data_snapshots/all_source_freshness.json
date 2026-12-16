@@ -9,12 +9,12 @@
         17
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:42.594915+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "000852",
@@ -22,12 +22,12 @@
         17
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:43.542519+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0388.HK",
@@ -63,12 +63,12 @@
         17
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:44.178944+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BAMLC0A0CM",
@@ -378,12 +378,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-16T04:55:10.738443+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://www.newyorkfed.org/markets/reference-rates/effr",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "ETH-USD",
@@ -522,12 +522,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:14.703215+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://finance.sina.com.cn/stock/hkstock/HSTECH/klc2_kl.js",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "IORB",
@@ -667,23 +667,23 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:10.738276+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://markets.newyorkfed.org/api/rp/results/search.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "RRPONTSYD",
       "charts": [],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:11.748119+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://markets.newyorkfed.org/api/rp/results/search.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "RSP",
@@ -821,12 +821,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-15",
       "checked_at": "2026-12-16T04:55:10.866052+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SP500",
@@ -887,12 +887,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:11.199875+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://fred.stlouisfed.org/series/SRFTSYD",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SRF_USAGE",
@@ -900,12 +900,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:45.487071+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.newyorkfed.org/markets/desk-operations/repo",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "T10YIE",
@@ -937,12 +937,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:50.959222+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://finance.yahoo.co.jp/quote/998405.T/history",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_1M_25D_RR_SAXO",
@@ -1186,12 +1186,12 @@
         20
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:40.962833+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261215/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "comex_stock_t",
@@ -1212,12 +1212,12 @@
         20
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-16T04:55:40.952335+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261215/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_1m",
@@ -1422,5 +1422,5 @@
   "elapsed_seconds": 65.877,
   "shared_http_requests": 42,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-16T19:57:08.229203+00:00"
+  "repository_reconciled_at": "2026-12-16T20:00:52.888208+00:00"
 }
