@@ -847,12 +847,14 @@ def main():
             tcrc_state = copper_tcrc.evaluate("""element => {
                 const chart = (""" + INSTANCE_JS + """)(element);
                 const option = chart.getOption();
-                return {axes:option.yAxis.map(a=>a.name), series:option.series
+                return {axes:option.yAxis.map(a=>a.name),
+                    gasoline:option.series.find(s=>s.name.startsWith("新加坡汽油裂解价差"))?.yAxisIndex,
+                    series:option.series
                     .filter(s=>/^(TC[（ ]|RC[（ ])/.test(s.name))
                     .map(s=>({name:s.name, axis:s.yAxisIndex, data:s.data,
                               markers:s.showSymbol, cadence:s.observation_cadence}))};
             }""")
-            assert len(tcrc_state['axes']) == 2, tcrc_state
+            assert len(tcrc_state['axes']) == 4 and tcrc_state['gasoline'] == 3, tcrc_state
             assert len(tcrc_state['series']) == 2, tcrc_state
             from macro_platform.copper_tcrc import load_tcrc_snapshot
             history = load_tcrc_snapshot()

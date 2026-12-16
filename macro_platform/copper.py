@@ -8,6 +8,7 @@ import plotly.graph_objects as go
 
 from macro_platform.chart_axes import RANGE_OFFSETS, apply_time_axis
 from macro_platform.copper_tcrc import load_tcrc_snapshot
+from macro_platform.singapore_gasoline import load_snapshot as load_sg_gasoline
 from macro_platform.us_refining import load_snapshot as load_refining_snapshot
 
 TCRC_STANDALONE = True
@@ -324,9 +325,10 @@ def build_copper_tcrc_figure(date_range: str) -> go.Figure:
             meta={"observation_cadence": "weekly"},
             hovertemplate=name + ": %{y:.3f} " + unit + "<extra></extra>"))
 
-    refining = load_refining_snapshot()
+    refining = {**load_refining_snapshot(), "sg_gasoline": load_sg_gasoline()}
     for key, name, axis, unit, color, cadence, note in (
         ("utilization", "美国炼厂开工率（EIA 周度）", "y3", "%", "#1d4ed8", "weekly", "EIA 全国炼厂产能利用率 · 周末日期"),
+        ("sg_gasoline", "新加坡汽油裂解价差（92 RON−Dated Brent）", "y4", "USD/bbl", "#6d28d9", "daily", "同日新加坡 92 RON FOB − Dated Brent"),
         ("diesel_crack", "柴油裂解价差（纽约港 ULSD−WTI）", "y4", "USD/bbl", "#b45309", "daily", "EIA 同日现货：纽约港 ULSD × 42 − 库欣 WTI"),
     ):
         values = pd.DataFrame(refining.get(key, []), columns=["observation_date", "value"])
@@ -356,7 +358,7 @@ def build_copper_tcrc_figure(date_range: str) -> go.Figure:
                     fixedrange=True, zeroline=False, showgrid=False, tickformat=".3f"),
         yaxis3=dict(title="美国炼厂开工率 · %", overlaying="y", side="right", anchor="free", position=0.88,
                     fixedrange=True, zeroline=False, showgrid=False, tickformat=".1f"),
-        yaxis4=dict(title="柴油裂解 · USD/bbl", overlaying="y", side="right", anchor="free", position=0.99,
+        yaxis4=dict(title="裂解价差 · USD/bbl", overlaying="y", side="right", anchor="free", position=0.99,
                     fixedrange=True, zeroline=False, showgrid=False, tickformat=".1f"),
         meta={**(fig.layout.meta or {}), "preserve_axis_titles": ["y2", "y3", "y4"]},
     )

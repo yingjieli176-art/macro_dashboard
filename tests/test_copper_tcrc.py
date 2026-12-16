@@ -67,9 +67,9 @@ class CopperTcrcTests(unittest.TestCase):
     def test_charge_lines_are_standalone_and_use_all_real_fixings(self):
         fig = copper.build_copper_tcrc_figure("1Y")
         saved = copper_tcrc.load_tcrc_snapshot()
-        self.assertEqual(len(fig.data), 4)
-        self.assertEqual([trace.yaxis for trace in fig.data], ["y", "y2", "y3", "y4"])
-        self.assertEqual([trace.line.shape for trace in fig.data], ["hv", "hv", "hv", "linear"])
+        self.assertEqual(len(fig.data), 5)
+        self.assertEqual([trace.yaxis for trace in fig.data], ["y", "y2", "y3", "y4", "y4"])
+        self.assertEqual([trace.line.shape for trace in fig.data], ["hv", "hv", "hv", "linear", "linear"])
         from macro_platform.dashboard_layout import MACRO_DISPLAY_ORDER
         self.assertEqual(MACRO_DISPLAY_ORDER[MACRO_DISPLAY_ORDER.index(13) + 1], "copper_tcrc")
         copper_fig = copper.build_copper_flow_spread_figure("1Y")
@@ -84,6 +84,10 @@ class CopperTcrcTests(unittest.TestCase):
                 self.assertEqual((utilization["yAxisIndex"], diesel["yAxisIndex"]), (2, 3))
                 self.assertEqual(utilization["step"], "end")
                 self.assertNotIn("step", diesel)
+                gasoline = next(s for s in option["series"] if s["name"].startswith("新加坡汽油裂解价差"))
+                self.assertEqual(gasoline["yAxisIndex"], 3)
+                self.assertNotIn("step", gasoline)
+                self.assertTrue(gasoline["data"])
                 tc = next(s for s in option["series"] if s["name"].startswith("TC（"))
                 rc = next(s for s in option["series"] if s["name"].startswith("RC（"))
                 self.assertEqual([p[0][:10] for p in tc["data"]], saved.observation_date.dt.strftime("%Y-%m-%d").tolist())

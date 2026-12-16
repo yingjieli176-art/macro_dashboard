@@ -166,7 +166,7 @@ from macro_platform import parameter_guide as _parameter_guide
 if not getattr(_parameter_guide, "EXPLICIT_TREASURY_YIELD_LABELS", False):
     _parameter_guide = importlib.reload(_parameter_guide)
 from macro_platform.parameter_guide import readable_display_text
-CHART_BUILD = "V1.7.17_us_closes"
+CHART_BUILD = "V1.7.18_sg_gasoline"
 PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "editable": False, "displaylogo": False, "responsive": True}
 WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"
@@ -3018,14 +3018,23 @@ def render_macro_chart_13(prebuilt_fig=None):
 
 @st.fragment(key="copper_tcrc_viewport")
 def render_copper_tcrc():
+    from macro_platform.singapore_gasoline import SOURCE, load_snapshot
+
     st.markdown(
         f'<div class="section-title">{MACRO_DISPLAY_NUMBER["copper_tcrc"]}. Copper TC/RC · 铜精矿加工费</div>'
-        '<div class="section-description">TC（粗炼费，美元/干吨） · RC（精炼费，TC÷10，美分/磅，右轴）</div>',
+        '<div class="section-description">TC（粗炼费，美元/干吨） · RC（精炼费，TC÷10，美分/磅，右轴） · 美国炼厂开工率 · 新加坡汽油与美国柴油裂解价差（美元/桶）</div>',
         unsafe_allow_html=True,
     )
     figure = _safe_macro_build("TC/RC", lambda: build_copper_tcrc_figure("5Y"))
     _render_adaptive_macro_figure(figure, "copper_tcrc")
+    gasoline = load_snapshot()
+    if gasoline:
+        day, spread = gasoline[-1]
+        st.caption(f"新加坡汽油裂解价差（92 RON FOB − Dated Brent）截至 {day} 为 {spread:.3f} 美元/桶。此后暂无同日配对数据。")
+    else:
+        st.caption("新加坡汽油裂解价差暂无同日配对数据。")
     add_sources([
+        ("MAS · Singapore 92 RON FOB / Dated Brent", SOURCE),
         ("Mysteel · 铜精矿TC/RC指数方法论", COPPER_TCRC_METHOD_URL),
         ("Mysteel · 2026-10-30现货TC指数原始发布", "https://youse.mysteel.com/a/26110208/7DCD2C67E671022B.html"),
     ], "copper_tcrc")
