@@ -564,19 +564,19 @@ export default function({data, parentElement}) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'macro-chart-series-toggle macro-guide-edit';
-    button.textContent = '修改分位线';
+    button.textContent = '修改参考线';
     button.setAttribute('aria-expanded', 'false');
     tools.append(button);
     const panel = document.createElement('div');
     panel.className = 'macro-guide-panel';
     panel.hidden = true;
     panel.style.cssText = 'padding:8px 12px;background:#f5f8fa;color:#334155;font-size:13px;border-radius:6px';
-    panel.textContent = '勾选显示分位线 · 按当前时间范围计算（0–100）';
+    panel.textContent = '勾选显示参考线 · 分位数按当前区间计算，固定值按 Y 轴单位输入';
     element.before(panel);
     button.onclick = () => {
       panel.hidden = !panel.hidden;
       button.setAttribute('aria-expanded', String(!panel.hidden));
-      button.textContent = panel.hidden ? '修改分位线' : '完成';
+      button.textContent = panel.hidden ? '修改参考线' : '完成';
     };
     option.yAxis.forEach((axis, index) => {
       const series = option.series.filter(item => (item.yAxisIndex || 0) === index);
@@ -584,6 +584,7 @@ export default function({data, parentElement}) {
       const name = axis.name || base.yAxis[index]?.name || 'Y' + (index + 1);
       const key = JSON.stringify([legendKey, index, series.map(item => item.name)]);
       const state = guides.get(key) || {enabled:false, source:0, percent:50};
+      state.mode ??= 'percent';
       guides.set(key, state);
       const row = document.createElement('div');
       row.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0';
@@ -597,16 +598,36 @@ export default function({data, parentElement}) {
       select.style.maxWidth = '100%';
       series.forEach(item => select.add(new Option(item.name)));
       select.selectedIndex = state.source;
+      const mode = document.createElement('select');
+      mode.setAttribute('aria-label', name + ' 参考线类型');
+      mode.add(new Option('分位数', 'percent'));
+      mode.add(new Option('固定值', 'fixed'));
+      mode.value = state.mode;
       const input = document.createElement('input');
       input.type = 'number';
-      input.min = '0';
-      input.max = '100';
       input.step = 'any';
-      input.style.width = '72px';
-      input.setAttribute('aria-label', name + ' 分位数');
-      input.value = state.percent;
+      input.style.width = '106px';
+      const unit = document.createElement('span');
+      function syncInput() {
+        const fixed = state.mode === 'fixed';
+        if (fixed && state.fixed == null) {
+          const bounds = chart.getModel().getComponent('xAxis').axis.scale.getExtent();
+          state.fixed = visiblePercentile(series[state.source].data, ...bounds, state.percent) ?? 0;
+        }
+        input.min = fixed ? '' : '0';
+        input.max = fixed ? '' : '100';
+        input.setAttribute('aria-label', name + (fixed ? ' 固定值' : ' 分位数'));
+        input.value = state[state.mode];
+        unit.textContent = fixed ? '' : '%';
+      }
+      syncInput();
+      mode.onchange = () => {
+        state.mode = mode.value;
+        syncInput();
+        updateLayout();
+      };
       const output = document.createElement('output');
-      row.append(label, select, input, '%', output);
+      row.append(label, select, mode, input, unit, output);
       panel.append(row);
       rows.push({index, series, state, output});
       check.onchange = () => {
@@ -619,11 +640,11 @@ export default function({data, parentElement}) {
       };
       input.oninput = () => {
         if (input.value && input.validity.valid) {
-          state.percent = input.valueAsNumber;
+          state[state.mode] = input.valueAsNumber;
           updateLayout();
         }
       };
-      input.onchange = () => { input.value = state.percent; };
+      input.onchange = syncInput;
     });
   }
 
@@ -633,11 +654,13 @@ export default function({data, parentElement}) {
       const item = series[state.source];
       const id = 'macro-percentile-' + index;
       const active = state.enabled && selected[item.name] !== false;
-      const value = active ? visiblePercentile(item.data, lower, upper, state.percent) : null;
+      const fixed = state.mode === 'fixed';
+      const value = !active ? null : fixed ? state.fixed :
+        visiblePercentile(item.data, lower, upper, state.percent);
       const y = value === null ? null : chart.convertToPixel({yAxisIndex:index}, value);
       const ignore = !Number.isFinite(y);
       const color = item.lineStyle?.color || item.itemStyle?.color || '#506780';
-      const formatted = value?.toLocaleString('en-US', {maximumSignificantDigits:6});
+      const formatted = fixed ? String(value) : value?.toLocaleString('en-US', {maximumSignificantDigits:6});
       output.textContent = !state.enabled ? '' : !active ? '图例已隐藏' :
         ignore ? '区间内无数据' : '= ' + formatted;
       graphics.push({id, type:'line', $action:'replace', silent:true, ignore, z:7,
@@ -646,7 +669,7 @@ export default function({data, parentElement}) {
       const right = chart.getModel().getComponent('yAxis', index).option.position === 'right';
       graphics.push({id:id + '-label', type:'text', $action:'replace', silent:true, ignore, z:8,
         x:right ? rect.x + rect.width - 3 : rect.x + 3, y:y ?? 0,
-        style:{text:ignore ? '' : item.name + ' P' + state.percent + ' · ' + formatted,
+        style:{text:ignore ? '' : item.name + (fixed ? ' 固定值' : ' P' + state.percent) + ' · ' + formatted,
           fontSize:11, fill:color, backgroundColor:'rgba(255,255,255,.92)', padding:[2,3],
           width:Math.max(20, rect.width - 14), overflow:'truncate',
           align:right ? 'right' : 'left', verticalAlign:y < rect.y + 22 ? 'top' : 'bottom'}});
@@ -757,6 +780,29 @@ export default function({data, parentElement}) {
     const option = sizeBars(compactLegend(styleDataLines(withDrawdownOverlay(axisLayout(presentation())), parseColor), labels, element.clientWidth, selected), zooms);
     styleTooltip(option);
     fitChartHeight(option);
+    // ECharts merges matching axis IDs. Clear previous fixed bounds when switching modes.
+    for (const axis of option.yAxis) {
+      axis.min ??= null;
+      axis.max ??= null;
+    }
+    // Keep an out-of-range level visible, respecting existing price and drawdown bounds.
+    for (const {index, series, state} of rows) {
+      if (!state.enabled || state.mode !== 'fixed' || selected[series[state.source].name] === false) continue;
+      const axis = option.yAxis[index];
+      const level = state.fixed;
+      for (const side of ['min', 'max']) {
+        const original = axis[side];
+        axis[side] = extent => {
+          const bound = typeof original === 'function' ? original(extent) : original;
+          const edge = Number.isFinite(bound) ? bound : extent[side];
+          if (!Number.isFinite(edge)) return bound;
+          const padding = Math.max(Math.abs(level - edge) * .03, Math.abs(level) * .001, 1e-8);
+          if (side === 'min' && level <= edge) return level - padding;
+          if (side === 'max' && level >= edge) return level + padding;
+          return bound;
+        };
+      }
+    }
     if (option.toolbox) option.toolbox.right = 54;
     // Price observations stay intact. Only derived paths and annotations
     // change with the selection; the live dataZoom bounds are preserved.
@@ -814,7 +860,7 @@ export default function({data, parentElement}) {
     option.xAxis.axisTick = {show:false};
     chart.setOption(option, {notMerge:true});
     installGuides(option);
-    if (hasPriceGuides) updateLayout();
+    if (hasPriceGuides || rows.some(row => row.state.enabled)) updateLayout();
     else chart.setOption({graphic:endpointDate()}, {silent:true});
     chart.getZr().flush();
     element.setAttribute('aria-busy', 'false');
