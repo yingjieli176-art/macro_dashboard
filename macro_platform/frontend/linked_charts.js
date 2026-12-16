@@ -133,18 +133,32 @@ export function dailyPriceTooltip(params, labels) {
 // Default series palette of the ECharts 6 engine bundled with the dashboard.
 const defaultLinePalette = ['#5070dd','#b6d634','#505372','#ff994d','#0ca8df','#ffd10a','#fb628b','#785db0','#3fbe95'];
 
+// Keep hue associations across plots and avoid neon colors on white.
+const chartTones = {
+  '#5070dd':'#5476aa', '#b6d634':'#859545', '#505372':'#585f78',
+  '#ff994d':'#c07c48', '#0ca8df':'#398da9', '#ffd10a':'#b38a35',
+  '#fb628b':'#bf657c', '#785db0':'#82689f', '#3fbe95':'#42947b',
+  '#15803d':'#43805b', '#1d4ed8':'#466eac', '#dc2626':'#bc5950',
+  '#7c3aed':'#7967ad', '#334155':'#505e70', '#0f766e':'#317a79',
+  '#c2410c':'#b36a38', '#a21caf':'#a15786', '#9333ea':'#9158a1',
+  '#db2777':'#b7567c', '#0891b2':'#36869d', '#b91c1c':'#a44845'
+};
+
 export function styleDataLines(option, parseColor) {
   const palette = option.color?.length ? option.color : defaultLinePalette;
   option.series.forEach((series, index) => {
     if (series.type !== 'line') return;
     const width = series.lineStyle?.width ?? 2;
-    if (width > 0) series.lineStyle = {...series.lineStyle, width:Number(width) + 1};
+    if (width > 0) series.lineStyle = {...series.lineStyle, width:Number(width) + 0.5};
     const original = series.lineStyle?.color ?? series.itemStyle?.color ?? palette[index % palette.length];
     if (typeof original !== 'string') return;
     const rgba = parseColor(original);
     if (!rgba) return;
     const hex = value => Math.round(value).toString(16).padStart(2, '0');
-    const color = '#' + rgba.slice(0, 3).map(channel => hex(channel * 0.80)).join('') +
+    const rgb = rgba.slice(0, 3);
+    const key = '#' + rgb.map(hex).join('');
+    const tone = chartTones[key] ?? '#' + rgb.map(channel => hex(channel * 0.68 + 38)).join('');
+    const color = tone +
       (rgba[3] < 1 ? hex(rgba[3] * 255) : '');
     series.lineStyle = {...series.lineStyle, color};
     series.itemStyle = {...series.itemStyle, color};
@@ -397,10 +411,10 @@ export default function({data, parentElement}) {
     if (active) option.grid.right += mobile ? spacing : 70;
     option.yAxis.push({id:'macro-peak-drawdown-axis', type:'value', gridIndex:0,
       position:'right', offset:rightAxes * spacing, name:active ? '回撤比例 (%)' : '',
-      nameLocation:'end', nameGap:12, nameTextStyle:{fontSize:11, align:'right', color:'#1e293b', fontWeight:600},
+      nameLocation:'end', nameGap:12, nameTextStyle:{fontSize:11, align:'right', color:'#425366', fontWeight:600},
       scale:true, show:active,
-      axisTick:{show:active,length:8,lineStyle:{color:'#273447',width:2}},
-      axisLabel:{formatter:value => `${Number(value.toFixed(2))}%`, margin:11,fontSize:11, color:'#0f172a', fontWeight:700,
+      axisTick:{show:active,length:8,lineStyle:{color:'#738394',width:2}},
+      axisLabel:{formatter:value => `${Number(value.toFixed(2))}%`, margin:11,fontSize:11, color:'#39495a', fontWeight:700,
         showMinLabel:false, showMaxLabel:false}, splitLine:{show:false},
       min:extent => Math.min(extent.min, 0)-Math.max((extent.max-extent.min)*.05,.05),
       max:extent => Math.max(extent.max, 0)+Math.max((extent.max-extent.min)*.05,.05)});
@@ -450,7 +464,7 @@ export default function({data, parentElement}) {
       }
       return {id:`macro-price-ratio-${index}`, type:'text', left:12,
         bottom:8+(assets.length-index-1)*20, silent:true,
-        style:{text, fill:ratioColors[index % ratioColors.length], fontSize:12, lineHeight:20}};
+        style:{text, fill:chartTones[ratioColors[index % ratioColors.length]], fontSize:12, lineHeight:20}};
     });
     element.setAttribute('aria-description', lines.map(line=>line.style.text).filter(Boolean).join('；'));
     return lines;
@@ -489,17 +503,17 @@ export default function({data, parentElement}) {
       }
       axis.id = `macro-axis-${index}`;
       axis.show = show;
-      axis.axisTick = {...axis.axisTick, show, length:8, lineStyle:{...axis.axisTick?.lineStyle,color:'#273447',width:2,opacity:1}};
-      axis.axisLabel = {...axis.axisLabel, show, margin:11, color:'#0f172a', fontWeight:700,fontSize:Math.max(11,Number(axis.axisLabel?.fontSize)||0)};
-      axis.nameTextStyle = {...axis.nameTextStyle, color:'#1e293b', fontWeight:600};
+      axis.axisTick = {...axis.axisTick, show, length:8, lineStyle:{...axis.axisTick?.lineStyle,color:'#738394',width:2,opacity:1}};
+      axis.axisLabel = {...axis.axisLabel, show, margin:11, color:'#39495a', fontWeight:700,fontSize:Math.max(11,Number(axis.axisLabel?.fontSize)||0)};
+      axis.nameTextStyle = {...axis.nameTextStyle, color:'#425366', fontWeight:600};
       if (!axis.axisLabel.formatter) axis.axisLabel.formatter = value =>
         Number.isFinite(value) ? value.toLocaleString('en-US',{maximumFractionDigits:4}) : '';
       if (!show) axis.name = '';
       if (axis.position === 'right') axis.offset = show ? visibleRight++ * spacing : 0;
       else if (show) visibleLeft++;
     });
-    option.xAxis.axisLabel = {...option.xAxis.axisLabel, color:'#1e293b', fontWeight:600};
-    option.xAxis.nameTextStyle = {...option.xAxis.nameTextStyle, color:'#1e293b', fontWeight:600};
+    option.xAxis.axisLabel = {...option.xAxis.axisLabel, color:'#425366', fontWeight:600};
+    option.xAxis.nameTextStyle = {...option.xAxis.nameTextStyle, color:'#425366', fontWeight:600};
     option.grid.left = visibleLeft ? option.grid.left : 12;
     option.grid.right = visibleRight ? option.grid.right - (right.length - visibleRight) * lane : 12;
     return option;
@@ -540,7 +554,7 @@ export default function({data, parentElement}) {
       const tick = ticks[index];
       return {id:`macro-date-tick-${index}`,type:'text',$action:'replace',silent:true,
         ignore:!tick,z:20,x:tick ? left+width*tick.fraction : left,y,
-        style:{text:tick?.label || '',fill:'#0f172a',fontWeight:700,fontSize:width < 110 ? 10 : 12,
+        style:{text:tick?.label || '',fill:'#39495a',fontWeight:700,fontSize:width < 110 ? 10 : 12,
           align:index === 0 ? 'left' : index === ticks.length-1 ? 'right' : 'center',
           verticalAlign:'top'}};
     });
@@ -549,11 +563,11 @@ export default function({data, parentElement}) {
       const x = tick ? left+width*tick.fraction : left;
       return {id:`macro-date-mark-${index}`,type:'line',$action:'replace',silent:true,
         ignore:!tick,z:20,shape:{x1:x,y1:baseline,x2:x,y2:baseline+9},
-        style:{stroke:'#273447',lineWidth:2.5}};
+        style:{stroke:'#738394',lineWidth:2.5}};
     });
     return [{id:'macro-time-baseline', type:'line', silent:true, z:10,
       shape:{x1:left,y1:baseline,x2:left+width,y2:baseline},
-      style:{stroke:'#475569',lineWidth:1.5}}, ...labels, ...marks];
+      style:{stroke:'#8594a3',lineWidth:1.5}}, ...labels, ...marks];
   }
 
   function observationsAtPointer(params) {
@@ -572,9 +586,9 @@ export default function({data, parentElement}) {
     const guideAxis = option.yAxis.find(axis => axis.show !== false);
     for (const axis of option.yAxis) {
       axis.axisLine = {...axis.axisLine, show:axis.show !== false, onZero:false,
-        lineStyle:{...axis.axisLine?.lineStyle, color:"#475569", width:1.5, type:"solid", opacity:1}};
+        lineStyle:{...axis.axisLine?.lineStyle, color:"#8594a3", width:1.5, type:"solid", opacity:1}};
       axis.splitLine = {...axis.splitLine, show:axis.show !== false,
-        lineStyle:{...axis.splitLine?.lineStyle, color:axis === guideAxis ? '#b7bec6' : '#d1d5db', width:1, type:'solid', opacity:1}};
+        lineStyle:{...axis.splitLine?.lineStyle, color:axis === guideAxis ? '#cdd4da' : '#e1e6ea', width:1, type:'solid', opacity:1}};
     }
     for (const axis of option.yAxis) axis.axisPointer = {...axis.axisPointer,
       show:axis.show !== false, type:'line', snap:false, triggerTooltip:false, triggerEmphasis:false,
