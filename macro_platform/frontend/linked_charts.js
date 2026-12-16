@@ -253,6 +253,16 @@ function loadEngine() {
   return window.__macroEChartsModule;
 }
 
+export function visiblePercentile(points, lower, upper, percent) {
+  const values = points.filter(([time, value]) =>
+    time >= lower && time <= upper && Number.isFinite(value))
+    .map(point => point[1]).sort((a, b) => a - b);
+  if (!values.length) return null;
+  const position = (values.length - 1) * percent / 100;
+  const index = Math.floor(position);
+  return values[index] + (values[Math.ceil(position)] - values[index]) * (position - index);
+}
+
 export default function({data, parentElement}) {
   const element = parentElement.querySelector('[data-testid="macroEChartsChart"]');
   const shell = parentElement.querySelector('.macro-chart-shell');
@@ -546,6 +556,104 @@ export default function({data, parentElement}) {
     if (chart && chart.getHeight() !== height) chart.resize({height});
   }
 
+  // Store controls on the chart element so data refreshes retain this chart's choices.
+  const guides = element.__percentileGuides ||= new Map();
+  const rows = [];
+  function installGuides(option) {
+    if (!tools) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'macro-chart-series-toggle macro-guide-edit';
+    button.textContent = '修改分位线';
+    button.setAttribute('aria-expanded', 'false');
+    tools.append(button);
+    const panel = document.createElement('div');
+    panel.className = 'macro-guide-panel';
+    panel.hidden = true;
+    panel.style.cssText = 'padding:8px 12px;background:#f5f8fa;color:#334155;font-size:13px;border-radius:6px';
+    panel.textContent = '勾选显示分位线 · 按当前时间范围计算（0–100）';
+    element.before(panel);
+    button.onclick = () => {
+      panel.hidden = !panel.hidden;
+      button.setAttribute('aria-expanded', String(!panel.hidden));
+      button.textContent = panel.hidden ? '修改分位线' : '完成';
+    };
+    option.yAxis.forEach((axis, index) => {
+      const series = option.series.filter(item => (item.yAxisIndex || 0) === index);
+      if (!series.length) return;
+      const name = axis.name || base.yAxis[index]?.name || 'Y' + (index + 1);
+      const key = JSON.stringify([legendKey, index, series.map(item => item.name)]);
+      const state = guides.get(key) || {enabled:false, source:0, percent:50};
+      guides.set(key, state);
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0';
+      const label = document.createElement('label');
+      const check = document.createElement('input');
+      check.type = 'checkbox';
+      check.checked = state.enabled;
+      label.append(check, ' ' + name);
+      const select = document.createElement('select');
+      select.setAttribute('aria-label', name + ' 数据序列');
+      select.style.maxWidth = '100%';
+      series.forEach(item => select.add(new Option(item.name)));
+      select.selectedIndex = state.source;
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.min = '0';
+      input.max = '100';
+      input.step = 'any';
+      input.style.width = '72px';
+      input.setAttribute('aria-label', name + ' 分位数');
+      input.value = state.percent;
+      const output = document.createElement('output');
+      row.append(label, select, input, '%', output);
+      panel.append(row);
+      rows.push({index, series, state, output});
+      check.onchange = () => {
+        state.enabled = check.checked;
+        updateLayout();
+      };
+      select.onchange = () => {
+        state.source = select.selectedIndex;
+        updateLayout();
+      };
+      input.oninput = () => {
+        if (input.value && input.validity.valid) {
+          state.percent = input.valueAsNumber;
+          updateLayout();
+        }
+      };
+      input.onchange = () => { input.value = state.percent; };
+    });
+  }
+
+  function guideGraphics(rect, lower, upper) {
+    const graphics = [];
+    for (const {index, series, state, output} of rows) {
+      const item = series[state.source];
+      const id = 'macro-percentile-' + index;
+      const active = state.enabled && selected[item.name] !== false;
+      const value = active ? visiblePercentile(item.data, lower, upper, state.percent) : null;
+      const y = value === null ? null : chart.convertToPixel({yAxisIndex:index}, value);
+      const ignore = !Number.isFinite(y);
+      const color = item.lineStyle?.color || item.itemStyle?.color || '#506780';
+      const formatted = value?.toLocaleString('en-US', {maximumSignificantDigits:6});
+      output.textContent = !state.enabled ? '' : !active ? '图例已隐藏' :
+        ignore ? '区间内无数据' : '= ' + formatted;
+      graphics.push({id, type:'line', $action:'replace', silent:true, ignore, z:7,
+        shape:{x1:rect.x, x2:rect.x + rect.width, y1:y ?? 0, y2:y ?? 0},
+        style:{stroke:color, lineWidth:1.2, lineDash:[6,4]}});
+      const right = chart.getModel().getComponent('yAxis', index).option.position === 'right';
+      graphics.push({id:id + '-label', type:'text', $action:'replace', silent:true, ignore, z:8,
+        x:right ? rect.x + rect.width - 3 : rect.x + 3, y:y ?? 0,
+        style:{text:ignore ? '' : item.name + ' P' + state.percent + ' · ' + formatted,
+          fontSize:11, fill:color, backgroundColor:'rgba(255,255,255,.92)', padding:[2,3],
+          width:Math.max(20, rect.width - 14), overflow:'truncate',
+          align:right ? 'right' : 'left', verticalAlign:y < rect.y + 22 ? 'top' : 'bottom'}});
+    }
+    return graphics;
+  }
+
   function endpointDate() {
     const model = chart.getModel();
     const rect = model.getComponent('grid').coordinateSystem.getRect();
@@ -572,7 +680,7 @@ export default function({data, parentElement}) {
     });
     return [{id:'macro-time-baseline', type:'line', silent:true, z:10,
       shape:{x1:left,y1:baseline,x2:left+width,y2:baseline},
-      style:{stroke:'#8594a3',lineWidth:1.5}}, ...labels, ...marks];
+      style:{stroke:'#8594a3',lineWidth:1.5}}, ...labels, ...marks, ...guideGraphics(rect, lower, upper)];
   }
 
   function observationsAtPointer(params) {
@@ -705,6 +813,7 @@ export default function({data, parentElement}) {
     option.xAxis.axisLabel = {...option.xAxis.axisLabel,show:false};
     option.xAxis.axisTick = {show:false};
     chart.setOption(option, {notMerge:true});
+    installGuides(option);
     if (hasPriceGuides) updateLayout();
     else chart.setOption({graphic:endpointDate()}, {silent:true});
     chart.getZr().flush();
@@ -798,6 +907,8 @@ export default function({data, parentElement}) {
   });
 
   return () => {
+    shell.querySelector('.macro-guide-edit')?.remove();
+    shell.querySelector('.macro-guide-panel')?.remove();
     disposed = true; stopResume(); cancelAnimationFrame(frame); observer?.disconnect();
     if (chart) {
       parentElement.__macroChartState = {selected:copy(selected), zoom:chart.getOption().dataZoom,
