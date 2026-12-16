@@ -10,6 +10,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from macro_platform.market_history import latest_us_session, supplement_index_history
 from macro_platform.equity_drawdown import (
     PRICE_BASIS, SERIES, SNAPSHOT, calculate_drawdown, completed_us_date, parse_yahoo_history,
 )
@@ -37,6 +38,8 @@ def save_snapshot(histories, path=SNAPSHOT, now=None):
             raise ValueError(f"{key}: response lost existing observations; retaining snapshot")
         output[key] = {"symbol": config["symbol"], "source": config["source"],
                        "frequency": "1d", "records": records}
+        if histories[key].attrs.get("latest_source_url"):
+            output[key]["latest_source_url"] = histories[key].attrs["latest_source_url"]
     if output == old.get("series") and old.get("price_basis") == PRICE_BASIS:
         return False
     payload = {"price_basis": PRICE_BASIS,
@@ -82,11 +85,34 @@ def collect_history(key):
 
 
 def main():
-    histories = {key: collect_history(key) for key in SERIES}
+    saved = json.loads(SNAPSHOT.read_text()) if SNAPSHOT.exists() else {}
+    histories = {}
+    for key, config in SERIES.items():
+        previous = saved.get("series", {}).get(key, {})
+        frames = []
+        if (saved.get("price_basis") == PRICE_BASIS and previous.get("symbol") == config["symbol"]
+                and previous.get("frequency") == "1d"):
+            history = pd.DataFrame(previous["records"]).rename(columns={"date": "observation_date"})
+            history["observation_date"] = pd.to_datetime(history.observation_date)
+            frames.append(history)
+        try:
+            frames.append(collect_history(key))
+        except RuntimeError as error:
+            if not frames:
+                raise
+            print(f"::warning::{error}")
+        combined = pd.concat(frames, ignore_index=True).drop_duplicates("observation_date", keep="last")
+        if key == "SPX":
+            combined = supplement_index_history(combined, key, requests.get)
+        histories[key] = combined.sort_values("observation_date")
     changed = save_snapshot(histories)
     for key, frame in histories.items():
         print(f"{key}: {len(frame)} daily closes, {frame.observation_date.min().date()} to {frame.observation_date.max().date()}")
     print(f"Snapshot changed={changed}")
+    expected = latest_us_session()
+    for key, frame in histories.items():
+        if frame.observation_date.max() < expected:
+            print(f"::warning::{key} still behind the completed session {expected.date()}")
 
 
 if __name__ == "__main__":

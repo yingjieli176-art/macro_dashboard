@@ -1,5 +1,5 @@
 """A different source's calendar must not split an observed series."""
-from app_test_helpers import builders, frame
+from app_test_helpers import builders, frame, load_functions
 
 import unittest
 from unittest.mock import patch
@@ -65,7 +65,7 @@ class SeriesCalendarIntegrity(unittest.TestCase):
         ns["get_fred_series"] = load
         figure = ns["build_fig10"]("1M")
         self.assertEqual([t.name for t in figure.data], ["VIX"])
-        self.assertEqual(set(figure.layout.meta["missing_series"]), {"VIX3M", "VIX/VIX3M (R1)", "SKEW 5D MA (R2)", "VVIX (R3)", "VVIX/VIX (R4)", "9D/30D (R1)", "SPX P/C 63D MA (R6)", "GEX 做市商伽马（十亿美元，R5）", "DSPX"})
+        self.assertEqual(set(figure.layout.meta["missing_series"]), {"VIX3M", "VIX/VIX3M (R1)", "SKEW 5D MA (R2)", "VVIX (R3)", "VVIX/VIX (R4)", "VIX9D/VIX (R1)", "SPX P/C 63D MA (R6)", "GEX 做市商伽马（十亿美元，R5）", "DSPX"})
 
     def test_equity_correlation_calendar_and_removed_series(self):
         ns = builders()
@@ -99,6 +99,23 @@ class SeriesCalendarIntegrity(unittest.TestCase):
                 self.assertTrue(option["yAxis"][axis]["scale"])
                 self.assertNotIn("min", option["yAxis"][axis])
                 self.assertNotIn("max", option["yAxis"][axis])
+
+    def test_sp500_null_on_latest_vix_date_recovers_the_actual_close(self):
+        from unittest.mock import Mock
+        dates = ["2026-12-14", "2026-12-15"]
+        sources = {"SP500": frame(dates, "SP500", [6984.58, None]),
+                   "VIXCLS": frame(dates, "VIXCLS", [20., 21.])}
+        ns = builders()
+        equity = Mock()
+        equity.load_current_equity_history.return_value = frame(dates, "close", [6984.58, 6893.46])
+        ns.update(_equity_drawdown=equity, _fred_series=lambda key: sources[key].copy())
+        load_functions({"get_fred_series"}, ns)
+        with patch("macro_platform.market_history.latest_us_session", return_value=pd.Timestamp(dates[-1])):
+            figure = ns["build_fig9"]("1M")
+        equity.load_current_equity_history.assert_called_once_with("SPX")
+        option = build_adaptive_echarts_option(figure, "1M")
+        spx = next(line for line in option["series"] if line["name"] == "S&P 500 (R1)")
+        self.assertEqual(spx["data"][-1], ["2026-12-15T00:00:00", 6893.46])
 
     def test_correlation_failure_does_not_hide_available_risk_series(self):
         ns = builders()

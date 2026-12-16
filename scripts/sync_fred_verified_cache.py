@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from macro_platform.cboe_history import OVX_HISTORY_URL, parse_ovx_closes, supplement_closes
 from macro_platform.fred_observations import TIC_JAPAN_SERIES, validate_observations
 from macro_platform.tail_risk import completed_date
+from macro_platform.market_history import latest_us_session, supplement_index_history
 
 OUT = Path("data_snapshots/fred_cache")
 FRED_GRAPH = "https://fred.stlouisfed.org/graph/fredgraph.csv"
@@ -466,6 +467,21 @@ def refresh_one(series_id: str):
                 best = _supplement_nasdaq_history(session, best)
             except (requests.RequestException, OSError, ValueError, KeyError, TypeError) as exc:
                 failures.append(f"NASDAQ-100 close: {exc}")
+        if series_id in ("SP500", "NASDAQ100"):
+            target = OUT / (series_id + ".json")
+            saved = json.loads(target.read_text()) if target.exists() else {}
+            if saved.get("series_id") == series_id and (not best or saved["coverage_end"] > best["coverage_end"]):
+                best = saved
+            if best and best["coverage_end"] < latest_us_session().date().isoformat():
+                symbol = "SPX" if series_id == "SP500" else "NDX"
+                last = best["records"][-1]
+                anchor = pd.DataFrame({"observation_date": [pd.Timestamp(last["date"])], "close": [last["value"]]})
+                closes = supplement_index_history(anchor, symbol, session.get)
+                if len(closes) > 1:
+                    extra = [{"date": row.observation_date.date().isoformat(), "value": float(row.close)}
+                             for row in closes.iloc[1:].itertuples()]
+                    best = {**best, "records": best["records"] + extra, "coverage_end": extra[-1]["date"],
+                            "latest_source_url": closes.attrs["latest_source_url"], "fetched_at": int(time.time())}
     return (series_id, best, "") if best is not None else (series_id, None, " | ".join(failures))
 
 
@@ -523,6 +539,9 @@ def snapshot_health(series_id, now=None):
                     if series_id in ("EFFR", "SOFR") else
                     dates.max().normalize() + pd.offsets.BDay(2))
         status = "stale" if now.normalize() > deadline else "available"
+        if series_id in ("SP500", "NASDAQ100"):
+            clock = now.tz_localize("UTC") if now.tzinfo is None else now
+            status = "stale" if dates.max() < latest_us_session(clock) else "available"
         return {"series_id": series_id, "status": status, "coverage_end": end, "rows": len(records)}
     except (OSError, ValueError, TypeError, KeyError):
         return {"series_id": series_id, "status": "missing_or_invalid", "coverage_end": "", "rows": 0}

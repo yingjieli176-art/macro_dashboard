@@ -166,7 +166,7 @@ from macro_platform import parameter_guide as _parameter_guide
 if not getattr(_parameter_guide, "EXPLICIT_TREASURY_YIELD_LABELS", False):
     _parameter_guide = importlib.reload(_parameter_guide)
 from macro_platform.parameter_guide import readable_display_text
-CHART_BUILD = "V1.7.16_ndx_policy"
+CHART_BUILD = "V1.7.17_us_closes"
 PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "editable": False, "displaylogo": False, "responsive": True}
 WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"
@@ -1552,24 +1552,28 @@ def chart_height(compact, normal): return compact if compact_mode else normal
 
 def get_fred_series(series_id):
     frame = _fred_series(series_id)
+    if series_id not in ("SP500", "NASDAQ100"):
+        return frame
+    from macro_platform.market_history import latest_us_session
+    frame = frame.dropna(subset=[series_id])
+    if not frame.empty and frame.observation_date.max() >= latest_us_session():
+        return frame
     if series_id == "NASDAQ100":
-        from macro_platform.tail_risk import completed_date
-        if not frame.empty and frame.observation_date.max().date() >= completed_date():
-            return frame
         closes = _load_yahoo_histories(("^NDX",))["^NDX"]
-    elif series_id == "SP500" and _equity_drawdown is not None:
+    elif _equity_drawdown is not None:
         closes = _equity_drawdown.load_current_equity_history("SPX")
     else:
         return frame
     if closes.empty:
         return frame
     if not frame.empty:
-        closes = closes.loc[closes.observation_date.gt(frame.observation_date.max())]
+        closes = closes.loc[~closes.observation_date.isin(frame.observation_date)]
+        closes = closes.loc[closes.observation_date.ge(frame.observation_date.min())]
     if closes.empty:
         return frame
     combined = pd.concat([frame, closes.rename(columns={"close": series_id})], ignore_index=True)
     combined.attrs.update(frame.attrs)
-    return combined
+    return combined.sort_values("observation_date").reset_index(drop=True)
 
 
 
@@ -2022,6 +2026,8 @@ def get_yahoo_daily_history(symbol):
 
 
 def _load_yahoo_histories(symbols):
+    if tuple(symbols) == ("^NDX",) and _equity_drawdown is not None:
+        return {"^NDX": _equity_drawdown.load_current_equity_history("NDX")}
     jobs = {symbol: (lambda symbol=symbol: get_yahoo_daily_history(symbol)) for symbol in symbols}
     futures = submit_jobs(jobs, name="market-history", workers=2, budget=8,
                           revision=_quote_refresh_key())
@@ -3201,7 +3207,8 @@ def _macro_snapshot_revision():
     """Invalidate constructed figures when a repository snapshot is replaced."""
     folder = Path(__file__).resolve().parent / "data_snapshots"
     # Live-only daily feeds must refresh even without a snapshot commit.
-    revision = [("live_refresh", int(time.time() // 21600))]
+    from macro_platform.market_history import latest_us_session
+    revision = [("live_refresh", int(time.time() // 21600)), ("us_close", latest_us_session().date())]
     # Include FRED's verified nested last-good cache when a scheduled
     # GitHub sync replaces observations, not only top-level market JSONs.
     for path in sorted(folder.rglob("*.json")):

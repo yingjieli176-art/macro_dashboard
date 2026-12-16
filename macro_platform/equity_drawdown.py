@@ -10,8 +10,8 @@ import requests
 
 import pandas as pd
 
-from macro_platform.market_history import completed_daily_closes
-from macro_platform.request_runtime import http_get, observed_cache, request_budget
+from macro_platform.market_history import completed_daily_closes, latest_us_session, supplement_index_history
+from macro_platform.request_runtime import completed_jobs, http_get, observed_cache, request_budget, submit_jobs
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / "data_snapshots/us_equity_daily.json"
 PRICE_BASIS = "split_adjusted_close_ex_dividends"
@@ -23,6 +23,9 @@ SERIES = {
 }
 
 
+DAILY_INSTRUMENTS = {**SERIES, "NDX": {"symbol": "^NDX", "instrument": "INDEX"}}
+
+
 def completed_us_date(now=None):
     clock = pd.Timestamp.now(tz="America/New_York") if now is None else pd.Timestamp(now)
     clock = clock.tz_localize("UTC") if clock.tzinfo is None else clock
@@ -32,7 +35,7 @@ def completed_us_date(now=None):
 
 
 def parse_yahoo_history(payload, key, now=None):
-    config = SERIES[key]
+    config = DAILY_INSTRUMENTS[key]
     nodes = (payload.get("chart") or {}).get("result") or []
     if len(nodes) != 1:
         raise ValueError(f"{key}: missing price history")
@@ -95,39 +98,62 @@ def load_equity_history(key):
 @observed_cache(ttl=300)
 def _fetch_recent_equity(key, expected):
     """Fetch daily closes using the same instrument and session checks as CI."""
+    symbol = quote(DAILY_INSTRUMENTS[key]["symbol"], safe="")
+    start = expected - pd.Timedelta(days=35)
+
+    def fetch(host, window):
+        response = http_get(
+            f"https://{host}.finance.yahoo.com/v8/finance/chart/{symbol}",
+            params={**window, "interval": "1d", "includePrePost": "false"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; MacroDashboard/1.0)"},
+            timeout=(7, 7),
+        )
+        response.raise_for_status()
+        rows = parse_yahoo_history(response.json(), key)
+        return rows.loc[rows.observation_date.le(expected) & rows.observation_date.dt.dayofweek.lt(5)]
+
+    # A slow host must not consume the entire retry budget.
+    jobs = {
+        "bounded": lambda: fetch("query1", {"period1": int(start.tz_localize("UTC").timestamp()),
+                                           "period2": int(pd.Timestamp.now(tz="UTC").timestamp())}),
+        "rolling": lambda: fetch("query2", {"range": "1mo"}),
+    }
+    futures = submit_jobs(jobs, name="us-equity-closes", workers=6, budget=8, revision=(key, expected))
     best = pd.DataFrame(columns=["observation_date", "close"])
-    with request_budget(3):
-        for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
-            try:
-                symbol = quote(SERIES[key]["symbol"], safe="")
-                response = http_get(f"https://{host}/v8/finance/chart/{symbol}",
-                                    params={"range": "1mo", "interval": "1d", "includePrePost": "false"},
-                                    timeout=(1.5, 2.5))
-                response.raise_for_status()
-                rows = parse_yahoo_history(response.json(), key)
-                rows = rows.loc[rows.observation_date.le(expected) & rows.observation_date.dt.dayofweek.lt(5)]
-                if not rows.empty and (best.empty or rows.observation_date.max() > best.observation_date.max()):
-                    best = rows
-                if not best.empty and best.observation_date.max() >= expected:
-                    break
-            except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError):
-                continue
+    for _, future in completed_jobs(futures, budget=8):
+        try:
+            rows = future.result()
+        except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError):
+            continue
+        if not rows.empty and (best.empty or rows.observation_date.max() > best.observation_date.max()):
+            best = rows
+        if not best.empty and best.observation_date.max() >= expected:
+            break
     return best
 
 
 def load_current_equity_history(key):
-    saved = load_equity_history(key)
-    expected = pd.offsets.BDay().rollback(completed_us_date())
+    if key == "NDX":
+        from macro_platform.market_history import saved_daily_closes
+        saved = saved_daily_closes("^NDX")
+    else:
+        saved = load_equity_history(key)
+    expected = latest_us_session()
+    saved = saved.dropna(subset=["close"])
     last = saved.observation_date.max()
     if pd.notna(last) and last >= expected:
         return saved
     recent = _fetch_recent_equity(key, expected)
-    if saved.empty:
-        return recent
-    newer = recent.loc[recent.observation_date.gt(last)]
-    if newer.empty:
-        return saved
-    return pd.concat([saved, newer], ignore_index=True)
+    if not recent.empty:
+        saved = (pd.concat([saved, recent], ignore_index=True)
+                 .drop_duplicates("observation_date", keep="first")
+                 .sort_values("observation_date").reset_index(drop=True))
+    if key in ("SPX", "NDX") and not saved.empty and saved.observation_date.max() < expected:
+        with request_budget(3):
+            saved = supplement_index_history(saved, key, http_get)
+    if key == "NDX":
+        saved = saved.assign(close=saved.close.round(2))
+    return saved
 
 
 def build_drawdown_figure(histories, years=5, series=None):

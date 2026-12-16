@@ -29,7 +29,8 @@ class DailyObservationDates(unittest.TestCase):
         from scripts import sync_fred_verified_cache as sync
         primary=pd.DataFrame({"date":pd.to_datetime(["2026-11-04"]),"value":[16.61]})
         newer=pd.DataFrame({"date":pd.to_datetime(["2026-11-05"]),"value":[27.01]})
-        with patch.object(sync,"_fetch_primary",return_value=primary), \
+        with patch.object(sync,"_fetch_vix_yahoo",return_value=primary), \
+             patch.object(sync,"_fetch_primary",return_value=primary), \
              patch.object(sync,"_fetch_csv",return_value=newer), \
              patch.object(sync,"_fetch_api") as api:
             _,payload,error=sync.refresh_one("VIXCLS")
@@ -37,6 +38,26 @@ class DailyObservationDates(unittest.TestCase):
         self.assertEqual(payload["records"][-1]["value"],27.01)
         self.assertEqual(error,"")
         api.assert_not_called()
+
+    def test_closed_index_uses_timestamped_quote_when_last_bar_is_missing(self):
+        node = bar("2026-12-15", "America/New_York", "2026-12-16", "INDEX")
+        node["meta"].update(symbol="^GSPC", currency="USD", dataGranularity="1d",
+                            regularMarketPrice=6893.46, postMarketPrice=9999,
+                            regularMarketTime=int(pd.Timestamp("2026-12-15 21:34:59Z").timestamp()))
+        node["indicators"]["quote"][0]["close"] = [None]
+        result = completed_daily_closes(node, "2026-12-16 00:30Z")
+        self.assertEqual(result.close.tolist(), [6893.46])
+        self.assertEqual(result.observation_date.iloc[0], pd.Timestamp("2026-12-15"))
+        self.assertTrue(completed_daily_closes(node, "2026-12-15 21:20Z").empty)
+        node["indicators"]["quote"][0]["close"] = [6900.]
+        node["meta"]["regularMarketTime"] = int(pd.Timestamp("2026-12-15 20:30Z").timestamp())
+        self.assertTrue(completed_daily_closes(node, "2026-12-16 00:30Z").empty)
+
+    def test_us_equity_deadline_rolls_across_weekend_and_market_holiday(self):
+        from macro_platform.market_history import latest_us_session
+        for clock, day in [("2026-12-15 21:14Z", "2026-12-14"), ("2026-12-15 21:15Z", "2026-12-15"),
+                           ("2026-12-27 22:00Z", "2026-12-24"), ("2026-11-11 22:00Z", "2026-11-11")]:
+            self.assertEqual(latest_us_session(pd.Timestamp(clock)), pd.Timestamp(day))
 
     def test_spx_report_cutoff_advances_after_publication_hour(self):
         from macro_platform.spx_options import completed_report_date

@@ -1,4 +1,5 @@
 """Parse observed, completed daily bars without mixing adjusted prices."""
+from functools import lru_cache
 import json
 import math
 from pathlib import Path
@@ -95,6 +96,27 @@ def completed_daily_closes(node, now=None, *, include_saved=True):
                                      "close": list(closes.values())})
             fallback = fallback.loc[fallback.observation_date.lt(today)]
             frame = pd.concat([fallback, frame], ignore_index=True).drop_duplicates("observation_date", keep="last")
+    if (meta.get("symbol") in {"^GSPC", "^NDX", "RSP"} and meta.get("currency") == "USD"
+            and meta.get("dataGranularity") == "1d" and tz_name == "America/New_York"
+            and instrument == ("ETF" if meta["symbol"] == "RSP" else "INDEX")):
+        # During publication the chart can end yesterday while its regular-session
+        # quote already carries today's closing print. Never use postMarketPrice.
+        expected = latest_us_session(clock)
+        if meta.get("regularMarketTime") is not None:
+            observed = pd.to_datetime(meta["regularMarketTime"], unit="s", utc=True, errors="coerce")
+            observed = observed.tz_convert(tz_name)
+            close_time = expected.tz_localize(tz_name) + pd.Timedelta(hours=16)
+            # Honor an explicitly dated early close from the same session.
+            end = pd.to_datetime(regular.get("end"), unit="s", utc=True, errors="coerce")
+            if pd.notna(end) and end.tz_convert(tz_name).date() == expected.date():
+                close_time = end.tz_convert(tz_name)
+            if pd.isna(observed) or observed > clock or observed < close_time:
+                frame = frame.loc[frame.observation_date.lt(expected)]
+            elif observed.date() == expected.date() and not frame.observation_date.eq(expected).any():
+                price = pd.to_numeric(meta.get("regularMarketPrice"), errors="coerce")
+                if pd.notna(price) and math.isfinite(price) and price > 0:
+                    frame = pd.concat([frame, pd.DataFrame({"observation_date": [expected], "close": [price]})],
+                                      ignore_index=True)
     return frame.sort_values("observation_date").drop_duplicates("observation_date", keep="last").reset_index(drop=True)
 
 
@@ -128,3 +150,40 @@ def saved_daily_closes(symbol):
     today = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
     completed = frame.observation_date.lt(today) if symbol in ("BTC-USD", "ETH-USD") else frame.observation_date.le(today)
     return frame.loc[completed & frame.close.gt(0) & frame.close.lt(float("inf"))].sort_values("observation_date")
+
+
+@lru_cache(maxsize=1)
+def _us_business_day():
+    from pandas.tseries.holiday import GoodFriday, Holiday, USFederalHolidayCalendar, sunday_to_monday
+
+    calendar = USFederalHolidayCalendar()
+    calendar.rules = [rule for rule in calendar.rules
+                      if rule.name not in {"Columbus Day", "Veterans Day", "New Year's Day"}]
+    calendar.rules.extend([GoodFriday, Holiday("New Year", month=1, day=1, observance=sunday_to_monday)])
+    return pd.offsets.CustomBusinessDay(calendar=calendar)
+
+
+def latest_us_session(now=None):
+    """Last regular US equity trading date after the close publication buffer."""
+    from macro_platform.tail_risk import completed_date
+    return _us_business_day().rollback(pd.Timestamp(completed_date(now)))
+
+
+def supplement_index_history(frame, symbol, get, now=None):
+    """Append Cboe daily index closes only when the primary feed trails the session."""
+    from datetime import datetime, timezone
+    from macro_platform.cboe_history import supplement_closes
+
+    now = now or datetime.now(timezone.utc)
+    if frame.empty or frame.observation_date.max() >= latest_us_session(now):
+        return frame
+    last = frame.loc[frame.observation_date.idxmax()]
+    anchor = {"observation_date": last.observation_date.date().isoformat(), "close": float(last.close)}
+    records, url = supplement_closes([anchor], symbol, now, get)
+    if not url:
+        return frame
+    extra = pd.DataFrame(records[1:])
+    extra["observation_date"] = pd.to_datetime(extra.observation_date)
+    result = pd.concat([frame, extra], ignore_index=True)
+    result.attrs["latest_source_url"] = url
+    return result
