@@ -160,7 +160,10 @@ export function styleDataLines(option, parseColor) {
     const gray = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
     const tone = chartTones[key] ?? '#' + rgb.map(channel =>
       hex((channel * 0.88 + gray * 0.12) * 0.68 + 38)).join('');
-    const color = tone +
+    // Keep the option sentiment ratio visually distinct from its two inputs.
+    const sentimentTones = {'SPX P/C':'#326b54', 'Equity P/C':'#a64f49',
+      'SPX/Equity P/C (R1)':'#355b9a'};
+    const color = (sentimentTones[series.name] ?? tone) +
       (rgba[3] < 1 ? hex(rgba[3] * 255) : '');
     series.lineStyle = {...series.lineStyle, color};
     series.itemStyle = {...series.itemStyle, color};
