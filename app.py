@@ -2931,15 +2931,23 @@ def render_macro_chart_9(prebuilt_fig=None):
 
 
 def _build_option_sentiment(window=5):
-    from macro_platform import option_sentiment
-    fig = option_sentiment.build_figure(window=window)
-    # A running Streamlit process may retain the pre-P/C-only module after deploy.
+    from macro_platform.option_sentiment import build_figure
+    try:
+        fig = build_figure(window=window)
+    except ImportError as exc:
+        # Streamlit may still hold the calendar module from before us_regular_closed.
+        if exc.name != "macro_platform.market_history":
+            raise
+        calendar = importlib.import_module(exc.name)
+        if hasattr(calendar, "us_regular_closed"):
+            raise
+        importlib.reload(calendar)
+        fig = build_figure(window=window)
+
+    # Clean an older figure in place without reloading its builder mid-render.
     retired = {"VVIX (R3)", "VIX9D/VIX (R4)"}
     meta = fig.layout.meta or {}
     if retired.intersection(meta.get("missing_series", ())) or any(t.name in retired for t in fig.data):
-        fig = importlib.reload(option_sentiment).build_figure(window=window)
-        # During a rolling deploy the on-disk module can still be the older one.
-        fig.data = tuple(t for t in fig.data if t.name not in retired)
         meta = dict(fig.layout.meta or {})
         meta["missing_series"] = [name for name in meta.get("missing_series", ()) if name not in retired]
         fig.layout.meta = meta
