@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-16T20:05:51.844456+00:00",
+  "updated_at": "2026-12-17T02:32:18.859618+00:00",
   "retention": "rolling 5 years plus one month buffer",
   "policy": "merge fresh observations into last-known-good history; never erase a usable series on fetch failure",
-  "coverage_start": "2021-11-16",
+  "coverage_start": "2021-11-17",
   "coverage_end": "2026-12-16",
   "series": {
     "0700.HK": {
@@ -12,16 +12,12 @@
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
       "record_count": 1250,
-      "coverage_start": "2021-11-16",
-      "coverage_end": "2026-12-15",
-      "last_successful_fetch": "2026-12-16T20:05:51.844456+00:00",
+      "coverage_start": "2021-11-17",
+      "coverage_end": "2026-12-16",
+      "last_successful_fetch": "2026-12-17T02:32:18.859618+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
-        {
-          "observation_date": "2021-11-16",
-          "close": 463.23288
-        },
         {
           "observation_date": "2021-11-17",
           "close": 469.224945
@@ -5017,6 +5013,10 @@
         {
           "observation_date": "2026-12-15",
           "close": 345.399994
+        },
+        {
+          "observation_date": "2026-12-16",
+          "close": 342.399994
         }
       ]
     },
@@ -5026,16 +5026,12 @@
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
       "record_count": 1250,
-      "coverage_start": "2021-11-16",
-      "coverage_end": "2026-12-15",
-      "last_successful_fetch": "2026-12-16T20:05:51.844456+00:00",
+      "coverage_start": "2021-11-17",
+      "coverage_end": "2026-12-16",
+      "last_successful_fetch": "2026-12-17T02:32:18.859618+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
-        {
-          "observation_date": "2021-11-16",
-          "close": 466.0
-        },
         {
           "observation_date": "2021-11-17",
           "close": 461.600006
@@ -10031,6 +10027,10 @@
         {
           "observation_date": "2026-12-15",
           "close": 353.600006
+        },
+        {
+          "observation_date": "2026-12-16",
+          "close": 351.600006
         }
       ]
     },
@@ -10040,16 +10040,12 @@
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
       "record_count": 1250,
-      "coverage_start": "2021-11-16",
-      "coverage_end": "2026-12-15",
-      "last_successful_fetch": "2026-12-16T20:05:51.844456+00:00",
+      "coverage_start": "2021-11-17",
+      "coverage_end": "2026-12-16",
+      "last_successful_fetch": "2026-12-17T02:32:18.859618+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
-        {
-          "observation_date": "2021-11-16",
-          "close": 25713.779297
-        },
         {
           "observation_date": "2021-11-17",
           "close": 25650.080078
@@ -15045,6 +15041,10 @@
         {
           "observation_date": "2026-12-15",
           "close": 22126.359375
+        },
+        {
+          "observation_date": "2026-12-16",
+          "close": 21956.810547
         }
       ]
     },
@@ -15053,17 +15053,13 @@
       "unit": "points",
       "source": "Sina Finance via AKShare",
       "price_basis": "raw_close",
-      "record_count": 1251,
-      "coverage_start": "2021-11-16",
+      "record_count": 1250,
+      "coverage_start": "2021-11-17",
       "coverage_end": "2026-12-16",
-      "last_successful_fetch": "2026-12-16T20:05:51.844456+00:00",
+      "last_successful_fetch": "2026-12-17T02:32:18.859618+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
-        {
-          "observation_date": "2021-11-16",
-          "close": 6712.31055
-        },
         {
           "observation_date": "2021-11-17",
           "close": 6672.27979
