@@ -1004,12 +1004,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T02:40:18.533773+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_1M_MINKABU",
@@ -1031,12 +1031,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T02:40:18.036109+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_IV_QCAM",
@@ -1173,12 +1173,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T02:39:41.696582+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?period1=1608172806&period2=1797475206&interval=1d&events=history&includePrePost=false",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "^NDX",
@@ -1476,5 +1476,5 @@
   "elapsed_seconds": 67.094,
   "shared_http_requests": 44,
   "shared_http_reuses": 29,
-  "repository_reconciled_at": "2026-12-17T02:40:45.082251+00:00"
+  "repository_reconciled_at": "2026-12-17T11:00:22.919184+00:00"
 }
