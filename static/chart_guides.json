@@ -1,1 +1,9 @@
-{}
+{
+  "option_sentiment_5D_echarts": [
+    {
+      "name": "SPX P/C",
+      "mode": "fixed",
+      "value": 1.2345
+    }
+  ]
+}
