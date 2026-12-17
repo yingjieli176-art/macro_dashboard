@@ -3,10 +3,10 @@
   "name": "USD/HKD spot exchange rate",
   "source": "Yahoo Finance market history",
   "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/HKD%3DX",
-  "updated_at": "2026-12-16T20:00:27.966829+00:00",
-  "record_count": 1352,
+  "updated_at": "2026-12-17T02:32:48.546451+00:00",
+  "record_count": 1353,
   "coverage_start": "2021-09-30",
-  "coverage_end": "2026-12-15",
+  "coverage_end": "2026-12-16",
   "records": [
     {
       "observation_date": "2021-09-30",
@@ -5415,6 +5415,10 @@
     {
       "observation_date": "2026-12-15",
       "value": 7.833089828491211
+    },
+    {
+      "observation_date": "2026-12-16",
+      "value": 7.834400177001953
     }
   ]
 }
