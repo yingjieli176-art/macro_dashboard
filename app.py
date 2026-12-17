@@ -32,7 +32,7 @@ if _echarts_axes is not None and getattr(_echarts_axes, "SRF_JPY_BAR_WIDTH", Non
     _echarts_axes = importlib.reload(_echarts_axes)
 try:
     from macro_platform import linked_charts as _linked_charts
-    if getattr(_linked_charts, "COMPONENT_NAME", None) != "macro_linked_chart_v2":
+    if getattr(_linked_charts, "GUIDE_SYNC_VERSION", 0) < 1:
         _linked_charts = importlib.reload(_linked_charts)
 except ImportError:
     _linked_charts = None
