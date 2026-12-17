@@ -4,7 +4,7 @@
   "api_url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/D.N.B.JP",
   "unit": "Index, 2020=100",
   "frequency": "daily",
-  "fetched_at": "2026-12-17T02:32:13.971992+00:00",
+  "fetched_at": "2026-12-17T11:01:37.610665+00:00",
   "records": [
     {
       "date": "2021-12-03",
@@ -5240,11 +5240,23 @@
     },
     {
       "date": "2026-12-09",
-      "value": 68.58
+      "value": 68.57
     },
     {
       "date": "2026-12-10",
       "value": 68.62
+    },
+    {
+      "date": "2026-12-11",
+      "value": 68.75
+    },
+    {
+      "date": "2026-12-14",
+      "value": 68.63
+    },
+    {
+      "date": "2026-12-15",
+      "value": 68.67
     }
   ]
 }
