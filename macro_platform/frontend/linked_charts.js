@@ -4,10 +4,9 @@ const copy = value => JSON.parse(JSON.stringify(value));
 const guideFile = 'static/chart_guides.json';
 const guideApi = 'https://api.github.com/repos/yingjieli176-art/macro_dashboard/contents/' + guideFile;
 
-async function readGuideFile(token) {
-  const headers = token ? {Authorization:'Bearer ' + token} : {};
+async function readGuideFile() {
   const response = await fetch(guideApi + '?ref=main', {
-    headers, cache:'no-store', signal:AbortSignal.timeout(15000)
+    cache:'no-store', signal:AbortSignal.timeout(15000)
   });
   if (!response.ok) throw new Error('GitHub 读取失败 (' + response.status + ')，请检查授权或稍后重试');
   const file = await response.json();
@@ -24,27 +23,6 @@ async function sharedGuides() {
     });
   }
   return window.__macroGuideLoad;
-}
-
-async function uploadGuides(key, original, draft, token) {
-  const {sha, charts} = await readGuideFile(token);
-  const remote = charts[key] || [];
-  if (JSON.stringify(remote) === JSON.stringify(draft)) return charts;
-  if (JSON.stringify(remote) !== JSON.stringify(original)) {
-    throw new Error('该图已被其他人修改，请刷新核对后再保存');
-  }
-  if (draft.length) charts[key] = draft;
-  else delete charts[key];
-  const bytes = new TextEncoder().encode(JSON.stringify(charts, null, 2) + '\n');
-  const content = btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
-  const response = await fetch(guideApi, {
-    method:'PUT', signal:AbortSignal.timeout(20000),
-    headers:{Authorization:'Bearer ' + token, 'Content-Type':'application/json'},
-    body:JSON.stringify({branch:'main', sha, content, message:'Update shared chart guides: ' + key})
-  });
-  if (response.status === 409) throw new Error('配置已更新，请重试保存');
-  if (!response.ok) throw new Error('GitHub 保存失败 (' + response.status + ')，请检查仓库写入权限');
-  return charts;
 }
 
 // Resuming a tab must not wait for a previously suspended animation frame.
@@ -309,7 +287,7 @@ export function visiblePercentile(points, lower, upper, percent) {
   return values[index] + (values[Math.ceil(position)] - values[index]) * (position - index);
 }
 
-export default function({data, parentElement}) {
+export default function({data, parentElement, setTriggerValue}) {
   const element = parentElement.querySelector('[data-testid="macroEChartsChart"]');
   const shell = parentElement.querySelector('.macro-chart-shell');
   const error = parentElement.querySelector('.macro-chart-error');
@@ -648,15 +626,15 @@ export default function({data, parentElement}) {
         <button type="button" disabled>保存到 GitHub</button>
       </div>
       <div hidden style="margin-top:8px">
-        <input type="password" autocomplete="off" aria-label="GitHub 写入令牌" placeholder="GitHub 写入令牌" style="max-width:100%">
-        仅用于本次写入 macro_dashboard，保存后所有访客可见
+        <a href="https://github.com/login/device" target="_blank" rel="noopener noreferrer">打开 GitHub 授权</a>
+        <strong></strong>
       </div>
       <div role="status" style="margin-top:6px">正在加载共享参考线…</div>
       <div></div>`;
     element.before(panel);
     const [form, auth, status, list] = panel.children;
     const [source, mode, input, add, save] = form.children;
-    const token = auth.firstElementChild;
+    const codeLabel = auth.querySelector('strong');
     const entry = drafts.get(guideKey) || {open:false, busy:false};
     drafts.set(guideKey, entry);
     function toggle(open) {
@@ -664,7 +642,7 @@ export default function({data, parentElement}) {
       panel.hidden = !open;
       button.setAttribute('aria-expanded', String(open));
       button.textContent = open ? '完成' : '修改参考线';
-      if (!open) { token.value = ''; auth.hidden = true; }
+
     }
     toggle(entry.open);
     button.onclick = () => toggle(panel.hidden);
@@ -738,33 +716,34 @@ export default function({data, parentElement}) {
     input.onkeydown = event => {
       if (event.key === 'Enter') { event.preventDefault(); add.click(); }
     };
-    save.onclick = async () => {
+    const result = data.guide_result;
+    if (entry.busy && result?.id === entry.requestId) {
+      entry.busy = false;
+      entry.code = result.code;
+      entry.message = result.message;
+      if (result.saved) {
+        entry.original = copy(entry.draft);
+        entry.message = '已同步到 GitHub · ' + entry.draft.length + ' 条';
+        sharedGuides().then(charts => { charts[guideKey] = copy(entry.original); });
+      }
+    }
+    if (entry.code) {
+      auth.hidden = false;
+      codeLabel.textContent = ' 授权码 ' + entry.code;
+      save.textContent = '确认并保存';
+    }
+    save.onclick = () => {
       if (entry.busy || !dirty()) return;
-      if (!token.value.trim()) {
-        auth.hidden = false;
-        token.focus();
-        status.textContent = '输入令牌后再次点击保存，或按回车';
+      if (!data.guide_sync) {
+        status.textContent = '保存服务尚未就绪，请稍后刷新';
         return;
       }
       entry.busy = true;
-      entry.message = '正在同步到 GitHub…';
-      const credential = token.value.trim();
-      token.value = '';
-      auth.hidden = true;
+      entry.requestId = crypto.randomUUID();
+      entry.message = '正在连接 GitHub…';
       render();
-      try {
-        const charts = await uploadGuides(guideKey, entry.original, entry.draft, credential);
-        window.__macroGuideLoad = Promise.resolve(charts);
-        entry.original = copy(entry.draft);
-        entry.message = '已同步到 GitHub · ' + entry.draft.length + ' 条';
-      } catch (error) {
-        entry.message = error.message + ' · 请重试';
-      } finally {
-        entry.busy = false;
-        entry.render?.();
-      }
+      setTriggerValue('save_guides', {id:entry.requestId, draft:entry.draft, original:entry.original});
     };
-    token.onkeydown = event => { if (event.key === 'Enter') save.click(); };
     entry.render = render;
     if (entry.draft) render();
     else sharedGuides().then(charts => {
