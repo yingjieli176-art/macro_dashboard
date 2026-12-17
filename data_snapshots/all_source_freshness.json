@@ -154,12 +154,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-17T11:10:21.434927+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_IG5",
@@ -167,12 +167,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-17T11:10:21.446946+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CFTC_ES_LEV_SHORT",
@@ -795,12 +795,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-09",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-17T11:10:21.147155+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-09",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_BROADCOM_CDS_5Y",
@@ -808,12 +808,12 @@
         11
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-14",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-17T11:10:21.357326+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-14",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_COREWEAVE_CDS_5Y",
@@ -821,12 +821,12 @@
         11
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-17T11:10:21.424315+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_MICROSOFT_CDS_5Y",
@@ -1239,12 +1239,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T11:10:16.391592+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261216/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "comex_stock_t",
@@ -1252,12 +1252,12 @@
         24
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-15",
+      "repository_latest": "2026-12-16",
       "checked_at": "2026-12-17T11:10:20.178907+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-15",
       "source_url": "https://www.cmegroup.com/delivery_reports/Copper_Stocks.xls",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "disc_win_base_rate",
@@ -1265,12 +1265,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T11:10:16.379230+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261216/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_1m",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 67.619,
   "shared_http_requests": 43,
   "shared_http_reuses": 26,
-  "repository_reconciled_at": "2026-12-17T11:10:55.819939+00:00"
+  "repository_reconciled_at": "2026-12-17T20:36:51.036235+00:00"
 }
