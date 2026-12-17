@@ -290,6 +290,9 @@ export function visiblePercentile(points, lower, upper, percent) {
 export default function({data, parentElement, setTriggerValue}) {
   const element = parentElement.querySelector('[data-testid="macroEChartsChart"]');
   const shell = parentElement.querySelector('.macro-chart-shell');
+  // Streamlit can render again on the same element before invoking the previous cleanup.
+  element.__macroCleanup?.();
+  shell.querySelectorAll('.macro-guide-edit, .macro-guide-panel').forEach(node => node.remove());
   const error = parentElement.querySelector('.macro-chart-error');
   // A Cloud update can load this script against the previous component HTML.
   const tools = shell.querySelector('.macro-chart-tools');
@@ -1066,7 +1069,9 @@ export default function({data, parentElement, setTriggerValue}) {
     error.textContent = problem.message || '图表加载失败，请刷新页面';
   });
 
-  return () => {
+  element.__macroCleanup = () => {
+    if (disposed) return;
+    delete element.__macroCleanup;
     const entry = drafts.get(guideKey);
     if (entry) delete entry.render;
     shell.querySelector('.macro-guide-edit')?.remove();
@@ -1082,6 +1087,5 @@ export default function({data, parentElement, setTriggerValue}) {
     buttons.forEach(button => { button.onclick = null; });
     periodButtons.forEach(button => { button.onclick = null; });
   };
+  return element.__macroCleanup;
 }
-
-
