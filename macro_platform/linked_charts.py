@@ -8,6 +8,7 @@ from pathlib import Path
 import streamlit.components.v2 as components
 
 
+GUIDE_SYNC_VERSION = 1
 COMPONENT_NAME = "macro_linked_chart_v2"
 
 
