@@ -4,12 +4,8 @@
   "api_url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_EER/1.0/D.N.B.JP",
   "unit": "Index, 2020=100",
   "frequency": "daily",
-  "fetched_at": "2026-12-16T01:05:06.854700+00:00",
+  "fetched_at": "2026-12-17T02:32:13.971992+00:00",
   "records": [
-    {
-      "date": "2021-12-02",
-      "value": 92.24
-    },
     {
       "date": "2021-12-03",
       "value": 91.92
