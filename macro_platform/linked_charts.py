@@ -66,9 +66,25 @@ def render_echarts_chart(option, *, height=465, width="stretch", key=None, theme
     footer_height = 16 + 20 * len(price_series) if price_series else 0
     component_height = height + footer_height
     from macro_platform.parameter_guide import compact_parameter_labels, readable_chart_option
-    return _component()(data={"option": readable_chart_option(option), "height": component_height,
+    import streamlit as st
+    from macro_platform.guide_sync import save_guides
+
+    chart_key = legend_key.partition("_schema_")[0]
+    result_key = "_guide_result_" + legend_key
+
+    def handle_save():
+        state = st.session_state.get(legend_key)
+        event = state.get("save_guides") if isinstance(state, dict) else getattr(state, "save_guides", None)
+        if isinstance(event, dict) and event.get("id"):
+            result = save_guides(st.session_state, chart_key, event)
+            st.session_state[result_key] = dict(result, id=event["id"])
+
+    return _component()(data={"guide_sync": True,
+                              "guide_result": st.session_state.get(result_key),
+                              "option": readable_chart_option(option), "height": component_height,
                               "parameter_labels": compact_parameter_labels(option),
                               "price_footer_height": footer_height,
                               "period": parts[1] if len(parts) == 2 else None,
                               "legend_state_key": legend_key},
+                        on_save_guides_change=handle_save,
                         key=legend_key or key, height="content", width=width)
