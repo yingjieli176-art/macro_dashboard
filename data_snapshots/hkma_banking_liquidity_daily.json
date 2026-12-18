@@ -9,7 +9,7 @@
     "https://www.hkab.org.hk/en/home"
   ],
   "transport_fallback": "r.jina.ai relay when direct api.hkma.gov.hk access is unavailable from CI",
-  "updated_at": "2026-12-18T16:21:05.754013+00:00",
+  "updated_at": "2026-12-18T22:07:44.894931+00:00",
   "source_errors": [],
   "coverage_start": "2025-06-16",
   "coverage_end": "2026-12-18",
@@ -5720,7 +5720,7 @@
       "outstanding_efbn": 1367160,
       "ow_lb_bf_disc_win": 1172372,
       "aggr_balance_bf_disc_win": 54113,
-      "hibor_overnight": 3.57,
+      "hibor_overnight": 3.79667,
       "hibor_3m": 3.71066,
       "disc_win_base_rate": 4.5,
       "cu_weakside": 7.85,
