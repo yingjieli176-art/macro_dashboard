@@ -154,12 +154,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-18T08:34:48.951590+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_IG5",
@@ -167,12 +167,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-18T08:34:48.959621+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CFTC_ES_LEV_SHORT",
@@ -1474,5 +1474,5 @@
   "elapsed_seconds": 62.72,
   "shared_http_requests": 43,
   "shared_http_reuses": 26,
-  "repository_reconciled_at": "2026-12-18T08:35:21.569429+00:00"
+  "repository_reconciled_at": "2026-12-18T16:20:53.572505+00:00"
 }
