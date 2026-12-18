@@ -729,12 +729,12 @@
         8
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-18T16:30:12.997736+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/RSP?period1=0&period2=1797611412&interval=1d&includePrePost=false",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SI=F",
@@ -886,12 +886,12 @@
         8
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-18T16:30:12.997667+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=0&period2=1797611381&interval=1d&includePrePost=false",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SPX_GEX",
@@ -1250,12 +1250,12 @@
         24
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-18T16:30:13.672635+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://www.cmegroup.com/delivery_reports/Copper_Stocks.xls",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "disc_win_base_rate",
@@ -1473,5 +1473,5 @@
   "elapsed_seconds": 69.483,
   "shared_http_requests": 41,
   "shared_http_reuses": 24,
-  "repository_reconciled_at": "2026-12-18T16:30:51.396839+00:00"
+  "repository_reconciled_at": "2026-12-18T22:07:27.644522+00:00"
 }
