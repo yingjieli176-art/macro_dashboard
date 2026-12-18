@@ -141,12 +141,12 @@
         26
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T20:45:04.120631+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_HY5",
@@ -219,12 +219,12 @@
         24
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T20:45:25.060570+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/CL%3DF",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "COR3M",
@@ -404,12 +404,12 @@
         26
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T20:45:04.154167+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://api.exchange.coinbase.com/products/ETH-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "ETP_PCR",
@@ -521,12 +521,12 @@
         24
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T20:45:24.903013+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/HG%3DF",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "HKD=X",
@@ -680,12 +680,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T20:45:33.814114+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "OVXCLS",
@@ -730,12 +730,12 @@
         8
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T20:45:30.611292+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/RSP?period1=0&period2=1797540330&interval=1d&includePrePost=false",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SI=F",
@@ -887,12 +887,12 @@
         8
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T20:45:30.611186+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=0&period2=1797540300&interval=1d&includePrePost=false",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SPX_GEX",
@@ -1356,12 +1356,12 @@
         24
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T20:45:33.743395+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "lme_stock_t",
@@ -1369,12 +1369,12 @@
         24
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-17",
       "checked_at": "2026-12-17T20:45:33.688412+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "m2_hkd",
@@ -1474,5 +1474,5 @@
   "elapsed_seconds": 66.029,
   "shared_http_requests": 43,
   "shared_http_reuses": 26,
-  "repository_reconciled_at": "2026-12-17T20:46:07.542573+00:00"
+  "repository_reconciled_at": "2026-12-18T00:52:21.354232+00:00"
 }
