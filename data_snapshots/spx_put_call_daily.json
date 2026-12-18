@@ -5,32 +5,8 @@
   "source": "Cboe Daily Market Statistics",
   "source_url": "https://www.cboe.com/markets/us/options/market-statistics/daily",
   "source_template": "https://cdn.cboe.com/data/us/options/market_statistics/daily/{}_daily_options",
-  "updated_at": "2026-12-17T11:00:51.318472+00:00",
+  "updated_at": "2026-12-18T00:52:51.708614+00:00",
   "records": [
-    {
-      "observation_date": "2021-12-17",
-      "ratio": 1.82,
-      "call_volume": 665470,
-      "put_volume": 1209501,
-      "total_volume": 1874971,
-      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2021-12-17_daily_options",
-      "INDEX_PCR": 1.18,
-      "INDEX_CALL": 1193961,
-      "INDEX_PUT": 1405667,
-      "INDEX_TOTAL": 2599628,
-      "EQUITY_PCR": 0.59,
-      "EQUITY_CALL": 1969419,
-      "EQUITY_PUT": 1167156,
-      "EQUITY_TOTAL": 3136575,
-      "ETP_PCR": 1.1,
-      "ETP_CALL": 753664,
-      "ETP_PUT": 829283,
-      "ETP_TOTAL": 1582947,
-      "TOTAL_PCR": 0.87,
-      "TOTAL_CALL": 3917044,
-      "TOTAL_PUT": 3402106,
-      "TOTAL_TOTAL": 7319150
-    },
     {
       "observation_date": "2021-12-20",
       "ratio": 1.76,
@@ -30343,19 +30319,11 @@
     }
   ],
   "category_backfill_attempt": "2026-12-16T06:37:57.324246+00:00",
-  "category_record_count": 1254,
-  "record_count": 1255,
-  "coverage_start": "2021-12-17",
+  "category_record_count": 1253,
+  "record_count": 1254,
+  "coverage_start": "2021-12-20",
   "coverage_end": "2026-12-16",
   "fetch_errors": [
-    {
-      "date": "2026-12-02",
-      "error": "503 Server Error: Service Unavailable for url: https://marketdata.theocc.com/volume-query?reportDate=20261202&format=csv&volumeQueryType=O&symbolType=U&symbol=SPX&reportType=D&acco"
-    },
-    {
-      "date": "2026-12-11",
-      "error": "503 Server Error: Service Unavailable for url: https://marketdata.theocc.com/volume-query?reportDate=20261211&format=csv&volumeQueryType=O&symbolType=U&symbol=SPX&reportType=D&acco"
-    },
     {
       "date": "2026-12-09",
       "error": "OCC cleared-volume sides do not reconcile with Cboe aggregate"
