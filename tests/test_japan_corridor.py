@@ -19,11 +19,11 @@ class JapanCorridorTests(unittest.TestCase):
             'repo': {'records':[{'date':'2024-08-01','value':.23}]}}}
 
     def test_insert_at_japan_start_shifts_every_later_identity(self):
-        self.assertEqual(MACRO_DISPLAY_NUMBER['japan_corridor'], 12)
-        self.assertEqual(MACRO_DISPLAY_NUMBER[15], 13)
-        self.assertEqual(MACRO_DISPLAY_NUMBER[16], 14)
-        self.assertEqual(MACRO_DISPLAY_NUMBER[12], 25)
-        self.assertEqual(len(set(MACRO_DISPLAY_ORDER)), 25)
+        self.assertEqual(MACRO_DISPLAY_NUMBER['japan_corridor'], 13)
+        self.assertEqual(MACRO_DISPLAY_NUMBER[15], 14)
+        self.assertEqual(MACRO_DISPLAY_NUMBER[16], 15)
+        self.assertEqual(MACRO_DISPLAY_NUMBER[12], 26)
+        self.assertEqual(len(set(MACRO_DISPLAY_ORDER)), 26)
 
     def test_only_policy_settings_extend_to_publisher_verification_date(self):
         p=self.payload()
