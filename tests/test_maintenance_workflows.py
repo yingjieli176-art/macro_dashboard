@@ -57,11 +57,11 @@ def workflow_events(filename):
 
 
 class WorkflowSafetyTests(unittest.TestCase):
-    def test_six_hour_schedule_covers_every_reusable_collector_once(self):
+    def test_two_hour_schedule_covers_every_reusable_collector_once(self):
         master = "dashboard-refresh.yml"
         events, content = workflow_events(master)
         self.assertEqual(events, {"schedule", "push", "workflow_dispatch"})
-        self.assertEqual(re.findall(r"cron: '([^']+)'", content), ["17 4,10,16,22 * * *"])
+        self.assertEqual(re.findall(r"cron: '([^']+)'", content), ["17 */2 * * *"])
         calls = re.findall(r"uses: \./\.github/workflows/(\S+)", content)
         reusable = set()
         for path in WORKFLOWS.glob("*.yml"):

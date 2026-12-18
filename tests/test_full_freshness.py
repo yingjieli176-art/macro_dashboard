@@ -105,9 +105,9 @@ class FullFreshness(unittest.TestCase):
     def test_long_open_live_feeds_expire_without_a_snapshot_change(self):
         from test_dashboard_loading import load_helpers
         ns=load_helpers()
-        with patch.object(ns["time"],"time",return_value=21600):before=ns["_macro_snapshot_revision"]()
-        with patch.object(ns["time"],"time",return_value=43199):same=ns["_macro_snapshot_revision"]()
-        with patch.object(ns["time"],"time",return_value=43200):after=ns["_macro_snapshot_revision"]()
+        with patch.object(ns["time"],"time",return_value=7200):before=ns["_macro_snapshot_revision"]()
+        with patch.object(ns["time"],"time",return_value=14399):same=ns["_macro_snapshot_revision"]()
+        with patch.object(ns["time"],"time",return_value=14400):after=ns["_macro_snapshot_revision"]()
         self.assertEqual(before,same)
         self.assertNotEqual(before,after)
 
@@ -118,11 +118,11 @@ class FullFreshness(unittest.TestCase):
         clock = next(n for n in tree.body if isinstance(n, ast.FunctionDef)
                      and n.name == "_dashboard_refresh_clock")
         period = next(kw.value.value for kw in clock.decorator_list[0].keywords if kw.arg == "run_every")
-        self.assertEqual(period, 6 * 3600)
+        self.assertEqual(period, 2 * 3600)
         clock.decorator_list = []
         state = {}
         ui = SimpleNamespace(session_state=state, rerun=Mock())
-        ns = {"st": ui, "time": SimpleNamespace(monotonic=Mock(side_effect=[0, 21599, 21600, 21601]))}
+        ns = {"st": ui, "time": SimpleNamespace(monotonic=Mock(side_effect=[0, 7199, 7200, 7201]))}
         exec(compile(ast.Module(body=[clock], type_ignores=[]), str(source), "exec"), ns)
         for _ in range(2):
             ns["_dashboard_refresh_clock"]()

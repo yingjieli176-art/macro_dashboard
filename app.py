@@ -172,7 +172,7 @@ WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"
 DASHBOARD_TZ = ZoneInfo("Asia/Hong_Kong")
 NEWS_STATIC_PATH = Path(__file__).resolve().parent / "static" / "news.json"
-NEWS_BACKGROUND_INTERVAL_SECONDS = 21600
+NEWS_BACKGROUND_INTERVAL_SECONDS = 7200
 
 
 def _read_existing_news_snapshot():
@@ -223,7 +223,7 @@ def _refresh_vix_market():
 
 @st.cache_resource(show_spinner=False, on_release=lambda worker: worker.close())
 def _start_vix_quote_updater():
-    return PeriodicWorker(_refresh_vix_market, 21600, "vix-market-updater")
+    return PeriodicWorker(_refresh_vix_market, 7200, "vix-market-updater")
 
 
 if _vix_market is not None:
@@ -241,7 +241,7 @@ def render_latest_vix_quote():
     st.markdown(f'**VIX（{label}）：{quote["value"]:.2f}**')
     st.caption(f'报价时间：{when.astimezone(ZoneInfo("America/New_York")):%Y-%m-%d %H:%M:%S} 美东'
                f' / {when.astimezone(ZoneInfo("Asia/Shanghai")):%Y-%m-%d %H:%M:%S} 北京'
-               f' · {quote["source"]} · 打开时及每 6 小时检查更新')
+               f' · {quote["source"]} · 打开时及每 2 小时检查更新')
 
 st.markdown("""
 <style>
@@ -1297,7 +1297,7 @@ def _load_market_quotes(refresh_key):
 
 def render_market_groups(defer_initial=False):
     now = time.time(); snapshot = st.session_state.get("_market_quotes_snapshot"); snapshot_time = st.session_state.get("_market_quotes_snapshot_time", 0)
-    if not defer_initial and (not isinstance(snapshot, dict) or not snapshot_time or now - snapshot_time >= 21600):
+    if not defer_initial and (not isinstance(snapshot, dict) or not snapshot_time or now - snapshot_time >= 7200):
         refresh_key = (_quote_refresh_key(), st.session_state.get("_market_refresh_key", 0))
         snapshot = _load_market_quotes(refresh_key)
         st.session_state["_market_quotes_snapshot"] = snapshot; st.session_state["_market_quotes_snapshot_time"] = now
@@ -3262,7 +3262,7 @@ def _macro_snapshot_revision():
     folder = Path(__file__).resolve().parent / "data_snapshots"
     # Live-only daily feeds must refresh even without a snapshot commit.
     from macro_platform.market_history import latest_us_session
-    revision = [("live_refresh", int(time.time() // 21600)), ("us_close", latest_us_session().date())]
+    revision = [("live_refresh", int(time.time() // 7200)), ("us_close", latest_us_session().date())]
     # Include FRED's verified nested last-good cache when a scheduled
     # GitHub sync replaces observations, not only top-level market JSONs.
     for path in sorted(folder.rglob("*.json")):
@@ -3584,7 +3584,7 @@ def _render_completed_macro_chart(number, figure):
 
 
 _auxiliary = {}
-if not st.session_state.get("_market_quotes_snapshot") or time.time()-st.session_state.get("_market_quotes_snapshot_time", 0) >= 21600:
+if not st.session_state.get("_market_quotes_snapshot") or time.time()-st.session_state.get("_market_quotes_snapshot_time", 0) >= 7200:
     _market_key = (_quote_refresh_key(), st.session_state.get("_market_refresh_key", 0))
     _auxiliary["market"] = lambda: _fetch_quote_rows(MARKET_SYMBOLS.values(), _market_key)
 _rendered_quote_sections = set()
@@ -3667,13 +3667,13 @@ def _poll_source_completion():
 
 _poll_source_completion()
 
-# Streamlit runs this fragment once on open and again every six hours.
+# Streamlit runs this fragment once on open and again every two hours.
 # Only the timed invocation needs a full rerun: startup already loaded the data.
-@st.fragment(run_every=21600, key="dashboard_refresh_clock")
+@st.fragment(run_every=7200, key="dashboard_refresh_clock")
 def _dashboard_refresh_clock():
     now = time.monotonic()
     last = st.session_state.setdefault("_dashboard_refresh_started", now)
-    if now - last >= 21600:
+    if now - last >= 7200:
         st.session_state["_dashboard_refresh_started"] = now
         st.session_state["_market_quotes_snapshot_time"] = 0
         st.rerun()
@@ -3764,7 +3764,7 @@ def render_news_panel():
   var pollTimer;
   var nextRead = 0;
   var startupChecks = 2;
-  var intervalMs = 6 * 60 * 60 * 1000;
+  var intervalMs = 2 * 60 * 60 * 1000;
 
   function makeNode(tag, cls, text) {
     var el = document.createElement(tag);
