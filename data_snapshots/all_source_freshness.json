@@ -391,12 +391,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-19T01:36:03.975057+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-17_daily_options",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "ETH-USD",
@@ -417,12 +417,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-19T01:36:03.975723+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-17_daily_options",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "EURUSD_1M_MINKABU",
@@ -561,12 +561,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-19T01:36:03.859598+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-17_daily_options",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "IORB",
@@ -913,12 +913,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-19T01:36:03.611116+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-17_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-18，目前可核实的源数据截至 2026-12-17。"
     },
     {
@@ -990,12 +990,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-19T01:36:03.976220+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-17_daily_options",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_1M_25D_RR_SAXO",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 65.898,
   "shared_http_requests": 56,
   "shared_http_reuses": 27,
-  "repository_reconciled_at": "2026-12-19T01:36:45.112560+00:00"
+  "repository_reconciled_at": "2026-12-19T08:04:05.707878+00:00"
 }
