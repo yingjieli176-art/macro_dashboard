@@ -102,12 +102,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-18T22:18:56.072568+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://finance.yahoo.com/quote/1288.HK/history/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BANK_AH_CCB",
@@ -115,12 +115,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-18T22:18:56.687163+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://finance.yahoo.com/quote/0939.HK/history/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BANK_AH_ICBC",
@@ -128,12 +128,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-18T22:18:56.448436+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://finance.yahoo.com/quote/1398.HK/history/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BTC-USD",
@@ -509,12 +509,12 @@
         23
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-18T22:18:15.847522+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/GVZ_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "HG=F",
@@ -575,12 +575,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-19",
       "checked_at": "2026-12-18T22:18:13.780789+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://www.federalreserve.gov/datadownload/Choose.aspx?rel=PRATES",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JPY=X",
@@ -693,12 +693,12 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-18T22:18:47.890639+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/OVX_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "RRPONTSYAWARD",
@@ -901,12 +901,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-18T22:18:56.999096+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://squeezemetrics.com/monitor/static/DIX.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SPX_PCR",
@@ -1113,12 +1113,12 @@
         4
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-18T22:18:15.175753+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-18，目前可核实的源数据截至 2026-12-17。"
     },
     {
@@ -1127,12 +1127,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-18T22:18:15.352802+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-18，目前可核实的源数据截至 2026-12-17。"
     },
     {
@@ -1481,5 +1481,5 @@
   "elapsed_seconds": 65.9,
   "shared_http_requests": 62,
   "shared_http_reuses": 24,
-  "repository_reconciled_at": "2026-12-19T01:24:34.903745+00:00"
+  "repository_reconciled_at": "2026-12-19T01:27:39.144616+00:00"
 }
