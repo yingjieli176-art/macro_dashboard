@@ -154,12 +154,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-19T08:09:42.559235+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_IG5",
@@ -167,12 +167,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-19T08:09:42.567912+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CFTC_ES_LEV_SHORT",
@@ -794,12 +794,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-19T08:09:42.447103+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_BROADCOM_CDS_5Y",
@@ -807,12 +807,12 @@
         11
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-19T08:09:42.542457+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_COREWEAVE_CDS_5Y",
@@ -820,12 +820,12 @@
         11
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-16",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-19T08:09:42.550890+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-16",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_MICROSOFT_CDS_5Y",
@@ -1474,5 +1474,5 @@
   "elapsed_seconds": 66.274,
   "shared_http_requests": 41,
   "shared_http_reuses": 24,
-  "repository_reconciled_at": "2026-12-19T08:10:15.902526+00:00"
+  "repository_reconciled_at": "2026-12-19T14:17:13.527520+00:00"
 }
