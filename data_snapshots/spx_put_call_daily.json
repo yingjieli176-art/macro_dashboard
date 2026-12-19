@@ -5,7 +5,7 @@
   "source": "Cboe Daily Market Statistics",
   "source_url": "https://www.cboe.com/markets/us/options/market-statistics/daily",
   "source_template": "https://cdn.cboe.com/data/us/options/market_statistics/daily/{}_daily_options",
-  "updated_at": "2026-12-18T08:26:17.267402+00:00",
+  "updated_at": "2026-12-19T08:01:16.239798+00:00",
   "records": [
     {
       "observation_date": "2021-12-20",
@@ -30349,13 +30349,46 @@
       "TOTAL_CALL": 9690524,
       "TOTAL_PUT": 7049621,
       "TOTAL_TOTAL": 16740145
+    },
+    {
+      "observation_date": "2026-12-18",
+      "ratio": 0.88,
+      "call_volume": 3687555,
+      "put_volume": 3228124,
+      "total_volume": 6915679,
+      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-18_daily_options",
+      "occ_source_url": "https://marketdata.theocc.com/volume-query?reportDate=20261218&format=csv&volumeQueryType=O&symbolType=U&symbol=SPX&reportType=D&accountType=ALL&productKind=OIND&porc=BOTH",
+      "reconciliation": {
+        "expanded_product": "SPX + SPXW + SPXO",
+        "expanded_call_volume": 3687807,
+        "expanded_put_volume": 3228401,
+        "excluded_spxo_call_volume": 252,
+        "excluded_spxo_put_volume": 277,
+        "method": "OCC cleared sides / 2; matched to Cboe calls and puts; SPXO excluded"
+      },
+      "INDEX_PCR": 0.86,
+      "INDEX_CALL": 4553884,
+      "INDEX_PUT": 3908802,
+      "INDEX_TOTAL": 8462686,
+      "EQUITY_PCR": 0.52,
+      "EQUITY_CALL": 3780322,
+      "EQUITY_PUT": 1952313,
+      "EQUITY_TOTAL": 5732635,
+      "ETP_PCR": 0.84,
+      "ETP_CALL": 3117252,
+      "ETP_PUT": 2609813,
+      "ETP_TOTAL": 5727065,
+      "TOTAL_PCR": 0.74,
+      "TOTAL_CALL": 11451548,
+      "TOTAL_PUT": 8470965,
+      "TOTAL_TOTAL": 19922513
     }
   ],
   "category_backfill_attempt": "2026-12-16T06:37:57.324246+00:00",
-  "category_record_count": 1254,
-  "record_count": 1255,
+  "category_record_count": 1255,
+  "record_count": 1256,
   "coverage_start": "2021-12-20",
-  "coverage_end": "2026-12-17",
+  "coverage_end": "2026-12-18",
   "fetch_errors": [
     {
       "date": "2026-12-09",
