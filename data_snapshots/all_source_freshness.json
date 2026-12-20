@@ -141,12 +141,12 @@
         26
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-19",
       "checked_at": "2026-12-19T23:18:20.306487+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_HY5",
@@ -401,12 +401,12 @@
         26
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-19",
       "checked_at": "2026-12-19T23:18:20.343680+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://api.exchange.coinbase.com/products/ETH-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "ETP_PCR",
@@ -1471,5 +1471,5 @@
   "elapsed_seconds": 62.49,
   "shared_http_requests": 44,
   "shared_http_reuses": 24,
-  "repository_reconciled_at": "2026-12-19T23:19:19.435755+00:00"
+  "repository_reconciled_at": "2026-12-20T05:13:46.695481+00:00"
 }
