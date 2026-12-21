@@ -601,12 +601,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-21T06:00:19.046488+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_LOAN",
@@ -614,12 +614,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-21T06:00:19.125146+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_REPO",
@@ -640,12 +640,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-21T06:00:19.635639+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://www.boj.or.jp/en/statistics/market/short/mutan/d_release/md/2026/md20261218.xlsx",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "MOF_TBILL_3M_AVERAGE_AUCTION",
@@ -1002,12 +1002,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-21T06:00:25.518578+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_1M_MINKABU",
@@ -1029,12 +1029,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-21T06:00:25.152591+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_IV_QCAM",
@@ -1474,5 +1474,5 @@
   "elapsed_seconds": 79.349,
   "shared_http_requests": 45,
   "shared_http_reuses": 26,
-  "repository_reconciled_at": "2026-12-21T06:00:59.498852+00:00"
+  "repository_reconciled_at": "2026-12-21T15:39:58.355214+00:00"
 }
