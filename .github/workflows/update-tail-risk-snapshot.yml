@@ -22,11 +22,15 @@ jobs:
       - run: python -m pip install pandas requests
       - name: Refresh verified daily observations
         run: python scripts/update_tail_risk_snapshot.py
+      - name: Refresh experimental SPX 30D tail IV
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python scripts/update_spx_tail_iv.py
       - name: Commit observation snapshots only
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data_snapshots/skew_daily.json data_snapshots/vvix_daily.json data_snapshots/vix9d_daily.json data_snapshots/dspx_daily.json
+          git add data_snapshots/skew_daily.json data_snapshots/vvix_daily.json data_snapshots/vix9d_daily.json data_snapshots/dspx_daily.json data_snapshots/spx_tail_iv_daily.json
           if git diff --cached --quiet; then
             exit 0
           fi

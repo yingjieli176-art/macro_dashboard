@@ -1,0 +1,87 @@
+{
+  "symbol": "SPX_TAIL_IV_30D",
+  "source": "Options Skew Analytics",
+  "source_url": "https://optionskew.com/options/SPX",
+  "method": "fixed delta, 30 calendar days; total variance interpolation, no extrapolation",
+  "coverage_end": "2026-12-18",
+  "records": [
+    {
+      "observation_date": "2026-12-02",
+      "atm_iv": 14.38,
+      "rr25": 4.97
+    },
+    {
+      "observation_date": "2026-12-03",
+      "atm_iv": 14.63,
+      "rr25": 5.54
+    },
+    {
+      "observation_date": "2026-12-04",
+      "atm_iv": 16.87,
+      "rr25": 7.04
+    },
+    {
+      "observation_date": "2026-12-07",
+      "atm_iv": 18.7,
+      "rr25": 6.41
+    },
+    {
+      "observation_date": "2026-12-08",
+      "atm_iv": 17.38,
+      "rr25": 6.82
+    },
+    {
+      "observation_date": "2026-12-09",
+      "atm_iv": 17.47,
+      "rr25": 6.6
+    },
+    {
+      "observation_date": "2026-12-10",
+      "atm_iv": 20.76,
+      "rr25": 8.1
+    },
+    {
+      "observation_date": "2026-12-11",
+      "atm_iv": 19.36,
+      "rr25": 7.01
+    },
+    {
+      "observation_date": "2026-12-14",
+      "atm_iv": 19.84,
+      "rr25": 7.16
+    },
+    {
+      "observation_date": "2026-12-15",
+      "atm_iv": 20.51,
+      "rr25": 6.37
+    },
+    {
+      "observation_date": "2026-12-16",
+      "atm_iv": 19.56,
+      "rr25": 5.92
+    },
+    {
+      "observation_date": "2026-12-17",
+      "atm_iv": 16.64,
+      "rr25": 5.56
+    },
+    {
+      "observation_date": "2026-12-18",
+      "atm_iv": 13.85,
+      "rr25": 4.94,
+      "put10_iv": 21.6106,
+      "put25_iv": 17.0477,
+      "put10_atm": 7.7606,
+      "surface_tenors": [
+        28,
+        63,
+        91
+      ],
+      "surface_put10_iv": [
+        21.29,
+        23.83,
+        25.12
+      ]
+    }
+  ]
+}

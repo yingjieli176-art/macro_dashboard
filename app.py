@@ -2999,6 +2999,56 @@ def render_macro_chart_10(prebuilt_fig=None):
         ("Cboe · SPX + SPXW Volume Put/Call", "https://www.cboe.com/markets/us/options/market-statistics/daily"),
     ], "vix_term_structure")
     st.markdown('<div class="chart-divider"></div>', unsafe_allow_html=True)
+    _render_spx_tail_iv()
+
+
+def _render_spx_tail_iv():
+    """Standalone experimental tail IV monitor; preserve the actual observation dates."""
+    st.markdown(
+        f'<div class="section-title">{MACRO_DISPLAY_NUMBER[10]}A. SPX 30D 10 Delta Put IV · 尾部保护定价</div>',
+        unsafe_allow_html=True,
+    )
+    try:
+        from macro_platform.spx_tail_iv import load_snapshot, SOURCE_URL
+        rows = load_snapshot()
+    except (ImportError, OSError, ValueError, AttributeError):
+        rows = []
+        SOURCE_URL = "https://optionskew.com/options/SPX"
+    if not rows:
+        st.caption("暂缺已验证的日线观察；不使用旧数据填补。")
+    else:
+        days = [r["observation_date"] for r in rows]
+        fig = go.Figure()
+        for field, label, color, dash in (
+            ("put10_iv", "10Δ Put IV (%)", "#303030", "solid"),
+            ("atm_iv", "ATM IV (%)", "#858585", "dash"),
+            ("rr25", "25Δ Put−Call (vol pts)", "#555555", "dot"),
+        ):
+            fig.add_trace(go.Scatter(x=days, y=[r.get(field) for r in rows],
+                                     name=label, mode="lines+markers", connectgaps=False,
+                                     line=dict(color=color, dash=dash, width=2),
+                                     marker=dict(size=5)))
+        fig = apply_chart_style(fig, chart_height(310, 420), "1M")
+        fig.update_layout(yaxis_title="IV (%) / vol pts", hovermode="x unified")
+        _render_adaptive_macro_figure(fig, "spx_tail_iv", standard=True)
+        observed = [r for r in rows if r.get("put10_iv") is not None]
+        if observed:
+            last = observed[-1]
+            st.caption(f'10Δ Put IV: {last["put10_iv"]:.2f}% · ATM IV: {last["atm_iv"]:.2f}% · '
+                       f'尾部溢价: {last["put10_atm"]:.2f} vol pts · 实际观测日 {last["observation_date"]}')
+            try:
+                from macro_platform.market_history import latest_us_session
+                expected = latest_us_session().date().isoformat()
+            except (ImportError, AttributeError, ValueError):
+                expected = days[-1]
+            if last["observation_date"] < max(expected, days[-1]):
+                st.warning(f"10Δ Put 源快照落后（最近应有交易日 {expected}）；缺失点保留空值。")
+        else:
+            st.caption("尚未取得固定30D的10Δ Put观察值。")
+        st.caption(f"参考指标最新观测日：{days[-1]}。10Δ为已完成美股交易日的固定Delta曲面，30D总方差插值；"
+                   "不补造历史、不外推、25Δ RR不是10Δ IV。试运行，不参与风险等级。")
+    add_sources([("Options Skew Analytics · SPX EOD surface", SOURCE_URL)], "spx_tail_iv")
+    st.markdown('<div class="chart-divider"></div>', unsafe_allow_html=True)
 
 
 @st.fragment(key="precious_metals_chart")
