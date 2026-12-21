@@ -141,12 +141,12 @@
         26
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-19",
+      "repository_latest": "2026-12-20",
       "checked_at": "2026-12-20T18:43:37.575909+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-19",
       "source_url": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_HY5",
@@ -404,12 +404,12 @@
         26
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-19",
+      "repository_latest": "2026-12-20",
       "checked_at": "2026-12-20T18:43:37.703243+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-19",
       "source_url": "https://api.exchange.coinbase.com/products/ETH-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "ETP_PCR",
@@ -627,12 +627,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-20T18:44:09.363051+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://www.jsda.or.jp/shiryoshitsu/toukei/trr/files/trrts.xls",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_TONA",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 65.334,
   "shared_http_requests": 45,
   "shared_http_reuses": 26,
-  "repository_reconciled_at": "2026-12-20T18:44:39.933187+00:00"
+  "repository_reconciled_at": "2026-12-21T05:49:53.109039+00:00"
 }
