@@ -3244,14 +3244,14 @@ def render_macro_chart_16(prebuilt_fig=None):
 
 @st.fragment(key="japan_holdings_viewport")
 def render_japan_holdings():
-    st.markdown(f'<div class="section-title">{MACRO_DISPLAY_NUMBER["japan_holdings"]}. 日本美债持仓与机构外债 · Japan Holdings & Hedging</div>'
+    st.markdown(f'<div class="section-title">{MACRO_DISPLAY_NUMBER["japan_holdings"]}. 日本寿险美债持仓 · Japanese Life Insurers’ U.S. Treasury Holdings</div>'
                 '<div class="section-description">日本美债总持仓 / 长期 / 短期 · 长期净买入与估值变动 (R1) · '
-                'GPIF与寿险外债 (R2) · 汇率对冲率 (R3)</div>', unsafe_allow_html=True)
+                'GPIF与寿险外债 (R2) · 汇率对冲率 (R3) · 寿险美债专属持仓暂未单列</div>', unsafe_allow_html=True)
     figure = _safe_macro_build("Japan holdings", lambda: _cached_macro_figure(
         "japan_holdings", _macro_snapshot_revision(), CHART_BUILD))
     _render_adaptive_macro_figure(figure, "japan_holdings")
     st.caption("TIC为月末持仓及当月变动，单位十亿美元；GPIF与寿险外债为万亿日元，"
-               "对冲率为%。不同统计口径分别显示，仅使用实际观测或披露日期，不插值补齐。")
+               "对冲率为%。寿险美债专属持仓尚无可核实的连续公开数据；TIC、GPIF和多币种寿险外债仅作参考，不作寿险美债持仓替代。不同统计口径分别显示，仅使用实际观测或披露日期，不插值补齐。")
     st.markdown(
         "#### 日本寿险与养老金 · 机构披露\n\n"
         "| 样本与日期 | 美债持仓 | 外债规模与汇率对冲 |\n"
@@ -3260,8 +3260,8 @@ def render_japan_holdings():
         "其中约 43% 对冲。日本央行按一般账户估算，涵盖多个币种。 |\n"
         "| 日本公共养老金 GPIF · 2026-03-31 | 36.84 万亿日元 | 按 GPIF 逐券表加总 297 只美国国债票据和长期债券。"
         "美债专属对冲率未披露。 |\n"
-        "| 日本邮政保险 · 2026-06-30 | 美债金额未单列 | 收益型资产外债 4.34 万亿日元。"
-        "其中单列的 1.5 万亿日元外币债券约 80% 对冲，按披露的约数计算。 |"
+        "| 日本邮政保险 · 2026-09-30 | 美债金额未单列 | 收益型资产外债约 3.9 万亿日元。"
+        "其中单列的 1.2 万亿日元外币债券约 83% 对冲；政府债券占 37.3%，美元债券占 63.6%，两者并非交叉分类。 |"
     )
     st.caption("TIC、寿险外债和 GPIF 的逐券披露各有统计口径。GPIF 在资产配置表中将日元对冲外债归入国内债券。")
     add_sources([
@@ -3270,7 +3270,7 @@ def render_japan_holdings():
         ("日本央行 · 寿险外债与对冲（图 III-2-5）", "https://www.boj.or.jp/en/research/brp/fsr/data/fsr261023a.pdf#page=29"),
         ("GPIF · FY2025 年报与逐券表", "https://www.gpif.go.jp/en/performance/last-years-results.html"),
         ("GPIF · 历年逐券披露", "https://www.gpif.go.jp/en/performance/past-performances.html"),
-        ("日本邮政保险 · 2026 年 6 月财报", "https://www.jp-life.japanpost.jp/english/news/assets/pdf/2026/pr0807en-01.pdf#page=32"),
+        ("日本邮政保险 · 2026 年 9 月财报", "https://www.jp-life.japanpost.jp/english/news/assets/pdf/2026/pr1113en-03.pdf#page=32"),
     ], "japan_holdings")
     st.markdown('<div class="chart-divider"></div>', unsafe_allow_html=True)
 
