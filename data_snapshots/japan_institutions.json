@@ -126,6 +126,12 @@
         "hedged_jpy_trillion": 1.2,
         "foreign_currency_bonds_jpy_trillion": 1.5,
         "source": "https://www.jp-life.japanpost.jp/english/news/assets/pdf/2026/pr0807en-01.pdf#page=32"
+      },
+      {
+        "observation_date": "2026-09-30",
+        "hedged_jpy_trillion": 1,
+        "foreign_currency_bonds_jpy_trillion": 1.2,
+        "source": "https://www.jp-life.japanpost.jp/english/news/assets/pdf/2026/pr1113en-03.pdf#page=32"
       }
     ]
   }
