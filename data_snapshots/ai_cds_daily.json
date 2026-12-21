@@ -20524,7 +20524,7 @@
         },
         {
           "observation_date": "2025-10-24",
-          "spread_bps": 582.1
+          "spread_bps": 445.6
         },
         {
           "observation_date": "2025-10-27",
@@ -20584,7 +20584,7 @@
         },
         {
           "observation_date": "2025-11-14",
-          "spread_bps": 621.2
+          "spread_bps": 618.7
         },
         {
           "observation_date": "2025-11-17",
@@ -20816,7 +20816,7 @@
         },
         {
           "observation_date": "2026-02-04",
-          "spread_bps": 630.5
+          "spread_bps": 628.7
         },
         {
           "observation_date": "2026-02-05",
@@ -20824,7 +20824,7 @@
         },
         {
           "observation_date": "2026-02-06",
-          "spread_bps": 1019.4
+          "spread_bps": 663.0
         },
         {
           "observation_date": "2026-02-09",
@@ -21012,7 +21012,7 @@
         },
         {
           "observation_date": "2026-04-14",
-          "spread_bps": 1.2
+          "spread_bps": 533.1
         },
         {
           "observation_date": "2026-04-15",
@@ -21148,7 +21148,7 @@
         },
         {
           "observation_date": "2026-06-01",
-          "spread_bps": 591.6
+          "spread_bps": 592.7
         },
         {
           "observation_date": "2026-06-02",
@@ -21552,7 +21552,7 @@
         },
         {
           "observation_date": "2026-09-28",
-          "spread_bps": 699.1
+          "spread_bps": 860.0
         },
         {
           "observation_date": "2026-09-29",
@@ -21828,7 +21828,7 @@
         },
         {
           "observation_date": "2026-12-10",
-          "spread_bps": 1185.1
+          "spread_bps": 1202.7
         },
         {
           "observation_date": "2026-12-11",
@@ -21873,5 +21873,5 @@
       ]
     }
   },
-  "retrieved_at": "2026-12-21T15:38:58.278744+00:00"
+  "retrieved_at": "2026-12-21T23:05:04.802995+00:00"
 }
