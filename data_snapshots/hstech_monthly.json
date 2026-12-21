@@ -3,7 +3,7 @@
   "name": "Hang Seng TECH Index",
   "source": "Sina Finance Hong Kong Index History",
   "source_page": "https://stock.finance.sina.com.cn/hkstock/quotes/HSTECH.html",
-  "updated_at": "2026-12-21T05:51:30.570719+00:00",
+  "updated_at": "2026-12-21T15:41:22.993431+00:00",
   "record_count": 63,
   "coverage_start": "2021-10-01",
   "coverage_end": "2026-12-01",
@@ -258,7 +258,7 @@
     },
     {
       "observation_date": "2026-12-01",
-      "close": 3552.73999
+      "close": 3642.78003
     }
   ]
 }
