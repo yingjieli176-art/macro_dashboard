@@ -430,12 +430,12 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-20T18:44:09.363133+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://fx.minkabu.jp/news/387617",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "FORLTTREASNET42609",
@@ -574,12 +574,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-20",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-20T18:43:32.065183+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-20",
       "source_url": "https://www.federalreserve.gov/datadownload/Choose.aspx?rel=PRATES",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JPY=X",
@@ -1017,12 +1017,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-20T18:44:09.363835+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://fx.minkabu.jp/news/387617",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_ATM_SAXO",
@@ -1278,12 +1278,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-20T18:43:59.442977+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_3m",
@@ -1291,12 +1291,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-20T18:44:01.805361+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_overnight",
@@ -1304,12 +1304,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-20T18:43:59.210768+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_10y",
@@ -1318,12 +1318,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-20T18:44:03.907805+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_2y",
@@ -1331,12 +1331,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-20T18:44:03.695290+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_30y",
@@ -1344,12 +1344,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-17",
+      "repository_latest": "2026-12-18",
       "checked_at": "2026-12-20T18:44:03.908323+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-17",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "lme_3m_usd_t",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 65.334,
   "shared_http_requests": 45,
   "shared_http_reuses": 26,
-  "repository_reconciled_at": "2026-12-21T05:49:53.109039+00:00"
+  "repository_reconciled_at": "2026-12-21T05:53:31.787954+00:00"
 }
