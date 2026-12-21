@@ -57,7 +57,7 @@ class DashboardBootSmoke(unittest.TestCase):
         self.assertIn('13. 日本利率走廊', title_text)
         self.assertIn('14. Japan Government Yields', title_text)
         self.assertIn('15. 日元套息分析', title_text)
-        self.assertIn('16. 日本美债持仓与机构外债', title_text)
+        self.assertIn('16. 日本寿险美债持仓', title_text)
         self.assertIn('日本寿险与养老金 · 机构披露', title_text)
         self.assertIn('17. China Government Yields', title_text)
         source_rows = [element.value for element in instance.markdown
