@@ -3,10 +3,10 @@
   "source": "Cboe Global Indices",
   "source_url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/DSPX_History.csv",
   "unit": "index points",
-  "updated_at": "2026-12-21T05:50:10.015986+00:00",
+  "updated_at": "2026-12-21T23:06:18.307152+00:00",
   "coverage_start": "2021-12-21",
-  "coverage_end": "2026-12-18",
-  "record_count": 1254,
+  "coverage_end": "2026-12-21",
+  "record_count": 1255,
   "records": [
     {
       "observation_date": "2021-12-21",
@@ -5023,6 +5023,11 @@
     {
       "observation_date": "2026-12-18",
       "close": 35.29
+    },
+    {
+      "observation_date": "2026-12-21",
+      "close": 34.43
     }
-  ]
+  ],
+  "latest_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EDSPX?range=1mo&interval=1d"
 }
