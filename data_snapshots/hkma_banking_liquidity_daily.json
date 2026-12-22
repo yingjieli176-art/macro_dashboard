@@ -9,28 +9,13 @@
     "https://www.hkab.org.hk/en/home"
   ],
   "transport_fallback": "r.jina.ai relay when direct api.hkma.gov.hk access is unavailable from CI",
-  "updated_at": "2026-12-21T23:16:27.102300+00:00",
+  "updated_at": "2026-12-22T00:39:28.305708+00:00",
   "source_errors": [],
-  "coverage_start": "2025-06-19",
+  "coverage_start": "2025-06-20",
   "coverage_end": "2026-12-21",
-  "record_count": 376,
+  "record_count": 375,
   "fetch_strategy": "30-day incremental overlap over retained history; parallel independent endpoints; direct/relay fallback; HKAB current fixing",
   "records": [
-    {
-      "end_of_date": "2025-06-19",
-      "opening_balance": null,
-      "closing_balance": 173464,
-      "forecast_aggregate_bal_t1": null,
-      "outstanding_efbn": 1323543,
-      "ow_lb_bf_disc_win": 1214383,
-      "aggr_balance_bf_disc_win": 173464,
-      "hibor_overnight": 0.02,
-      "hibor_3m": 1.52958,
-      "disc_win_base_rate": null,
-      "cu_weakside": null,
-      "cu_strongside": null,
-      "hibor_1m": 0.53506
-    },
     {
       "end_of_date": "2025-06-20",
       "opening_balance": null,
