@@ -9,12 +9,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T07:06:25.004887+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "000852",
@@ -22,12 +22,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T07:06:25.785042+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0388.HK",
@@ -36,12 +36,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T07:05:55.051116+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/0388.HK",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0700.HK",
@@ -50,12 +50,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T07:05:54.895695+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/0700.HK",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "932000",
@@ -63,12 +63,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T07:06:25.967200+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BAMLC0A0CM",
@@ -380,12 +380,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-22T07:05:52.742206+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://www.newyorkfed.org/markets/reference-rates/effr",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "EQUITY_PCR",
@@ -550,12 +550,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T07:05:56.899895+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://finance.sina.com.cn/stock/hkstock/HSTECH/klc2_kl.js",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "INDEX_PCR",
@@ -862,12 +862,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-22T07:05:52.774050+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SP500",
@@ -979,12 +979,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T07:06:33.804661+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://finance.yahoo.co.jp/quote/998405.T/history",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "TOTAL_PCR",
@@ -1160,12 +1160,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T07:05:55.210208+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://finance.sina.com.cn/stock/hkstock/HSI/klc2_kl.js",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "^N225",
@@ -1241,12 +1241,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T07:06:22.386268+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261221/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "comex_stock_t",
@@ -1267,12 +1267,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T07:06:22.378754+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261221/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_1m",
@@ -1477,5 +1477,5 @@
   "elapsed_seconds": 66.96,
   "shared_http_requests": 44,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-22T15:57:07.486182+00:00"
+  "repository_reconciled_at": "2026-12-22T16:00:45.561012+00:00"
 }
