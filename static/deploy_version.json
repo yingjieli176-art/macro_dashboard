@@ -1,5 +1,5 @@
 {
-  "release": "V1.7.20_pc_only",
+  "release": "V1.7.21_risk_source_dates",
   "repository": "yingjieli176-art/macro_dashboard",
   "branch": "main",
   "entrypoint": "app.py",
@@ -90,6 +90,11 @@
     "same_primary_publisher_for_live_and_scheduled_feed",
     "actual_source_endpoint_and_expanded_freshness_audit",
     "nvidia_5y_cds_attributed_historical_backfill",
-    "minkabu_single_source_fx_one_month_volatility"
+    "minkabu_single_source_fx_one_month_volatility",
+    "risk_chart_completed_dual_cboe_sources",
+    "eia_original_spot_benchmark_batch_publication",
+    "independent_dated_pc_category_reconciliation",
+    "cftc_twice_weekly_incremental_refresh",
+    "risk_chart_observation_dates_visible"
   ]
 }
