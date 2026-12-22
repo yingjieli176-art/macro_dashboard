@@ -5,32 +5,8 @@
   "source": "Cboe Daily Market Statistics",
   "source_url": "https://www.cboe.com/markets/us/options/market-statistics/daily",
   "source_template": "https://cdn.cboe.com/data/us/options/market_statistics/daily/{}_daily_options",
-  "updated_at": "2026-12-21T05:50:41.217367+00:00",
+  "updated_at": "2026-12-22T00:37:52.572464+00:00",
   "records": [
-    {
-      "observation_date": "2021-12-21",
-      "ratio": 2.14,
-      "call_volume": 442315,
-      "put_volume": 948271,
-      "total_volume": 1390586,
-      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2021-12-21_daily_options",
-      "INDEX_PCR": 1.59,
-      "INDEX_CALL": 827761,
-      "INDEX_PUT": 1318445,
-      "INDEX_TOTAL": 2146206,
-      "EQUITY_PCR": 0.49,
-      "EQUITY_CALL": 1731531,
-      "EQUITY_PUT": 845158,
-      "EQUITY_TOTAL": 2576689,
-      "ETP_PCR": 0.96,
-      "ETP_CALL": 770554,
-      "ETP_PUT": 740447,
-      "ETP_TOTAL": 1511001,
-      "TOTAL_PCR": 0.87,
-      "TOTAL_CALL": 3329846,
-      "TOTAL_PUT": 2904050,
-      "TOTAL_TOTAL": 6233896
-    },
     {
       "observation_date": "2021-12-22",
       "ratio": 1.46,
@@ -18397,7 +18373,15 @@
       "call_volume": 10360,
       "put_volume": 20234,
       "total_volume": 30594,
-      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2025-01-09_daily_options"
+      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2025-01-09_daily_options",
+      "INDEX_PCR": 1.73,
+      "INDEX_CALL": 12027,
+      "INDEX_PUT": 20786,
+      "INDEX_TOTAL": 32813,
+      "TOTAL_PCR": 1.73,
+      "TOTAL_CALL": 12027,
+      "TOTAL_PUT": 20786,
+      "TOTAL_TOTAL": 32813
     },
     {
       "observation_date": "2025-01-10",
@@ -30361,9 +30345,9 @@
     }
   ],
   "category_backfill_attempt": "2026-12-16T06:37:57.324246+00:00",
-  "category_record_count": 1254,
-  "record_count": 1255,
-  "coverage_start": "2021-12-21",
+  "category_record_count": 1253,
+  "record_count": 1254,
+  "coverage_start": "2021-12-22",
   "coverage_end": "2026-12-18",
   "fetch_errors": [
     {
