@@ -1,5 +1,5 @@
 {
-  "release": "V1.7.21_risk_source_dates",
+  "release": "V1.7.22_monthly_risk_score",
   "repository": "yingjieli176-art/macro_dashboard",
   "branch": "main",
   "entrypoint": "app.py",
@@ -95,6 +95,7 @@
     "eia_original_spot_benchmark_batch_publication",
     "independent_dated_pc_category_reconciliation",
     "cftc_twice_weekly_incremental_refresh",
-    "risk_chart_observation_dates_visible"
+    "risk_chart_observation_dates_visible",
+    "unnumbered_monthly_risk_score_above_chart_one"
   ]
 }
