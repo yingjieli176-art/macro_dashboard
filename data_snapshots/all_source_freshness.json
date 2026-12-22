@@ -393,12 +393,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-22T00:55:36.586640+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-18_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-21，目前可核实的源数据截至 2026-12-18。"
     },
     {
@@ -420,12 +420,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-22T00:55:36.587161+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-18_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-21，目前可核实的源数据截至 2026-12-18。"
     },
     {
@@ -565,12 +565,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-22T00:55:36.187386+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-18_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-21，目前可核实的源数据截至 2026-12-18。"
     },
     {
@@ -632,12 +632,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T00:55:49.655316+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://www.jsda.or.jp/shiryoshitsu/toukei/trr/files/trrts.xls",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_TONA",
@@ -919,12 +919,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-22T00:55:35.974989+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-18_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-21，目前可核实的源数据截至 2026-12-18。"
     },
     {
@@ -996,12 +996,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-22T00:55:36.587529+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-18_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-21，目前可核实的源数据截至 2026-12-18。"
     },
     {
@@ -1179,12 +1179,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-22T00:55:14.496388+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?period1=1608598539&period2=1797900939&interval=1d&events=history&includePrePost=false",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "^NDX",
@@ -1482,5 +1482,5 @@
   "elapsed_seconds": 69.023,
   "shared_http_requests": 58,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-22T00:56:20.023216+00:00"
+  "repository_reconciled_at": "2026-12-22T06:49:52.406735+00:00"
 }
