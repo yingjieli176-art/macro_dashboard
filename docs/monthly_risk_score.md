@@ -1,7 +1,13 @@
 # US equity risk assessment (V1)
 
 An unnumbered module immediately above Chart 1. Existing display IDs and chart
-order are unchanged. It reads the existing snapshot series and independently
+order are unchanged. A six-month retrospective line chart uses the existing
+native ECharts viewport renderer with 1M (default), 3M and 6M buttons,
+drag/slider zoom, dynamic Y scaling, legend series visibility and native chart
+tools. The six component scores are selectable from the legend; the composite
+is shown initially when available. A missing score is a gap, not an
+interpolated value. The current score and one-month source statistics remain
+beneath the chart, with detailed data available in expanders. It reads the existing snapshot series and independently
 refreshes the two live FRED OAS series through the dashboard's cached,
 nonblocking loader. The fragment refreshes every five minutes; the existing
 GitHub source jobs continue to control upstream observation publication.

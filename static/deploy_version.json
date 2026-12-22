@@ -1,5 +1,5 @@
 {
-  "release": "V1.7.22_monthly_risk_score",
+  "release": "V1.7.23_risk_score_chart",
   "repository": "yingjieli176-art/macro_dashboard",
   "branch": "main",
   "entrypoint": "app.py",
@@ -96,6 +96,7 @@
     "independent_dated_pc_category_reconciliation",
     "cftc_twice_weekly_incremental_refresh",
     "risk_chart_observation_dates_visible",
-    "unnumbered_monthly_risk_score_above_chart_one"
+    "unnumbered_monthly_risk_score_above_chart_one",
+    "six_month_interactive_risk_score_history"
   ]
 }

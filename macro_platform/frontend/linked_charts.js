@@ -67,6 +67,15 @@ export function presetStart(end, period) {
   value.setUTCDate(Math.min(day,lastDay));
   return value.getTime();
 }
+export function resolvePeriods(periodOptions, remembered, requested) {
+  const all = ['5Y','1Y','6M','3M','1M'];
+  const allowed = Array.isArray(periodOptions) ? all.filter(period => periodOptions.includes(period)) : all;
+  const available = allowed.length ? allowed : all;
+  const preferred = remembered || requested || '1Y';
+  const active = available.includes(preferred) ? preferred :
+    (available.includes(requested) ? requested : available.at(-1));
+  return {available, active};
+}
 export function latestObservation(option) {
   let last = -Infinity;
   for (const series of option.series || []) for (const point of series.data || []) {
@@ -374,7 +383,10 @@ export default function({data, parentElement, setTriggerValue}) {
   const legendStates = window.__macroLegendStates ||= new Map();
   const legendKey = data.legend_state_key;
   const periodStates = window.__macroPeriodStates ||= new Map();
-  let activePeriod = periodStates.get(legendKey) || data.period || '1Y';
+  const periods = resolvePeriods(data.period_options, periodStates.get(legendKey), data.period);
+  const availablePeriods = periods.available;
+  let activePeriod = periods.active;
+  for (const button of periodButtons) button.hidden = !availablePeriods.includes(button.dataset.period);
   let manualZoom = saved?.manualZoom === true, applyingPreset = false;
   // Start unlocked. Retain the toggle only while this chart stays mounted.
   let lockLatest = saved?.lockLatest === true;
@@ -991,8 +1003,8 @@ export default function({data, parentElement, setTriggerValue}) {
       };
     }
     for (const button of periodButtons) {
-      button.disabled = false;
-      button.onclick = () => {
+      button.disabled = !availablePeriods.includes(button.dataset.period);
+      button.onclick = button.disabled ? null : () => {
         activePeriod = button.dataset.period;
         periodStates.set(legendKey,activePeriod); showPeriod();
         manualZoom = false; applyingPreset = true;

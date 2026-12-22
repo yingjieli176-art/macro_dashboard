@@ -32,7 +32,7 @@ if _echarts_axes is not None and getattr(_echarts_axes, "SRF_JPY_BAR_WIDTH", Non
     _echarts_axes = importlib.reload(_echarts_axes)
 try:
     from macro_platform import linked_charts as _linked_charts
-    if getattr(_linked_charts, "GUIDE_SYNC_VERSION", 0) < 1:
+    if getattr(_linked_charts, "GUIDE_SYNC_VERSION", 0) < 2:
         _linked_charts = importlib.reload(_linked_charts)
 except ImportError:
     _linked_charts = None
@@ -166,7 +166,7 @@ from macro_platform import parameter_guide as _parameter_guide
 if not getattr(_parameter_guide, "EXPLICIT_TREASURY_YIELD_LABELS", False):
     _parameter_guide = importlib.reload(_parameter_guide)
 from macro_platform.parameter_guide import readable_display_text
-CHART_BUILD = "V1.7.22_monthly_risk_score"
+CHART_BUILD = "V1.7.23_risk_score_chart"
 PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "editable": False, "displaylogo": False, "responsive": True}
 WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"
@@ -2460,7 +2460,8 @@ def _try_minimal_adaptive_chart(base_fig, element_key, selected_range, mode=None
         return False
 
 
-def _render_adaptive_macro_figure(base_fig, element_key, mode=None, standard=False, selected_range=None):
+def _render_adaptive_macro_figure(base_fig, element_key, mode=None, standard=False, selected_range=None,
+                                  range_options=None, default_range=None):
     """Use viewport-filtered ECharts for every macro chart, not only US 1-4.
 
     Plotly's native time selector changes X without recalculating Y after
@@ -2472,10 +2473,12 @@ def _render_adaptive_macro_figure(base_fig, element_key, mode=None, standard=Fal
     # Their parent fragments prevent an X/Y viewport change from rerunning
     # the entire dashboard and refetching unrelated market data.
     if selected_range is None:
+        ranges = list(range_options or RANGES)
+        default = default_range or DEFAULT_CHART_RANGE
         selected_range = st.segmented_control(
-            "时间范围", options=RANGES, default=DEFAULT_CHART_RANGE,
+            "时间范围", options=ranges, default=default,
             key=f"{element_key}_time_window", label_visibility="collapsed",
-        ) or DEFAULT_CHART_RANGE
+        ) or default
     if not _chart_has_recoverable_data(base_fig, element_key, mode):
         _explain_missing_chart_data(base_fig, element_key)
         return
@@ -3627,7 +3630,14 @@ def render_us_risk_score():
         credit = {sid: _fred_series(sid) for sid in ("BAMLH0A0HYM2", "BAMLC0A0CM")}
         data = _risk_score.load_series(credit_frames=credit,
             fred_root=getattr(_market_data_module, "_FRED_SNAPSHOT_DIR", None))
-        _risk_score.render(st, data, latest_us_session().date())
+        def render_chart(figure):
+            _render_adaptive_macro_figure(
+                apply_chart_style(figure, chart_height(310, 420), "6M"),
+                "us_risk_score_chart", standard=True,
+                range_options=_risk_score.RISK_PERIODS, default_range="1M",
+            )
+        _risk_score.render(st, data, latest_us_session().date(), render_chart=render_chart)
+        st.markdown('<div class="chart-divider"></div>', unsafe_allow_html=True)
     except Exception:
         logging.exception("Independent risk assessment unavailable")
         st.caption("美股风险评分暂不可用；原有宏观图表不受影响。")

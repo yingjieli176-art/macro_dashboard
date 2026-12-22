@@ -312,14 +312,65 @@ def summarize(data, asof):
     return dict(asof=asof,start=start,rows=rows,groups=groups,coverage=coverage,score=score,level=level(rounded(score)))
 
 
-def render(st, data, asof):
-    """Plain tables only; call inside the independent dashboard fragment."""
+RISK_HISTORY_MONTHS = 6
+RISK_PERIODS = ("6M", "3M", "1M")
+RISK_LINE_NAMES = ("综合风险评分",) + tuple(name + "评分" for name, _ in GROUPS)
+
+
+def history_scores(data, asof):
+    """Recompute six months of actual-session scores with unchanged rules.
+
+    The one-month lookback remains the scoring window on EACH date, regardless
+    of display period. Trim input once to bound retrospective computation.
+    A missing score is None, never a synthetic zero or interpolated point.
+    """
+    start = (pd.Timestamp(asof) - pd.DateOffset(months=RISK_HISTORY_MONTHS)).date()
+    earliest = _month_start(start) - timedelta(days=max(m.max_age for m in METRICS))
+    trimmed = {key:{day:value for day,value in series.items() if earliest<=day<=asof}
+               for key,series in data.items()}
+    sessions = [day for day in sorted(trimmed.get("spx_close",{})) if start<=day<=asof]
+    rows = []
+    for day in sessions:
+        result = summarize(trimmed,day)
+        rows.append({"date":day,"score":rounded(result["score"]),"level":result["level"],
+                     "coverage":result["coverage"],
+                     "groups":{g["name"]:rounded(g["score"]) for g in result["groups"]}})
+    return rows
+
+
+def build_history_figure(history):
+    """Same Plotly→native ECharts line workflow as every other macro chart."""
+    import plotly.graph_objects as go
+
+    colors = ("#243447", "#547a8a", "#9b635d", "#8b7798", "#63846d", "#987e54", "#6c7aab")
+    fig = go.Figure()
+    dates = [row["date"].isoformat() for row in history]
+    has_total = any(row["score"] is not None for row in history)
+    for i,name in enumerate(RISK_LINE_NAMES):
+        values = [row["score"] if i==0 else row["groups"].get(GROUPS[i-1][0]) for row in history]
+        fig.add_trace(go.Scatter(x=dates,y=values,name=name,mode="lines",
+                                 connectgaps=False,visible=True if i==0 or (not has_total and any(v is not None for v in values)) else "legendonly",
+                                 line=dict(color=colors[i],width=2.8 if i==0 else 1.7),
+                                 meta=dict(observation_cadence="daily",session_calendar="us_regular"),
+                                 hovertemplate="%{y:.0f} 分<extra>%{fullData.name}</extra>"))
+    fig.update_layout(yaxis=dict(title="风险评分（1–100分）"),xaxis=dict(type="date"),
+                      meta=dict(risk_score_history=True))
+    return fig
+
+
+def render(st, data, asof, render_chart=None):
+    """Independent assessment module; renderer supplied by the dashboard."""
+
     result = summarize(data, asof)
     score = rounded(result["score"])
-    st.markdown('<div class="section-title">美股风险评分 · 最近一个月</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-title">美股风险评分 · 历史走势</div>', unsafe_allow_html=True)
     st.markdown(f"**综合风险：{score} / 100 · Level {result['level']}**" if score is not None else
                 "**综合风险：暂不评分（有效数据覆盖不足）**")
     st.caption(f"评估基准：{asof} 美股收盘日 · 统计区间：{result['start']} 至 {asof} · 有效权重覆盖 {result['coverage']:.1%} · {MODEL_VERSION}（规则模型，非回测概率）")
+    history = history_scores(data, asof)
+    if render_chart is not None:
+        st.caption("近6个月逐交易日重算 · 1M / 3M / 6M切换仅改变展示时间，不改变评分口径。默认综合评分，点击图例可查看各维度；覆盖不足不计分（断线）。")
+        render_chart(build_history_figure(history))
     group_table = [{"维度":g["name"],"权重":f'{g["weight"]}%',"评分":rounded(g["score"]),
                     "加权得分":round(g["contribution"],2) if g["contribution"] is not None else None,
                     "有效权重覆盖":f'{g["coverage"]:.1%}'} for g in result["groups"]]
@@ -336,14 +387,12 @@ def render(st, data, asof):
                         "状态":r["status"],"来源":m.source,
                         "评分阈值（1/20/40/60/80/100）":" / ".join(f"{a:g}" for a in m.anchors) if m.anchors else "—","说明":m.note})
     columns = ["维度","指标","最新观测日","最新","单位","评分","状态","月内均值","月内最低","月内最高","月内变化","观测数","维度内权重"]
-    st.dataframe(pd.DataFrame(details)[columns],hide_index=True,width="stretch",height=560)
-    with st.expander("近一个月逐交易日评分与口径"):
-        sessions = [d for d in sorted(data.get("spx_close",{})) if result["start"]<=d<=asof]
-        daily = []
-        for day in reversed(sessions):
-            s = summarize(data,day)
-            daily.append({"交易日":day.isoformat(), "总分":rounded(s["score"]), "等级":s["level"],
-                          "覆盖率":f'{s["coverage"]:.1%}', **{g["name"]:rounded(g["score"]) for g in s["groups"]}})
+    with st.expander("最近一个月指标统计与评分依据"):
+        st.dataframe(pd.DataFrame(details)[columns],hide_index=True,width="stretch",height=560)
+    with st.expander("最近一个月逐交易日评分与口径"):
+        daily = [{"交易日":row["date"].isoformat(), "总分":row["score"], "等级":row["level"],
+                  "覆盖率":f'{row["coverage"]:.1%}', **row["groups"]}
+                 for row in reversed(history) if row["date"]>=result["start"]]
         st.dataframe(pd.DataFrame(daily),hide_index=True,width="stretch")
         st.caption("逐日分数按截至该交易日的实际观测重算；无历史发布时间档案，不代表当时实时可知。没有为缺失日伪造价格。")
         st.caption("评分=80%固定风险阈值线性插值+20%最近一月风险方向经验分位（少于5笔只使用绝对评分）。各维度按有效指标剩余权重归一；总覆盖低于80%或任一维度有效权重低于60%不发布总分。过期观测仅展示并剔除；一般允许4日、稀疏CDS/CFTC允许10日。月内变化是末次与月内首笔观测差。阈值为可审查的分析假设，未经回测；参考项不计分。")

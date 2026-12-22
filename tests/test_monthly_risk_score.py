@@ -1,4 +1,5 @@
 import unittest
+from importlib.util import find_spec
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -53,6 +54,56 @@ class MonthlyRiskScore(unittest.TestCase):
         self.assertEqual(row["change"],5)
         self.assertEqual(row["mean"],22.5)
         self.assertEqual(r._combine({DAY:20},{DAY-timedelta(days=1):4},lambda a,b:a/b),{})
+
+    def history_fixture(self):
+        sessions = [DAY-timedelta(days=i) for i in range(220) if (DAY-timedelta(days=i)).weekday()<5]
+        d = {m.key:{day:m.anchors[2] for day in sessions} for m in r.METRICS if m.weight}
+        d["spx_close"] = {day:100 for day in sessions}
+        return d
+
+    def test_history_uses_six_months_of_actual_sessions_and_same_daily_model(self):
+        d = self.history_fixture()
+        d["vix"][DAY+timedelta(days=1)] = 999
+        d["spx_close"][DAY+timedelta(days=1)] = 100
+        rows = r.history_scores(d,DAY)
+        self.assertTrue(120 <= len(rows) <= 135)
+        self.assertGreaterEqual(rows[0]["date"],date(2026,6,21))
+        self.assertEqual(rows[-1]["date"],DAY)
+        for row in rows:
+            expected = r.summarize(d,row["date"])
+            self.assertEqual(row["score"],r.rounded(expected["score"]))
+            self.assertEqual(row["level"],expected["level"])
+            self.assertEqual(row["coverage"],expected["coverage"])
+
+    def test_history_leaves_missing_total_as_gap(self):
+        d = self.history_fixture()
+        d["vix"] = {day:value for day,value in d["vix"].items() if day < DAY-timedelta(days=5)}
+        rows = r.history_scores(d,DAY)
+        self.assertIsNone(rows[-1]["score"])
+        self.assertIsNone(rows[-1]["groups"]["一阶情绪"])
+        self.assertTrue(any(row["score"] is not None for row in rows[:-1]))
+
+    @unittest.skipUnless(find_spec("plotly"), "Plotly required for renderer-level test")
+    def test_shared_renderer_with_three_viewports_and_gaps(self):
+        from macro_platform.echarts_axes import build_adaptive_echarts_option, build_safe_echarts_option
+        d = self.history_fixture()
+        rows = r.history_scores(d,DAY)
+        # An interior missing score should remain disconnected in every viewport.
+        rows[-3]["score"] = None
+        fig = r.build_history_figure(rows)
+        self.assertEqual(len(fig.data),7)
+        self.assertEqual(list(fig.data[0].y),[row["score"] for row in rows])
+        self.assertEqual([trace.visible for trace in fig.data],[True]+["legendonly"]*6)
+        for builder in (build_adaptive_echarts_option,build_safe_echarts_option):
+            for period in r.RISK_PERIODS:
+                opts = builder(fig,period)
+                self.assertEqual(len(opts["series"]),7)
+                self.assertTrue(all(s["type"]=="line" and not s["connectNulls"] for s in opts["series"]))
+                self.assertEqual(opts["series"][0]["data"][-3][1],None)
+                self.assertEqual(len(opts["series"][0]["data"]),len(rows))
+                self.assertTrue(all(z["filterMode"]=="filter" for z in opts["dataZoom"]))
+                self.assertEqual(opts["yAxis"][0]["scale"],True)
+                self.assertTrue(all(opts["legend"]["selected"].get(name) is False for name in r.RISK_LINE_NAMES[1:]))
 
     def test_once_above_existing_numbered_chart_slots(self):
         source = (Path(__file__).resolve().parents[1]/"app.py").read_text()

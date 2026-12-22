@@ -29,7 +29,9 @@ class DashboardBootSmoke(unittest.TestCase):
             second = AppTest.from_file(str(app), default_timeout=90).run()
         self.assertFalse(first.exception)
         self.assertFalse(second.exception)
-        self.assertEqual(len(second.get('button_group')), 27)
+        controls = [c.key for c in second.get('button_group')]
+        self.assertEqual(controls.count("us_risk_score_chart_time_window"),1)
+        self.assertLess(controls.index("us_risk_score_chart_time_window"), controls.index("normal_corridor_range_time_window"))
         self.assertGreaterEqual(len(chart_specs(second)), 8)
         self.assertEqual(chart_specs(first), chart_specs(second))
 
@@ -43,7 +45,9 @@ class DashboardBootSmoke(unittest.TestCase):
             msg="Streamlit app crashed during full script execution: "
                 + "; ".join(str(error.message) for error in instance.exception),
         )
-        self.assertEqual(len(instance.get("button_group")), 27)
+        controls = [c.key for c in instance.get("button_group")]
+        self.assertEqual(controls.count("us_risk_score_chart_time_window"),1)
+        self.assertLess(controls.index("us_risk_score_chart_time_window"), controls.index("normal_corridor_range_time_window"))
         titles = [match.group(1) for element in instance.markdown
                   if (match := re.search(r'class="section-title">(\d+)\.', element.value))]
         self.assertEqual(titles, [str(number) for number in range(1, 27)])
@@ -75,13 +79,22 @@ class DashboardBootSmoke(unittest.TestCase):
         for unrelated in ("资本开支", "期限溢价与美联储", "韩国股市"):
             self.assertNotIn(unrelated, parameter_rows[9])
         self.assertFalse(any(caption.value.startswith("来源：Open-Sourced") for caption in instance.caption))
-        self.assertEqual([control.key for control in instance.get("button_group")[9:14]],
-                         ["us_index_cot_time_window", "nvidia_cds_time_window", "infrastructure_cds_time_window", "sp500_nikkei_ratio_time_window", "japan_corridor_time_window"])
+        original = ["us_index_cot_time_window", "nvidia_cds_time_window", "infrastructure_cds_time_window", "sp500_nikkei_ratio_time_window", "japan_corridor_time_window"]
+        self.assertEqual([key for key in controls if key in original],original)
         specs = chart_specs(instance)
         # AppTest does not execute browser JavaScript. This assertion proves
         # the real Streamlit renderer emitted native chart messages, rather
         # than merely surviving with missing data or Plotly fallbacks.
         self.assertGreaterEqual(len(specs), 8)
+        risk_history = next(json.loads(spec) for spec in specs
+                            if any(s["name"] == "综合风险评分" for s in json.loads(spec)["series"]))
+        self.assertEqual(len(risk_history["series"]),7)
+        self.assertTrue(all(s["type"]=="line" and not s["connectNulls"] for s in risk_history["series"]))
+        native_components = [json.loads(c.proto.json) for c in instance.get("bidi_component")
+                             if re.search(r"macro_linked_chart(?:_v\d+)?$", c.proto.component_name)]
+        risk_component = next(payload for payload in native_components
+                              if any(s.get("name")=="综合风险评分" for s in payload.get("option",{}).get("series",[])))
+        self.assertEqual(risk_component["period_options"], ["6M","3M","1M"])
         credit = next(json.loads(spec)["series"] for spec in specs if '"NVIDIA 5Y"' in spec)
         self.assertFalse(any(series["name"].startswith("Oracle") for series in credit))
         infrastructure = next(json.loads(spec)["series"] for spec in specs if '"SpaceX 5Y"' in spec)
@@ -128,7 +141,7 @@ class DashboardBootSmoke(unittest.TestCase):
         moved_names = {s["name"] for s in yen_tic["series"]}
         self.assertEqual(len(moved_names), 9)
         self.assertTrue(moved_names.isdisjoint(s["name"] for s in yen_vol["series"]))
-        self.assertEqual(instance.get("button_group")[14].key, "japan_holdings_time_window")
+        self.assertGreater(controls.index("japan_holdings_time_window"), controls.index("japan_corridor_time_window"))
         corridor = next(json.loads(spec) for spec in specs if '"SRF"' in spec)
         self.assertEqual({series["name"] for series in corridor["series"]},
                          {"IORB", "ON RRP", "EFFR", "SOFR", "SRF", "SRF 实际用量 (R1)", "NASDAQ-100 (R2)"})

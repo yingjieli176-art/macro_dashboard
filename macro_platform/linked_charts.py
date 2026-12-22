@@ -8,7 +8,7 @@ from pathlib import Path
 import streamlit.components.v2 as components
 
 
-GUIDE_SYNC_VERSION = 1
+GUIDE_SYNC_VERSION = 2
 COMPONENT_NAME = "macro_linked_chart_v2"
 
 
@@ -71,6 +71,8 @@ def render_echarts_chart(option, *, height=465, width="stretch", key=None, theme
     from macro_platform.guide_sync import save_guides
 
     chart_key = legend_key.partition("_schema_")[0]
+    period_options = ("6M", "3M", "1M") if chart_key.startswith("us_risk_score_chart_") else ("5Y", "1Y", "6M", "3M", "1M")
+
     result_key = "_guide_result_" + legend_key
 
     def handle_save():
@@ -86,6 +88,7 @@ def render_echarts_chart(option, *, height=465, width="stretch", key=None, theme
                               "parameter_labels": compact_parameter_labels(option),
                               "price_footer_height": footer_height,
                               "period": parts[1] if len(parts) == 2 else None,
+                              "period_options": list(period_options),
                               "legend_state_key": legend_key},
                         on_save_guides_change=handle_save,
                         key=legend_key or key, height="content", width=width)
