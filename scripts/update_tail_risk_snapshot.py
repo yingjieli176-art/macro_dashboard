@@ -10,7 +10,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from macro_platform.cboe_history import supplement_closes
+from macro_platform.cboe_history import supplement_closes, fetch_history_csv
 from macro_platform.tail_risk import SYMBOLS, SOURCE_TEMPLATE, completed_date
 
 
@@ -64,23 +64,28 @@ def prepare_snapshot(text, symbol, previous, now, *, get=None):
 
 
 def main():
-    pending = []
     now = datetime.now(timezone.utc)
+    failures = []
+    successes = 0
     for symbol in SYMBOLS:
         path = ROOT / "data_snapshots" / f"{symbol.lower()}_daily.json"
-        previous = json.loads(path.read_text()) if path.exists() else {}
-        response = requests.get(SOURCE_TEMPLATE.format(symbol), headers={"User-Agent": "MacroDashboard/1.0"}, timeout=30)
-        response.raise_for_status()
-        payload = prepare_snapshot(response.text, symbol, previous, now, get=requests.get)
-        if payload is not None:
-            pending.append((path, payload))
-    # Validate all sources before replacing the last-good files.
-    for path, payload in pending:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix(".json.tmp")
-        temporary.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n")
-        temporary.replace(path)
-        print(payload["symbol"], payload["record_count"], payload["coverage_end"])
+        try:
+            previous = json.loads(path.read_text()) if path.exists() else {}
+            text, url, _ = fetch_history_csv(symbol, requests.get, now)
+            payload = prepare_snapshot(text, symbol, previous, now, get=requests.get)
+            if payload is not None:
+                payload["source_url"] = url
+                path.parent.mkdir(parents=True, exist_ok=True)
+                temporary = path.with_suffix(".json.tmp")
+                temporary.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n")
+                temporary.replace(path)
+                print(symbol, payload["record_count"], payload["coverage_end"])
+            successes += 1
+        except (requests.RequestException, OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+            failures.append(symbol)
+            print(f"::warning::{symbol} unavailable; last-good retained: {exc}", flush=True)
+    if not successes:
+        raise RuntimeError("All Cboe tail risk sources failed: " + ", ".join(failures))
 
 
 if __name__ == "__main__":

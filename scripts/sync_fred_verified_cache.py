@@ -20,7 +20,8 @@ from pandas.tseries.holiday import USFederalHolidayCalendar
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from macro_platform.cboe_history import OVX_HISTORY_URL, parse_ovx_closes, supplement_closes
+from macro_platform.cboe_history import OVX_HISTORY_URL, parse_ovx_closes, supplement_closes, fetch_history_csv
+from macro_platform.eia_spot import URLS as EIA_SPOT_URLS, fetch_history as fetch_eia_spot
 from macro_platform.fred_observations import TIC_JAPAN_SERIES, validate_observations
 from macro_platform.tail_risk import completed_date
 from macro_platform.market_history import latest_us_session, supplement_index_history
@@ -295,42 +296,31 @@ def _fetch_primary(session, series_id: str) -> pd.DataFrame:
         return _merge_verified_history(series_id, _fetch_yahoo_index(session, series_id))
     if series_id in TREASURY_FIELDS:
         return _fetch_treasury(session, series_id)
-    if series_id == "OVXCLS":
-        response = session.get(OVX_HISTORY_URL, timeout=FETCH_TIMEOUT, headers={"User-Agent": "MacroDashboard/1.0"})
-        response.raise_for_status()
-        frame = parse_ovx_closes(response.text)
-        return frame.loc[frame.observation_date.ge(START)].rename(
-            columns={"observation_date": "date", "OVXCLS": "value"})
+    if series_id in EIA_SPOT_URLS:
+        return fetch_eia_spot(session, series_id, timeout=FETCH_TIMEOUT)
+    if series_id == "OVXCLS" or series_id in ("VIXCLS", "VXVCLS", "VXNCLS"):
+        symbol = "OVX" if series_id == "OVXCLS" else CBOE_FILES[series_id].split("_")[0]
+        now = datetime.now(timezone.utc)
+        _, url, records = fetch_history_csv(symbol, session.get, now)
+        records, supplement = supplement_closes(records, symbol, now, session.get)
+        frame = pd.DataFrame({"date": pd.to_datetime([r["observation_date"] for r in records]),
+                              "value": [r["close"] for r in records]})
+        frame = frame.loc[frame.date.ge(START)]
+        frame = validate_observations(frame, series_id, date_column="date",
+                                      value_column="value", min_rows=12)
+        frame.attrs["latest_source_url"] = supplement or url
+        return frame
     if series_id in CBOE_FILES:
-        response = session.get(
-            "https://cdn.cboe.com/api/global/us_indices/daily_prices/" + CBOE_FILES[series_id],
-            timeout=FETCH_TIMEOUT,
-        )
+        response = session.get("https://cdn.cboe.com/api/global/us_indices/daily_prices/" +
+                               CBOE_FILES[series_id], timeout=FETCH_TIMEOUT)
         response.raise_for_status()
         rows = pd.read_csv(StringIO(response.text))
-        value_column = "CLOSE" if "CLOSE" in rows.columns else {
-            "GVZCLS": "GVZ", "VXVCLS": "VIX3M", "VIXCLS": "VIX", "VXNCLS": "VXN"
-        }.get(series_id)
+        value_column = "CLOSE" if "CLOSE" in rows.columns else "GVZ"
         if "DATE" not in rows.columns or value_column not in rows.columns:
             raise ValueError("Cboe daily close schema changed")
         text = "DATE," + series_id + "\n" + "\n".join(
-            f"{day},{value}" for day, value in zip(rows["DATE"], rows[value_column])
-        )
-        frame = _parse_source(text, series_id)
-        if series_id in ("VIXCLS", "VXVCLS", "VXNCLS"):
-            now = datetime.now(timezone.utc)
-            frame = frame.loc[frame.date.le(pd.Timestamp(completed_date(now))) & frame.value.gt(0)]
-            records = [{"observation_date": day.strftime("%Y-%m-%d"), "close": float(value)}
-                       for day, value in zip(frame.date, frame.value)]
-            if not records:
-                raise ValueError(f"No completed Cboe closes for {series_id}")
-            records, latest_source = supplement_closes(records, CBOE_FILES[series_id].split("_")[0],
-                                                       now, session.get)
-            if latest_source:
-                frame = pd.DataFrame({"date": pd.to_datetime([row["observation_date"] for row in records]),
-                                      "value": [row["close"] for row in records]})
-                frame.attrs["latest_source_url"] = latest_source
-        return frame
+            f"{day},{value}" for day, value in zip(rows["DATE"], rows[value_column]))
+        return _parse_source(text, series_id)
 
     if series_id == "IORB":
         response = session.get(
@@ -427,6 +417,8 @@ def refresh_one(series_id: str):
                     "SOFR": ("Federal Reserve Bank of New York",
                              "https://www.newyorkfed.org/markets/reference-rates/sofr"),
                 }
+                for symbol, url in EIA_SPOT_URLS.items():
+                    provenance[symbol] = ("EIA original daily spot benchmark (batch publication)", url)
                 for symbol in TREASURY_FIELDS:
                     provenance[symbol] = ("U.S. Treasury original constant-maturity yields",
                                           "https://home.treasury.gov/resource-center/data-chart-center/interest-rates")

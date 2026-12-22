@@ -14,7 +14,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from macro_platform.cboe_history import supplement_closes
+from macro_platform.cboe_history import supplement_closes, fetch_history_csv
 
 SYMBOLS = ("COR1M", "COR3M")
 SOURCE_TEMPLATE = "https://cdn.cboe.com/api/global/us_indices/daily_prices/{}_History.csv"
@@ -74,25 +74,25 @@ def prepare_snapshot(text: str, symbol: str, previous: dict, now: datetime, *, g
 
 def main() -> None:
     now = datetime.now(timezone.utc)
-    pending = []
+    successes = 0
     for symbol in SYMBOLS:
         path = ROOT / "data_snapshots" / f"{symbol.lower()}_daily.json"
-        previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-        response = requests.get(SOURCE_TEMPLATE.format(symbol),
-                                headers={"User-Agent": "MacroDashboard/1.0"}, timeout=30)
-        response.raise_for_status()
-        payload = prepare_snapshot(response.text, symbol, previous, now, get=requests.get)
-        if payload is not None:
-            pending.append((path, payload))
-        else:
-            print(symbol, "source unchanged; retaining original observation timestamp")
-    # Validate both exports before touching either last-good snapshot.
-    for path, payload in pending:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix(".json.tmp")
-        temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        temporary.replace(path)
-        print(payload["symbol"], payload["record_count"], payload["coverage_start"], "->", payload["coverage_end"])
+        try:
+            previous = json.loads(path.read_text()) if path.exists() else {}
+            text, url, _ = fetch_history_csv(symbol, requests.get, now)
+            payload = prepare_snapshot(text, symbol, previous, now, get=requests.get)
+            if payload is not None:
+                payload["source_url"] = url
+                path.parent.mkdir(parents=True, exist_ok=True)
+                temporary = path.with_suffix(".json.tmp")
+                temporary.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+                temporary.replace(path)
+                print(symbol, payload["record_count"], payload["coverage_end"])
+            successes += 1
+        except (requests.RequestException, OSError, ValueError, RuntimeError, KeyError, TypeError) as exc:
+            print(f"::warning::{symbol} unavailable; last-good retained: {exc}", flush=True)
+    if not successes:
+        raise RuntimeError("Cboe correlation sources unavailable")
 
 
 if __name__ == "__main__":

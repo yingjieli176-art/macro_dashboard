@@ -12,24 +12,46 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from macro_platform.spx_options import (PRODUCT, EXPANDED_PRODUCT, SOURCE_TEMPLATE,
-    OCC_VOLUME_URL, occ_volume_params, parse_daily, parse_expanded_daily)
+    OCC_VOLUME_URL, occ_volume_params, parse_daily, parse_expanded_daily, completed_report_date)
 
-from macro_platform.option_sentiment import parse_categories, FIELDS
+from macro_platform.option_sentiment import parse_available_categories, FIELDS
 
 OUT = ROOT / "data_snapshots/spx_put_call_daily.json"
 
 
 def fetch_daily(day, now=None):
-    response = requests.get(SOURCE_TEMPLATE.format(day), headers={"User-Agent": "MacroDashboard/1.0"}, timeout=20)
-    if response.status_code in (403, 404):
-        return None  # No report on holidays or before publication; never write a zero.
-    response.raise_for_status()
-    payload = response.json()
-    try:
-        categories = parse_categories(payload)
-    except (ValueError, KeyError, TypeError, OverflowError) as error:
-        print("::warning::Category P/C unavailable:", day, str(error), flush=True)
-        categories = {}
+    stamp = pd.Timestamp(day)
+    if stamp.weekday() >= 5 or stamp.date() > completed_report_date(now):
+        return None
+    # A fixed dated report, not the undated default market statistics page.
+    # The two Cboe CDN hosts may refresh asynchronously; no-cache avoids stale
+    # cached 404s after the daily report is first published.
+    url = SOURCE_TEMPLATE.format(day)
+    payload = None
+    last_error = None
+    for endpoint in (url, url.replace("cdn.cboe.com", "cdn-api.cboe.com")):
+        try:
+            response = requests.get(endpoint, headers={"User-Agent": "Mozilla/5.0 MacroDashboard/1.0",
+                                    "Accept": "application/json", "Cache-Control": "no-cache",
+                                    "Referer": "https://www.cboe.com/markets/us/options/market-statistics/daily/"},
+                                    timeout=20)
+            if response.status_code in (403, 404):
+                continue
+            response.raise_for_status()
+            candidate = response.json()
+            if not isinstance(candidate, dict) or not isinstance(candidate.get("ratios"), list):
+                raise ValueError("Unexpected Cboe daily report")
+            if not (parse_available_categories(candidate) or PRODUCT in candidate or EXPANDED_PRODUCT in candidate):
+                raise ValueError("Cboe daily report contains no validated volume fields")
+            payload, url = candidate, endpoint
+            break
+        except (requests.RequestException, ValueError, KeyError, TypeError) as error:
+            last_error = error
+    if payload is None:
+        if last_error:
+            raise last_error
+        return None
+    categories = parse_available_categories(payload)
     try:
         if PRODUCT in payload:
             row = parse_daily(payload, day, now=now)
@@ -47,6 +69,7 @@ def fetch_daily(day, now=None):
         row = {"observation_date": day, "source_url": SOURCE_TEMPLATE.format(day),
                "_spx_error": str(error)[:180]}
     row.update(categories)
+    row["source_url"] = url
     return row
 
 
@@ -81,7 +104,7 @@ def refresh(previous, now, fetch=fetch_daily, backfill=False):
                             prefix = field.removesuffix("_PCR")
                             for suffix in ("_PCR", "_CALL", "_PUT", "_TOTAL"):
                                 key = prefix + suffix
-                                if key in prior:
+                                if key in prior and key not in row:
                                     row[key] = prior[key]
                     existing[row["observation_date"]] = row
                     downloaded.append(row)

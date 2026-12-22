@@ -14,6 +14,48 @@ from macro_platform.vix_market import confirmed_close, parse_cboe_quote
 QUOTE = "https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_{}.json"
 CHART_HISTORY = "https://cdn-api.cboe.com/api/global/delayed_quotes/charts/historical/_{}.json"
 OVX_HISTORY_URL = "https://cdn.cboe.com/api/global/us_indices/daily_prices/OVX_History.csv"
+HISTORY_HOSTS = ("cdn.cboe.com", "cdn-api.cboe.com")
+
+
+def fetch_history_csv(symbol, get, now=None):
+    """Choose the freshest valid completed CSV from Cboe's two official hosts."""
+    from macro_platform.market_history import latest_us_session
+
+    now = now or datetime.now(timezone.utc)
+    cutoff = latest_us_session(now)
+    best = None
+    for host in HISTORY_HOSTS:
+        url = f"https://{host}/api/global/us_indices/daily_prices/{symbol}_History.csv"
+        try:
+            response = get(url, headers={"User-Agent": "MacroDashboard/1.0"},
+                           timeout=(8, 20))
+            response.raise_for_status()
+            table = pd.read_csv(StringIO(response.text))
+            table.columns = [str(c).strip().upper() for c in table.columns]
+            field = "CLOSE" if "CLOSE" in table else symbol
+            if not {"DATE", field}.issubset(table.columns):
+                raise ValueError("Unexpected Cboe history columns")
+            dates = pd.to_datetime(table["DATE"], errors="coerce")
+            values = pd.to_numeric(table[field], errors="coerce")
+            valid = dates.notna() & dates.le(cutoff) & dates.dt.dayofweek.lt(5)
+            valid &= values.between(-100, 100) if symbol.startswith("COR") else values.gt(0) & values.lt(math.inf)
+            rows = pd.DataFrame({"observation_date": dates[valid], "close": values[valid]})
+            rows = rows.sort_values("observation_date").drop_duplicates("observation_date", keep="last")
+            if rows.empty:
+                raise ValueError("No completed Cboe observation")
+            score = (rows.observation_date.max(), len(rows))
+            if best is None or score > best[0]:
+                best = (score, response.text, url, rows)
+            if score[0] >= cutoff:
+                break
+        except (requests.RequestException, ValueError, KeyError, TypeError, OSError):
+            continue
+    if best is None:
+        raise ValueError(f"No validated Cboe CSV for {symbol}")
+    _, text, url, rows = best
+    records = [{"observation_date": r.observation_date.strftime("%Y-%m-%d"),
+                "close": float(r.close)} for r in rows.itertuples(index=False)]
+    return text, url, records
 
 
 def parse_ovx_closes(text, now=None):
@@ -97,7 +139,7 @@ def supplement_closes(records, symbol, now, get, *, bounds=(0, math.inf)):
                     url = quote_url
         except (requests.RequestException, ValueError, KeyError, TypeError, OverflowError) as exc:
             print(f"Cboe {symbol} closing quote unavailable: {type(exc).__name__}")
-    if symbol in ("DSPX", "VIXEQ", "SKEW") and max(additions, default=last) < completed_date(now):
+    if symbol in ("DSPX", "VIXEQ", "SKEW", "VIX", "VXN", "VIX3M", "VIX9D", "VVIX", "OVX", "COR3M", "COR1M") and max(additions, default=last) < completed_date(now):
         from macro_platform.market_history import completed_daily_closes
         for host in ("query1.finance.yahoo.com", "query2.finance.yahoo.com"):
             mirror = f"https://{host}/v8/finance/chart/%5E{symbol}?range=1mo&interval=1d"

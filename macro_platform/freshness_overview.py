@@ -67,7 +67,7 @@ def figure_rows(figures, now=None):
             if health.get("future_names"):
                 status = "日期异常"
             rows.append({"图表": number, "指标": trace.name, "实际观测日": last.strftime("%Y-%m-%d"),
-                         "频率": {"monthly": "月频", "weekly": "周频", "daily": "日频"}[cadence], "状态": status})
+                         "频率": health.get("cadence_by_name", {}).get(trace.name, {"monthly": "月频", "weekly": "周频", "daily": "日频"}[cadence]), "状态": status})
     return rows
 
 
@@ -205,7 +205,7 @@ def _check_all_sources():
 def _current_audit(*, opened=False):
     global _audit_future, _audit_started
     with _audit_lock:
-        if _audit_future is None or (_audit_future.done() and (opened or time.monotonic() - _audit_started >= 21600)):
+        if _audit_future is None or (_audit_future.done() and (opened or time.monotonic() - _audit_started >= 7200)):
             _audit_future = _audit_pool.submit(_check_all_sources)
             _audit_started = time.monotonic()
         return _audit_future

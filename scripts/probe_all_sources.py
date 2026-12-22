@@ -62,16 +62,13 @@ def reset_probe_cache():
 
 @shared_fetch
 def get(url, **kwargs):
-    response = requests.get(
-        url,
-        headers={
+    default_headers = {
             "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "en-US,en;q=0.9",
-        },
-        timeout=(12, 25),
-        **kwargs,
-    )
+        }
+    headers = {**default_headers, **kwargs.pop("headers", {})}
+    response = requests.get(url, headers=headers, timeout=kwargs.pop("timeout", (12, 25)), **kwargs)
     response.raise_for_status()
     return response
 
@@ -134,6 +131,26 @@ def fred(symbol):
         if not checks:
             raise RuntimeError("Cboe and Yahoo did not return a completed VIX close")
         return max(checks, key=lambda item: item[0])
+    if symbol == "OVXCLS":
+        return cboe("OVX")
+    if symbol in ("DCOILBRENTEU", "DCOILWTICO"):
+        from macro_platform.eia_spot import URLS, fetch_history
+        from types import SimpleNamespace
+        checks = []
+        try:
+            data = fetch_history(SimpleNamespace(get=get), symbol)
+            checks.append((latest(data, "date", "value"), URLS[symbol]))
+        except (requests.RequestException, ValueError, KeyError, TypeError, OSError):
+            pass
+        url = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+        try:
+            data = pd.read_csv(io.StringIO(get(url, params={"id": symbol}).text))
+            checks.append((latest(data, data.columns[0], symbol), url+"?id="+symbol))
+        except (requests.RequestException, ValueError, KeyError, TypeError, OSError):
+            pass
+        if not any(day for day, _ in checks):
+            raise ValueError("EIA and FRED spot price histories unavailable")
+        return max((row for row in checks if row[0]), key=lambda row: row[0])
     if symbol in CBOE_FILES:
         name = CBOE_FILES[symbol].removesuffix("_History.csv")
         return cboe(name)
@@ -334,24 +351,11 @@ def yahoo(symbol):
     raise RuntimeError("Yahoo Finance history unavailable: " + "; ".join(errors))
 
 def cboe(symbol):
-    from macro_platform.cboe_history import supplement_closes
-
-    url = f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{symbol}_History.csv"
-    frame = pd.read_csv(io.StringIO(get(url).text))
-    value = "CLOSE" if "CLOSE" in frame else symbol
+    from macro_platform.cboe_history import fetch_history_csv, supplement_closes
     now = datetime.now(timezone.utc)
-    rows = pd.DataFrame({"date": pd.to_datetime(frame["DATE"], errors="coerce"),
-                         "value": pd.to_numeric(frame[value], errors="coerce")}).dropna()
-    rows = rows.loc[rows.date.le(pd.Timestamp(completed_date(now)))
-                    & rows.value.abs().lt(float("inf"))]
-    rows = rows.sort_values("date").drop_duplicates("date", keep="last")
-    if rows.empty:
-        raise ValueError(f"No completed Cboe closes for {symbol}")
-    records = [{"observation_date": row.date.strftime("%Y-%m-%d"), "close": float(row.value)}
-               for row in rows.itertuples(index=False)]
+    _, url, records = fetch_history_csv(symbol, get, now)
     bounds = (-100, 100) if symbol.startswith("COR") else (0, float("inf"))
-    records, supplement = supplement_closes(records, symbol, now, lambda url, **_kwargs: get(url),
-                                            bounds=bounds)
+    records, supplement = supplement_closes(records, symbol, now, get, bounds=bounds)
     return records[-1]["observation_date"], supplement or url
 
 
@@ -565,7 +569,7 @@ def jobs():
     cot_positions = us_index_cot.load_positions()
     for symbol in us_index_cot.CONTRACTS:
         records = cot_positions.get(symbol, [])
-        output.append((f"CFTC_{symbol}_LEV_SHORT", [MACRO_DISPLAY_NUMBER["us_index_cot"]], "weekly",
+        output.append((f"CFTC_{symbol}_LEV_SHORT", [MACRO_DISPLAY_NUMBER["us_index_cot"]], "semiweekly",
                        records[-1]["observation_date"] if records else None,
                        lambda symbol=symbol: (us_index_cot.fetch_positions(symbol)[-1]["observation_date"],
                                               us_index_cot.API_URL)))
@@ -599,29 +603,33 @@ def jobs():
     add("VVIX_TERM", [10], "daily", snapshot("vvix_daily.json", "observation_date", "close"), lambda: cboe("VVIX"))
     add("VIX9D", [10], "daily", snapshot("vix9d_daily.json", "observation_date", "close"), lambda: cboe("VIX9D"))
     add("DSPX", [10], "daily", snapshot("dspx_daily.json", "observation_date", "close"), lambda: cboe("DSPX"))
-    def spx_pc():
-        from scripts.update_spx_put_call_snapshot import fetch_daily
-        from macro_platform.spx_options import SOURCE_TEMPLATE, completed_report_date
+    from scripts.update_spx_put_call_snapshot import fetch_daily
+    from macro_platform.spx_options import SOURCE_TEMPLATE, completed_report_date
+    from macro_platform.option_sentiment import FIELDS
+
+    @shared_fetch
+    def options_day(day):
+        # Same verified transport and OCC reconciliation as the writer.
+        return fetch_daily(day)
+
+    def pc_latest(field):
         end = pd.Timestamp(completed_report_date())
         for day in pd.bdate_range(end-pd.Timedelta(days=10), end)[::-1]:
-            row = fetch_daily(day.strftime("%Y-%m-%d"))
-            if row is not None:
-                return row["observation_date"], SOURCE_TEMPLATE.format(row["observation_date"])
-        raise ValueError("No completed SPX put/call volume report")
+            try:
+                row = options_day(day.strftime("%Y-%m-%d"))
+            except (requests.RequestException, ValueError, KeyError, TypeError, OverflowError):
+                continue
+            if row and row.get(field) is not None:
+                return row["observation_date"], row.get("source_url") or SOURCE_TEMPLATE.format(row["observation_date"])
+        raise ValueError("No completed P/C field " + field)
+
+    def spx_pc():
+        return pc_latest("ratio")
+
     add("SPX_PCR", [10], "daily", snapshot("spx_put_call_daily.json", "observation_date", "ratio"), spx_pc)
     sentiment_chart = MACRO_DISPLAY_NUMBER["option_sentiment"]
-    from macro_platform.option_sentiment import FIELDS, parse_categories
-    from macro_platform.spx_options import SOURCE_TEMPLATE, completed_report_date
     def category_pc(field):
-        end = pd.Timestamp(completed_report_date())
-        for day in pd.bdate_range(end-pd.Timedelta(days=10), end)[::-1]:
-            url = SOURCE_TEMPLATE.format(day.strftime("%Y-%m-%d"))
-            try:
-                parse_categories(get(url).json())
-                return day.strftime("%Y-%m-%d"), url
-            except (requests.RequestException, ValueError, KeyError, TypeError):
-                continue
-        raise ValueError("No completed category P/C report for " + field)
+        return pc_latest(field)
     for field in FIELDS:
         output.append((field, [sentiment_chart], "daily",
                        snapshot("spx_put_call_daily.json", "observation_date", field),
@@ -852,6 +860,10 @@ def check(job):
         )
     except Exception as error:
         row.update({"source_latest": None, "status": "unverified", "error": type(error).__name__ + ": " + str(error)[:220]})
+    if key in ("DCOILBRENTEU", "DCOILWTICO"):
+        row["live_probe_note"] = "EIA现货基准：日度观察、批次发布（通常每周）；不可用行情新闻或期货填补。"
+    if key.startswith("CFTC_") and key.endswith("_LEV_SHORT"):
+        row["live_probe_note"] = "CFTC新日程每周两次：周三发布周一、周五发布周三统计；节假日顺延。"
     if row.get("source_latest") is None and row.get("status") != "unverified":
         row["status"] = "unverified"
     return row
@@ -864,7 +876,7 @@ def mark_pending_market_reports(rows):
                      if r["id"] in {"SPX", "RSP", "^NDX"} and r.get("source_latest")
                      and r.get("verification_method") == "live"), default=None)
     daily = {"SPX", "RSP", "^NDX", "SP500", "VIXCLS", "VXVCLS", "VXNCLS",
-             "VVIX_TERM", "VIX9D", "DSPX", "SKEW", "VIXEQ", "COR3M", "MOVE", "SPX_PCR"}
+             "VVIX_TERM", "VIX9D", "DSPX", "SKEW", "VIXEQ", "COR3M", "MOVE", "SPX_PCR", "INDEX_PCR", "EQUITY_PCR", "ETP_PCR", "TOTAL_PCR", "SPX_GEX", "OVXCLS"}
     for row in rows:
         if (reference and row["id"] in daily and row["status"] == "at_source_latest"
                 and row["source_latest"] < reference):
@@ -884,12 +896,12 @@ def main():
     rows = json.loads(Path(args.retry_from).read_text())["sources"] if args.retry_from else []
     config = jobs()
     current = {key: (charts, cadence) for key, charts, cadence, *_ in config}
-    rows = [dict(row, charts=current[row["id"]][0]) for row in rows if row["id"] in current]
+    rows = [dict(row, charts=current[row["id"]][0], cadence=current[row["id"]][1]) for row in rows if row["id"] in current]
     retry = {row["id"] for row in rows if row["status"] in ("unverified", "source_behind_repository", "pipeline_lag", "live_only", "awaiting_publication")}
     retry.update(job[0] for job in config if job[0] not in {row["id"] for row in rows})
     # Daily observations can advance while recovery runs across a market close.
     # Never carry a previous daily success into the final verification pass.
-    retry.update(key for key, (_, cadence) in current.items() if cadence == "daily")
+    retry.update(key for key, (_, cadence) in current.items() if cadence in ("daily", "semiweekly"))
     rows = [row for row in rows if row["id"] not in retry]
     with ThreadPoolExecutor(max_workers=3) as pool:
         tasks = [pool.submit(check, job) for job in config if not args.retry_from or job[0] in retry]

@@ -27,6 +27,7 @@ PRIMARY_PUBLISHER_FEEDS = {
     "EFFR": "New York Fed", "SOFR": "New York Fed",
     "RRPONTSYAWARD": "New York Fed", "RRPONTSYD": "New York Fed",
     "VIXCLS": "Cboe", "VXNCLS": "Cboe", "VXVCLS": "Cboe", "GVZCLS": "Cboe",
+    "OVXCLS": "Cboe", "DCOILBRENTEU": "EIA", "DCOILWTICO": "EIA",
 }
 
 TGA_SNAPSHOT_PATH = Path(__file__).resolve().parent / 'data_snapshots' / 'treasury_tga_daily.json'
@@ -118,37 +119,43 @@ def _normalize_fred_frame(frame, series_id):
 
 def _fetch_fred_graph(series_id, *, timeout=(2.5, 5.0)):
     """Read the configured original channel, with FRED as same-series transport."""
+    original = None
     if series_id in PRIMARY_PUBLISHER_FEEDS:
         try:
             original = _fetch_original_publisher(series_id)
             if not original.empty:
-                return original
+                from macro_platform.market_history import latest_us_session
+                if (series_id not in ("VIXCLS","VXNCLS","VXVCLS","OVXCLS","DCOILBRENTEU","DCOILWTICO")
+                        or original.observation_date.max() >= latest_us_session()):
+                    return original
         except (requests.RequestException, OSError, RuntimeError, ValueError, KeyError, TypeError):
             pass
-    response = http_get(
-        FRED_GRAPH_URL,
-        params={"id": series_id},
-        headers={"User-Agent": "MacroDashboard/1.0"},
-        timeout=timeout,
-    )
-    response.raise_for_status()
-    frame = pd.read_csv(StringIO(response.text))
-    if series_id not in frame.columns:
-        raise ValueError(f"FRED graph response has no {series_id} series")
-    frame = _normalize_fred_frame(frame, series_id)
-    if frame.empty:
-        raise RuntimeError(f"FRED graph {series_id} 没有返回有效数据。")
-    frame.attrs.update({"source": "FRED graph CSV", "is_stale": False, "is_fallback": False})
-    return frame
+    try:
+        response = http_get(
+            FRED_GRAPH_URL,
+            params={"id": series_id},
+            headers={"User-Agent": "MacroDashboard/1.0"},
+            timeout=timeout,
+        )
+        response.raise_for_status()
+        frame = pd.read_csv(StringIO(response.text))
+        if series_id not in frame.columns:
+            raise ValueError(f"FRED graph response has no {series_id} series")
+        frame = _normalize_fred_frame(frame, series_id)
+        if frame.empty:
+            raise RuntimeError(f"FRED graph {series_id} 没有返回有效数据。")
+        frame.attrs.update({"source": "FRED graph CSV", "is_stale": False, "is_fallback": False})
+        if original is not None and not original.empty and original.observation_date.max() >= frame.observation_date.max():
+            return original
+        return frame
+    except (requests.RequestException, ValueError, RuntimeError, KeyError, TypeError, OSError):
+        if original is not None and not original.empty:
+            return original
+        raise
 
 
 def _fetch_cboe_ovx(_series_id):
-    response = http_get(OVX_HISTORY_URL, headers={"User-Agent": "MacroDashboard/1.0"},
-                        timeout=(3, 8))
-    response.raise_for_status()
-    frame = parse_ovx_closes(response.text)
-    frame.attrs.update({"source": "Cboe OVX daily closes", "is_stale": False, "is_fallback": False})
-    return frame
+    return _fetch_original_publisher("OVXCLS")
 
 
 def _fetch_original_publisher(series_id):
@@ -277,7 +284,8 @@ def _fred_series(series_id):
         frame = max(candidates, key=lambda candidate: (
             candidate["observation_date"].max(), fetched_at(candidate))).copy()
         age = time.time() - fetched_at(frame)
-        if age < 0 or age >= 3600:
+        refresh_age = 300 if series_id in ("VIXCLS","VXNCLS","VXVCLS","OVXCLS","SP500","DGS10","DCOILBRENTEU","DCOILWTICO") else 3600
+        if age < 0 or age >= refresh_age:
             _FRED_REFRESH.submit(series_id, lambda: _refresh_fred_series(series_id))
         return frame
     # A missing source must not block cold start, nor become an hour-long empty cache.
@@ -293,8 +301,6 @@ def _refresh_fred_series(series_id):
 
     errors = []
     fetchers = (_fetch_fred_graph, _fetch_fred_api)
-    if series_id == "OVXCLS":
-        fetchers = (_fetch_cboe_ovx, *fetchers)
     for fetcher in fetchers:
         try:
             frame = fetcher(series_id)

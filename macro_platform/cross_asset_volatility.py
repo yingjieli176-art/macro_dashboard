@@ -185,7 +185,7 @@ def build_figure(date_range="5Y", *, ovx=None, move=None, usdjpy_reference=None,
             x=realized["observation_date"], y=realized["rv20"],
             name=label, yaxis=axis, mode="lines", connectgaps=False,
             line={"color":color, "width":2.5},
-            meta={"observation_cadence":"daily"},
+            meta={"observation_cadence":"daily", **({"publication_schedule": "eia_weekly_spot"} if not yield_bp else {})},
             hovertemplate="%{x|%Y-%m-%d}<br>"+label+": %{y:.2f} "+unit+
                           "<extra></extra>"))
     fig.update_layout(

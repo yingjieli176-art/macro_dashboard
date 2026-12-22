@@ -28,3 +28,11 @@ Daily Treasury nominal/real constant-maturity yields and Cboe VIX/VIX3M/GVZ clos
 The dashboard uses one primary publisher or data channel per series. Its release schedule defines the expected observation date. The chart view, scheduled collectors and source check prefer the same primary path when the publisher exposes an original feed. A same-definition mirror or a previously verified snapshot can keep a chart accessible during an outage. Separately defined references retain their own source labels.
 
 The source check records the actual endpoint that returned the observation. Schedules and fallback copies never advance the observation date. Multiple hostnames of one provider are alternate transports. A newer date from a differently defined instrument does not replace the original series.
+
+### 2026-12-22：图 4、5、6、7、9 时效修正
+
+- Cboe 收盘 CSV 从两个官方 CDN 比较已完成观测日，必要时补取经相同指数标识及交叠收盘验证的日线；审计与采集共用同一通道。不同风险指数不可相互替代。
+- 期权成交量报告按日期获取；各分类独立核对成交量与 P/C，SPX+SPXW 仍须在 SPXO 扩展后与 OCC 清算量核对，不以全指数、持仓量或期权链代替。未获数据保留缺失。审计不把只有分类数据的报告认作 SPX P/C 已更新。
+- Brent/WTI 仍使用 EIA 原始现货基准（FRED 同序列备援）。它们是日度观察、通常按周批次发布；不把每日快照新闻、期货或非同口径数据拼接。
+- CFTC ES/NQ 杠杆基金空头按官方 2026 年末新日程每周两次公布；页面增量检查，不再因旧仓位不足一周而跳过。保留统计日和发布日区别。
+- 关键风险采集不再依赖不相关的其他采集成功/完成；全源审计等待相关采集完成。同一指标的实际观测日、源站核对时间、状态分别显示。

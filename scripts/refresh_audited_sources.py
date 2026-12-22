@@ -57,6 +57,14 @@ def recovery_plan(report):
     # its validated collector. Live-only feeds without a writer are excluded.
     retry = {row["id"] for row in report["sources"]
              if row["status"] in ("pipeline_lag", "unverified", "live_only")}
+    # Fresh close may be delayed at one transport, or the dated report may
+    # arrive during the run. Retry only the risk-chart families in this case.
+    risk_ids = set().union(*(FAMILIES[name] for name in (
+        "update_move_index.py", "update_dealer_gamma.py", "update_correlation_snapshot.py",
+        "update_vixeq_snapshot.py", "update_tail_risk_snapshot.py", "update_spx_put_call_snapshot.py",
+        "update_us_index_cot.py", "update_eurusd_1m_atm.py"))) | {"VIXCLS","VXNCLS","VXVCLS","OVXCLS","SP500","DGS10"}
+    retry.update(row["id"] for row in report["sources"] if row["id"] in risk_ids
+                 and row["status"] in ("awaiting_publication", "source_behind_repository"))
     jobs = [(script, sorted(retry.intersection(sources))) for script, sources in FAMILIES.items()
             if retry.intersection(sources)]
     covered = set().union(*(FAMILIES.values()))

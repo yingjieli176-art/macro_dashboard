@@ -7,6 +7,11 @@ on:
     branches: [main]
     paths:
       - .github/workflows/dashboard-refresh.yml
+      - macro_platform/cboe_history.py
+      - macro_platform/eia_spot.py
+      - macro_platform/us_index_cot.py
+      - scripts/update_spx_put_call_snapshot.py
+      - scripts/probe_all_sources.py
 
 permissions:
   contents: write
@@ -110,20 +115,12 @@ jobs:
     if: ${{ !cancelled() }}
     uses: ./.github/workflows/update-nikkei225-snapshot.yml
   update-tail-risk-snapshot:
-    needs: [update-nikkei225-snapshot]
-    if: ${{ !cancelled() }}
     uses: ./.github/workflows/update-tail-risk-snapshot.yml
   update-spx-put-call:
-    needs: [update-tail-risk-snapshot]
-    if: ${{ !cancelled() }}
     uses: ./.github/workflows/update-spx-put-call.yml
   update-dealer-gamma:
-    needs: [update-spx-put-call]
-    if: ${{ !cancelled() }}
     uses: ./.github/workflows/update-dealer-gamma.yml
   update-move-index:
-    needs: [update-dealer-gamma]
-    if: ${{ !cancelled() }}
     uses: ./.github/workflows/update-move-index.yml
   update-ai-cds:
     uses: ./.github/workflows/update-ai-cds.yml
@@ -132,8 +129,6 @@ jobs:
     if: ${{ !cancelled() }}
     uses: ./.github/workflows/update-crypto-closes.yml
   update-cftc-yen:
-    needs: [update-crypto-closes]
-    if: ${{ !cancelled() }}
     uses: ./.github/workflows/update-cftc-yen.yml
   update-srf-usage:
     needs: [update-cftc-yen]
@@ -152,7 +147,7 @@ jobs:
     if: ${{ !cancelled() }}
     uses: ./.github/workflows/update_eurusd_1m_atm.yml
   all-source-freshness:
-    needs: [update-equity-risk, update-hstech-snapshot, update-topix-snapshot, update-usdhkd-snapshot, update-move-index, update_eurusd_1m_atm]
+    needs: [update-equity-risk, update-hstech-snapshot, update-topix-snapshot, update-usdhkd-snapshot, update-move-index, update_eurusd_1m_atm, update-tail-risk-snapshot, update-spx-put-call, update-dealer-gamma, update-cftc-yen, update-nikkei225-snapshot, update-crypto-closes]
     if: ${{ !cancelled() }}
     uses: ./.github/workflows/all-source-freshness.yml
     secrets:

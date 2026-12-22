@@ -732,7 +732,19 @@ def option_observation_health(option, *, chart_key="", now=None):
                     due = issue+pd.offsets.MonthBegin(1)+pd.Timedelta(days=14)
             except (KeyError, TypeError, ValueError):
                 pass
+        schedule = series.get("publication_schedule")
         cadence = "月频" if monthly else "周频" if weekly else "日频"
+        if schedule == "eia_weekly_spot":
+            # Daily benchmark observations are released in weekly batches.
+            # This is a conservative window, not a live release-date check.
+            due = latest.normalize() + pd.Timedelta(days=9)
+            cadence = "日度观察/周度发布"
+        elif schedule == "cftc_twice_weekly":
+            # Monday observation -> Friday next report, Wednesday -> next
+            # Wednesday report, with one calendar day for HK time difference;
+            # holidays remain subject to the official live release calendar.
+            due = latest.normalize() + pd.Timedelta(days={0: 5, 2: 8}.get(latest.weekday(), 8))
+            cadence = "每周两次"
         due_by_name[name] = due.strftime("%Y-%m-%d")
         cadence_by_name[name] = cadence
         if monthly:

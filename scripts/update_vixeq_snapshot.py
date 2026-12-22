@@ -11,7 +11,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from macro_platform.cboe_history import supplement_closes
+from macro_platform.cboe_history import supplement_closes, fetch_history_csv
 from macro_platform.tail_risk import completed_date
 
 SNAPSHOT = ROOT / "data_snapshots" / "vixeq_daily.json"
@@ -20,13 +20,8 @@ SOURCE_URL = "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIXEQ_Hist
 
 def main() -> None:
     now = datetime.now(timezone.utc)
-    response = requests.get(
-        SOURCE_URL,
-        headers={"User-Agent": "MacroDashboard/1.0"},
-        timeout=30,
-    )
-    response.raise_for_status()
-    frame = pd.read_csv(io.StringIO(response.text))
+    text, url, _ = fetch_history_csv("VIXEQ", requests.get, now)
+    frame = pd.read_csv(io.StringIO(text))
     columns = {str(col).strip().upper(): col for col in frame.columns}
     value_key = "VIXEQ" if "VIXEQ" in columns else ("CLOSE" if "CLOSE" in columns else None)
     if "DATE" not in columns or value_key is None:
@@ -72,7 +67,7 @@ def main() -> None:
         "symbol": "VIXEQ",
         "name": "Cboe S&P 500 Constituent Volatility Index",
         "source": "Cboe Global Indices",
-        "source_url": SOURCE_URL,
+        "source_url": url,
         "updated_at": now.isoformat(),
         "record_count": len(records),
         "coverage_start": records[0]["observation_date"],

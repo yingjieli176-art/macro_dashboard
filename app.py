@@ -166,7 +166,7 @@ from macro_platform import parameter_guide as _parameter_guide
 if not getattr(_parameter_guide, "EXPLICIT_TREASURY_YIELD_LABELS", False):
     _parameter_guide = importlib.reload(_parameter_guide)
 from macro_platform.parameter_guide import readable_display_text
-CHART_BUILD = "V1.7.20_pc_only"
+CHART_BUILD = "V1.7.21_risk_source_dates"
 PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "editable": False, "displaylogo": False, "responsive": True}
 WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"
@@ -2679,6 +2679,18 @@ def _show_fx_1m_coverage(fig, names):
         st.caption("MINKABU 1 个月波动率为市场参考。圆点对应原始观测，超过 45 天的空档断线。")
 
 
+def _show_risk_observation_dates(fig):
+    """Report each non-null plotted curve's last observed date, not download time."""
+    dates = []
+    for trace in fig.data:
+        valid = [pd.Timestamp(day) for day, value in zip(trace.x, trace.y)
+                 if pd.notna(day) and pd.notna(value)]
+        if valid:
+            dates.append(f"{trace.name}：{max(valid):%Y-%m-%d}")
+    if dates:
+        st.caption("实际观测日 · " + " · ".join(dates))
+
+
 @st.fragment(key="cross_asset_vol_viewport")
 def render_cross_asset_vol(prebuilt_fig=None):
     st.markdown(
@@ -2693,16 +2705,19 @@ def render_cross_asset_vol(prebuilt_fig=None):
         "Cross-asset volatility", lambda: _cached_macro_figure(
             "cross_asset_vol", _macro_snapshot_revision(), CHART_BUILD))
     _render_adaptive_macro_figure(fig, "cross_asset_vol", standard=True)
+    _show_risk_observation_dates(fig)
     _show_fx_1m_coverage(fig, (_cross_asset_vol.EURUSD_REFERENCE_NAME, _cross_asset_vol.USDJPY_REFERENCE_NAME))
     st.caption("20D历史/实现波动率：美国10年期国债收益率直接使用DGS10的每日收益率变化（bp），"
                "Brent/WTI按日对数价格收益率计算；均使用20个有效交易日变化，"
-               "样本标准差×√252年化。DGS10不是债券价格或债券投资回报率；油价采用FRED现货基准价格，并非期货连续合约。")
+               "样本标准差×√252年化。DGS10不是债券价格或债券投资回报率；油价采用EIA原始/FRED同口径现货基准，日度观察但通常按周发布；不使用期货价格补齐。")
     add_sources([
         ("Cboe · OVX 官方日收盘", _cross_asset_vol.OVX_HISTORY_URL),
         ("FRED · OVXCLS 备用源", _cross_asset_vol.FRED_URL),
         ("ICE BofA MOVE · Yahoo ^MOVE", _cross_asset_vol.MOVE_URL),
         ("FRED · 美国10年国债收益率 (DGS10)", _cross_asset_vol.TEN_YEAR_YIELD_URL),
+        ("EIA · Brent Europe现货基准", "https://www.eia.gov/dnav/pet/hist/RBRTED.htm"),
         ("FRED · Brent Europe现货油价 (DCOILBRENTEU)", _cross_asset_vol.BRENT_URL),
+        ("EIA · WTI Cushing现货基准", "https://www.eia.gov/dnav/pet/hist/RWTCd.htm"),
         ("FRED · WTI Cushing现货油价 (DCOILWTICO)", _cross_asset_vol.WTI_URL),
         ("MINKABU PRESS · EUR/USD 与 USD/JPY 1M 市场参考", _cross_asset_vol.MINKABU_NEWS_URL),
     ], "cross_asset_vol")
@@ -2860,17 +2875,18 @@ def _build_us_index_cot(positions=None):
 def _render_us_index_cot():
     number = MACRO_DISPLAY_NUMBER["us_index_cot"]
     st.markdown(f'<div class="section-title">{number}. 美股股指期货 · 杠杆基金空头仓位</div>', unsafe_allow_html=True)
-    st.markdown('<div class="section-description">CFTC 周度 · 仅期货 · 空头合约张数</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-description">CFTC 每周两次发布 · 仅期货 · 空头合约张数</div>', unsafe_allow_html=True)
     positions = _us_index_cot.load_current_positions()
     figure = _build_us_index_cot(positions)
     _render_adaptive_macro_figure(figure, "us_index_cot", standard=True)
-    st.caption("日期为 CFTC 持仓统计日，按周发布。")
+    st.caption("日期为 CFTC 持仓统计日，而非报告发布日期。现行安排：美东周三公布周一、周五公布周三统计；节假日可能顺延。")
     for symbol, rows in positions.items():
         if rows:
             latest = rows[-1]
             change = f'，较上期 {latest["short"] - rows[-2]["short"]:+,} 张' if len(rows) > 1 else ""
             st.caption(f'{symbol}：{latest["short"]:,} 张（{latest["observation_date"]}）{change}')
-    add_sources([("CFTC · 金融期货持仓报告", _us_index_cot.REPORT_URL)], "us_index_cot")
+    add_sources([("CFTC · 金融期货持仓报告", _us_index_cot.REPORT_URL),
+                 ("CFTC · 官方发布日历", "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm")], "us_index_cot")
     st.markdown('<div class="chart-divider"></div>', unsafe_allow_html=True)
 
 
@@ -2968,6 +2984,7 @@ def _render_option_sentiment():
     window = {"Daily": 1, "5D": 5, "20D": 20, "63D": 63}[label]
     figure = _safe_macro_build("Option sentiment", lambda: _build_option_sentiment(window))
     _render_adaptive_macro_figure(figure, "option_sentiment_" + label, standard=True)
+    _show_risk_observation_dates(figure)
     st.caption("P/C为Cboe成交量口径，非OCC全市场；SPX只含SPX+SPXW。均线为日P/C的简单平均，"
                "背离按同日均线相除。Z差为日Index和Equity各自相对此前252个交易日的标准分之差，不随均线周期改变。"
                "成交量不能识别净多空、开平仓或机构身份；未取得数据保留缺失。")
@@ -2986,6 +3003,7 @@ def render_macro_chart_10(prebuilt_fig=None):
         "Chart 10", lambda: _cached_macro_figure(10, _macro_snapshot_revision(), CHART_BUILD),
     )
     _render_adaptive_macro_figure(base_fig, "vix_term_structure")
+    _show_risk_observation_dates(base_fig)
     st.caption("GEX为SqueezeMetrics发布的SPX做市商伽马模型估计，按原始美元值÷10亿显示。"
                "来源口径对应SPX每变动1点的对冲敞口变化；日期为交易日，日度自动更新。")
     add_sources([
