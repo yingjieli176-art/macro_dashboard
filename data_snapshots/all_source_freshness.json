@@ -102,12 +102,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-21T23:22:21.960791+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://finance.yahoo.com/quote/1288.HK/history/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BANK_AH_CCB",
@@ -115,12 +115,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-21T23:22:22.848994+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://finance.yahoo.com/quote/0939.HK/history/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BANK_AH_ICBC",
@@ -128,12 +128,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-21T23:22:22.494965+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://finance.yahoo.com/quote/1398.HK/history/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BTC-USD",
@@ -536,12 +536,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-21T23:21:37.585405+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/HKD%3DX",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "HSTECH",
@@ -577,12 +577,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-21",
+      "repository_latest": "2026-12-22",
       "checked_at": "2026-12-21T23:21:34.851903+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-21",
       "source_url": "https://www.federalreserve.gov/datadownload/Choose.aspx?rel=PRATES",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JPY=X",
@@ -591,12 +591,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-21T23:21:37.853388+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/JPY%3DX",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_DEPOSIT",
@@ -1323,12 +1323,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-21T23:22:08.961789+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_2y",
@@ -1336,12 +1336,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-21T23:22:08.458104+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_30y",
@@ -1349,12 +1349,12 @@
         14
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-18",
+      "repository_latest": "2026-12-21",
       "checked_at": "2026-12-21T23:22:08.962297+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-18",
       "source_url": "https://www.mof.go.jp/jgbs/reference/interest_rate/jgbcm.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "lme_3m_usd_t",
@@ -1480,5 +1480,5 @@
   "elapsed_seconds": 71.645,
   "shared_http_requests": 58,
   "shared_http_reuses": 29,
-  "repository_reconciled_at": "2026-12-22T00:39:13.528678+00:00"
+  "repository_reconciled_at": "2026-12-22T00:42:10.180873+00:00"
 }
