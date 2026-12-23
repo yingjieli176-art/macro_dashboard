@@ -9,12 +9,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-22",
+      "repository_latest": "2026-12-23",
       "checked_at": "2026-12-23T02:47:48.706426+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-22",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "000852",
@@ -22,12 +22,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-22",
+      "repository_latest": "2026-12-23",
       "checked_at": "2026-12-23T02:47:50.373463+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-22",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0388.HK",
@@ -63,12 +63,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-22",
+      "repository_latest": "2026-12-23",
       "checked_at": "2026-12-23T02:47:50.375035+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-22",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BAMLC0A0CM",
@@ -980,12 +980,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-22",
+      "repository_latest": "2026-12-23",
       "checked_at": "2026-12-23T02:47:58.744869+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-22",
       "source_url": "https://finance.yahoo.co.jp/quote/998405.T/history",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "TOTAL_PCR",
@@ -1242,12 +1242,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-22",
+      "repository_latest": "2026-12-23",
       "checked_at": "2026-12-23T02:47:45.521542+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-22",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261222/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "comex_stock_t",
@@ -1268,12 +1268,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-22",
+      "repository_latest": "2026-12-23",
       "checked_at": "2026-12-23T02:47:45.515934+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-22",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261222/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_1m",
@@ -1281,12 +1281,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-22",
+      "repository_latest": "2026-12-23",
       "checked_at": "2026-12-23T02:47:42.551157+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-22",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_3m",
@@ -1294,12 +1294,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-22",
+      "repository_latest": "2026-12-23",
       "checked_at": "2026-12-23T02:47:45.511680+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-22",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_overnight",
@@ -1307,12 +1307,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-22",
+      "repository_latest": "2026-12-23",
       "checked_at": "2026-12-23T02:47:42.071174+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-22",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_10y",
@@ -1478,5 +1478,5 @@
   "elapsed_seconds": 69.645,
   "shared_http_requests": 45,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-23T11:35:41.798149+00:00"
+  "repository_reconciled_at": "2026-12-23T11:38:55.699876+00:00"
 }
