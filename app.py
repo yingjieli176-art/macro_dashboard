@@ -166,7 +166,7 @@ from macro_platform import parameter_guide as _parameter_guide
 if not getattr(_parameter_guide, "EXPLICIT_TREASURY_YIELD_LABELS", False):
     _parameter_guide = importlib.reload(_parameter_guide)
 from macro_platform.parameter_guide import readable_display_text
-CHART_BUILD = "V1.7.23_risk_score_chart"
+CHART_BUILD = "V1.7.24_risk_score_two_hour_refresh"
 PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "editable": False, "displaylogo": False, "responsive": True}
 WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"
@@ -3620,7 +3620,8 @@ st.markdown(
 # Independent, unnumbered assessment above Chart 1. The module reads existing
 # actual-date snapshots, with nonblocking FRED OAS refreshes via the existing
 # loader. A rolling deployment or an unavailable provider must not break charts.
-@st.fragment(run_every=300, key="us_risk_score")
+# Use the dashboard-wide two-hour refresh clock; avoid a second timer.
+@st.fragment(key="us_risk_score")
 def render_us_risk_score():
     try:
         from macro_platform import risk_score as _risk_score

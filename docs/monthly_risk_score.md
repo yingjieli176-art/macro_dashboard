@@ -9,8 +9,10 @@ is shown initially when available. A missing score is a gap, not an
 interpolated value. The current score and one-month source statistics remain
 beneath the chart, with detailed data available in expanders. It reads the existing snapshot series and independently
 refreshes the two live FRED OAS series through the dashboard's cached,
-nonblocking loader. The fragment refreshes every five minutes; the existing
-GitHub source jobs continue to control upstream observation publication.
+nonblocking loader. The risk assessment follows the dashboard-wide two-hour
+refresh clock (and calculates on page load or manual full rerun), without a
+separate recurring timer. The existing GitHub source jobs continue to control
+upstream observation publication.
 
 ## Calculation
 
