@@ -1,8 +1,8 @@
 {
   "symbol": "^VIX",
-  "value": 17.27,
-  "observed_at": "2026-12-23T11:23:46+00:00",
-  "retrieved_at": "2026-12-23T11:38:53.486710+00:00",
+  "value": 15.87,
+  "observed_at": "2026-12-23T18:54:01+00:00",
+  "retrieved_at": "2026-12-23T19:09:14.368445+00:00",
   "source": "Yahoo Finance VIX index quote",
   "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX",
   "delayed": true
