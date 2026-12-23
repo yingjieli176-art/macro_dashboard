@@ -3,15 +3,11 @@
   "source": "Cboe Global Indices",
   "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv",
   "unit": "index points",
-  "updated_at": "2026-12-22T00:37:51.585066+00:00",
-  "coverage_start": "2021-12-22",
-  "coverage_end": "2026-12-21",
+  "updated_at": "2026-12-23T02:30:24.508067+00:00",
+  "coverage_start": "2021-12-23",
+  "coverage_end": "2026-12-22",
   "record_count": 1253,
   "records": [
-    {
-      "observation_date": "2021-12-22",
-      "close": 142.04
-    },
     {
       "observation_date": "2021-12-23",
       "close": 150.26
@@ -5019,7 +5015,10 @@
     {
       "observation_date": "2026-12-21",
       "close": 150.7
+    },
+    {
+      "observation_date": "2026-12-22",
+      "close": 152.34
     }
-  ],
-  "latest_source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESKEW?range=1mo&interval=1d"
+  ]
 }
