@@ -4901,6 +4901,10 @@
     {
       "observation_date": "2026-12-23",
       "close": 3899.59
+    },
+    {
+      "observation_date": "2026-12-24",
+      "close": 3925.33
     }
   ]
 }
