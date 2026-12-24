@@ -36,12 +36,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T00:44:22.167331+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/0388.HK",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0700.HK",
@@ -50,12 +50,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T00:44:21.995937+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/0700.HK",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "932000",
@@ -434,12 +434,12 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T00:45:00.951427+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://fx.minkabu.jp/news/387946",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "FORLTTREASNET42609",
@@ -1024,12 +1024,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T00:45:00.951646+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://fx.minkabu.jp/news/387946",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_ATM_SAXO",
@@ -1165,12 +1165,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T00:44:22.355284+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://finance.sina.com.cn/stock/hkstock/HSI/klc2_kl.js",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "^N225",
@@ -1285,12 +1285,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T00:44:47.557489+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_3m",
@@ -1298,12 +1298,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T00:44:49.766748+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_overnight",
@@ -1311,12 +1311,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T00:44:47.557313+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://www.hkab.org.hk/en/home",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "japan_10y",
@@ -1482,5 +1482,5 @@
   "elapsed_seconds": 70.284,
   "shared_http_requests": 58,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-24T08:57:56.358670+00:00"
+  "repository_reconciled_at": "2026-12-24T09:01:43.206606+00:00"
 }
