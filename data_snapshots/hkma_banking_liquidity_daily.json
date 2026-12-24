@@ -9,11 +9,11 @@
     "https://www.hkab.org.hk/en/home"
   ],
   "transport_fallback": "r.jina.ai relay when direct api.hkma.gov.hk access is unavailable from CI",
-  "updated_at": "2026-12-24T00:29:33.846709+00:00",
+  "updated_at": "2026-12-24T08:58:01.055999+00:00",
   "source_errors": [],
   "coverage_start": "2025-06-23",
-  "coverage_end": "2026-12-23",
-  "record_count": 376,
+  "coverage_end": "2026-12-24",
+  "record_count": 377,
   "fetch_strategy": "30-day incremental overlap over retained history; parallel independent endpoints; direct/relay fallback; HKAB current fixing",
   "records": [
     {
@@ -5693,13 +5693,29 @@
       "outstanding_efbn": 1367122,
       "ow_lb_bf_disc_win": 1175365,
       "aggr_balance_bf_disc_win": 54208,
-      "hibor_overnight": 4.28512,
+      "hibor_overnight": 4.1,
       "hibor_3m": 3.77536,
       "disc_win_base_rate": 4.5,
       "cu_weakside": 7.85,
       "cu_strongside": 7.75,
       "hibor_1m": 4.15232,
       "hibor_source": "https://www.hkab.org.hk/en/home"
+    },
+    {
+      "end_of_date": "2026-12-24",
+      "opening_balance": null,
+      "closing_balance": null,
+      "forecast_aggregate_bal_t1": null,
+      "outstanding_efbn": null,
+      "ow_lb_bf_disc_win": null,
+      "aggr_balance_bf_disc_win": null,
+      "hibor_overnight": 4.32905,
+      "hibor_3m": 3.75804,
+      "disc_win_base_rate": null,
+      "cu_weakside": null,
+      "cu_strongside": null,
+      "hibor_source": "https://www.hkab.org.hk/en/home",
+      "hibor_1m": 4.05625
     }
   ]
 }
