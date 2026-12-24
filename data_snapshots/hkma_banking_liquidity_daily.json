@@ -9,7 +9,7 @@
     "https://www.hkab.org.hk/en/home"
   ],
   "transport_fallback": "r.jina.ai relay when direct api.hkma.gov.hk access is unavailable from CI",
-  "updated_at": "2026-12-24T17:21:00.308225+00:00",
+  "updated_at": "2026-12-24T23:03:11.253621+00:00",
   "source_errors": [],
   "coverage_start": "2025-06-23",
   "coverage_end": "2026-12-24",
