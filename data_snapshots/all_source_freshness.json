@@ -603,12 +603,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-25",
+      "repository_latest": "2026-12-26",
       "checked_at": "2026-12-25T14:22:02.791074+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-25",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_LOAN",
@@ -616,12 +616,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-25",
+      "repository_latest": "2026-12-26",
       "checked_at": "2026-12-25T14:22:02.844160+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-25",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_REPO",
@@ -1477,5 +1477,5 @@
   "elapsed_seconds": 68.324,
   "shared_http_requests": 44,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-25T14:22:36.287061+00:00"
+  "repository_reconciled_at": "2026-12-25T19:56:35.209687+00:00"
 }
