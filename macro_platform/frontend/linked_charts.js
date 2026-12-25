@@ -322,7 +322,7 @@ export default function({data, parentElement, setTriggerValue}) {
       'legendselectall','legendinverseselect','restore','datazoom']) reusedChart.off(event);
   }
   element.dataset.period = data.period || '';
-  element.dataset.renderVersion = '3';
+  element.dataset.renderVersion = '4';
   element.setAttribute('aria-busy', 'true');
   let clockLine = shell.querySelector('.macro-chart-time');
   if (!clockLine) {
@@ -351,6 +351,7 @@ export default function({data, parentElement, setTriggerValue}) {
     series.lineStyle = {...series.lineStyle, type:'dashed', width:1.2};
     if (base.legend?.selected) base.legend.selected[series.name] = true;
   }
+  const isGamma = series => /^GEX\b/i.test(series.name);
   // Drop automatic Y=0 annotations from a stale backend payload, including
   // the former GEX and bar baselines. User-created guides are drawn separately.
   for (const series of base.series) {

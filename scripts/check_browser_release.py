@@ -740,7 +740,7 @@ def main():
             # Exercise the actual drawn chart 3, not merely the backend options.
             curve_scope = page.locator('[class*=st-key-normal_treasury_range_echarts_schema_]')
             curve = curve_scope.get_by_test_id('macroEChartsChart')
-            expect(curve).to_have_attribute('data-render-version', '3', timeout=30000)
+            expect(curve).to_have_attribute('data-render-version', '4', timeout=30000)
             expect(curve).to_have_attribute('aria-busy', 'false', timeout=30000)
             old_period = curve.get_attribute('data-period')
             curve_scope.get_by_role('button', name='5Y', exact=True).click()

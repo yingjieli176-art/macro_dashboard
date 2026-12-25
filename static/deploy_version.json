@@ -1,5 +1,5 @@
 {
-  "release": "V1.7.25_remove_automatic_zero_lines",
+  "release": "V1.7.26_remove_automatic_zero_lines",
   "repository": "yingjieli176-art/macro_dashboard",
   "branch": "main",
   "entrypoint": "app.py",
