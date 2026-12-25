@@ -268,6 +268,7 @@ def apply_time_axis(
         xaxis2=dict(
             visible=False,
             showgrid=False,
+            zeroline=False,
             showline=False,
             showticklabels=False,
             matches=None,
@@ -424,7 +425,7 @@ def apply_dashboard_chart_standard(fig: go.Figure) -> go.Figure:
         tickfont=dict(size=10, color="#64748b"),
         automargin=False,
         fixedrange=True,
-        zeroline=any(getattr(t, "type", "") == "bar" and (getattr(t, "yaxis", None) or "y") == "y" for t in fig.data),
+        zeroline=False,
         zerolinecolor="#94a3b8",
     )
     if primary.title is not None:

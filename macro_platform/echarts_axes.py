@@ -1,7 +1,7 @@
 """Plotly time-series adapter for Streamlit 1.64 native Apache ECharts.
 
 ECharts dataZoom(filterMode='filter') removes observations outside the viewport
-from axis extent calculations. yAxis.scale=True disables the zero baseline.
+from axis extent calculations. yAxis.scale=True permits an observation-based range.
 Together this gives native, fully client-side X/Y autoscaling even after an
 arbitrary zoom-box selection, without a Streamlit rerun.
 Bar axes include zero so column heights retain their magnitude meaning.
@@ -117,13 +117,16 @@ def _responsive_chart_layout(option, fig, axis_map):
     replace observations, or merge axes. The final default restores desktop
     geometry when a phone rotates or a browser window grows again.
     """
+    # Keep the time axis at the plot edge even when a Y axis crosses zero.
+    option["xAxis"].setdefault("axisLine", {}).update({"onZero": False})
+    for axis in option["yAxis"]:
+        axis.setdefault("axisLine", {}).update({"onZero": False})
     option = _price_reference_annotations(option, fig)
     # Financial observation thresholds follow their own series axis, not the left axis.
     thresholds = {"VIX/VIX3M (R1)": (1.0, "1.00"), "VIX9D/VIX (R1)": (1.0, "1.00"),
                   "VVIX (R3)": (110.0, "110"),
                   "VIX9D/VIX (R4)": (1.0, "1.00"),
-                  "Total P/C": (1.0, "1.00"),
-                  "P/C Z-score Spread (R2)": (0.0, "0")}
+                  "Total P/C": (1.0, "1.00")}
     for series in option["series"]:
         threshold = thresholds.get(series["name"])
         if threshold is None:
@@ -279,11 +282,7 @@ def _trace_geometry(series, trace):
                   itemStyle={"color": getattr(marker, "color", None) or "#8a61c4",
                              "opacity": 0.6 if opacity is None else opacity,
                              "borderColor": getattr(border, "color", None) or "transparent",
-                             "borderWidth": getattr(border, "width", None) or 0},
-                  markLine={"silent": True, "symbol": ["none", "none"],
-                            "label": {"show": False},
-                            "lineStyle": {"color": "#94a3b8", "width": 1, "type": "solid"},
-                            "data": [{"yAxis": 0}]})
+                             "borderWidth": getattr(border, "width", None) or 0})
 
 
 def _closed_session_gap(trace, day):

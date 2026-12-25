@@ -170,7 +170,7 @@ def build_japan_tic_figure(date_range, *, series):
     fig.update_layout(template="plotly_white", hovermode="x unified", barmode="group",
                       yaxis=dict(title="月末持仓 · 十亿美元", fixedrange=True),
                       yaxis2=dict(title="当月变动 · 十亿美元", overlaying="y", side="right",
-                                  showgrid=False, zeroline=True, fixedrange=True),
+                                  showgrid=False, zeroline=False, fixedrange=True),
                       meta={"missing_series": missing, "preserve_axis_titles": ["y", "y2"]})
     return apply_time_axis(fig, date_range)
 
@@ -228,13 +228,13 @@ def build_yen_carry_figure(date_range, *, us, japan, fx, positions=None, topix=N
         margin=dict(l=64, r=160, t=74, b=36),
         legend=dict(orientation="h", yanchor="bottom", y=1.09, font=dict(size=10)),
         xaxis=dict(domain=[0, 0.81]),
-        yaxis=dict(title=f"{SPREAD_NAME} · pp", fixedrange=True, tickformat=".2f", zeroline=True),
+        yaxis=dict(title=f"{SPREAD_NAME} · pp", fixedrange=True, tickformat=".2f", zeroline=False),
         yaxis2=dict(title="R1 · USD/JPY · 阳轴", overlaying="y", side="right", anchor="free",
                     position=0.83, showgrid=False, fixedrange=True, tickformat=".1f"),
         yaxis3=dict(title="R2 · % · 阳轴", overlaying="y", side="right", anchor="free",
-                    position=0.91, showgrid=False, fixedrange=True, tickformat=".1f", zeroline=True),
+                    position=0.91, showgrid=False, fixedrange=True, tickformat=".1f", zeroline=False),
         yaxis4=dict(title="R3 · 万张", overlaying="y", side="right", anchor="free",
-                    position=0.995, showgrid=False, fixedrange=True, tickformat=".1f", zeroline=True),
+                    position=0.995, showgrid=False, fixedrange=True, tickformat=".1f", zeroline=False),
         meta={"missing_series": missing, "preserve_axis_titles": ["y2", "y3", "y6"]},
     )
     if japan_short is not None:
@@ -314,7 +314,7 @@ def combine_yen_carry_figures(base, *, volatility, implied=None, risk_reversal=N
         titles["y7"] = "1M 25Δ Risk Reversal · pp"
     for index, (ref, title) in enumerate(titles.items()):
         key = "yaxis" + (ref[1:] if ref != "y" else "")
-        axis = dict(title=title, fixedrange=True, zeroline=True)
+        axis = dict(title=title, fixedrange=True, zeroline=False)
         if index:
             axis.update(overlaying="y", side="right", anchor="free",
                         position=min(.995, .58 + index * .075), showgrid=False)
@@ -337,7 +337,7 @@ def combine_japan_holdings_figures(tic, *, holdings, hedging, date_range="5Y"):
               "y3": "机构持仓 · 万亿日元", "y4": "汇率对冲率 · %"}
     for index, (ref, title) in enumerate(titles.items()):
         key = "yaxis" + (ref[1:] if ref != "y" else "")
-        axis = dict(title=title, fixedrange=True, zeroline=True)
+        axis = dict(title=title, fixedrange=True, zeroline=False)
         if index:
             axis.update(overlaying="y", side="right", anchor="free",
                         position=.70 + index * .09, showgrid=False)

@@ -134,7 +134,7 @@ def _finish_combined(fig: go.Figure, date_range: str) -> go.Figure:
             anchor="free",
             position=0.995,
             showgrid=False,
-            zeroline=True,
+            zeroline=False,
             zerolinecolor="#94a3b8",
             zerolinewidth=1,
             fixedrange=True,

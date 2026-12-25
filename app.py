@@ -1619,7 +1619,7 @@ def build_fig1(date_range):
             hovertemplate="SRF实际用量: %{y:.3f} 十亿美元<extra></extra>"))
     fig.update_layout(yaxis_title="Rate (%)", barmode="overlay", yaxis2=dict(
         title="SRF usage · USD bn", overlaying="y", side="right", showgrid=False,
-        rangemode="tozero", zeroline=True, fixedrange=True))
+        rangemode="tozero", zeroline=False, fixedrange=True))
     ndx = sources["NDX"].loc[sources["NDX"]["observation_date"].isin(dates)]
     name = "NASDAQ-100 (R2)"
     add_line(fig, ndx, "close", name, 2.4, yaxis="y3", unit=" pts")
@@ -1700,7 +1700,7 @@ def build_fig3(date_range):
     fig.update_layout(
         yaxis=dict(title="Yield (%)", fixedrange=True),
         yaxis2=dict(title="", overlaying="y", side="right",
-                    anchor="free", position=0.99, showgrid=False, zeroline=True,
+                    anchor="free", position=0.99, showgrid=False, zeroline=False,
                     zerolinecolor="#9ca3af", fixedrange=True, automargin=False,
                     tickfont=dict(size=9), ticks="outside", ticklen=3),
     )
@@ -1872,7 +1872,7 @@ def build_fig9(date_range):
         yaxis6=dict(title="R5 · MOVE/VIX (倍)", overlaying="y", side="right", anchor="free",
                     position=0.86, showgrid=False, zeroline=False, fixedrange=True),
         yaxis7=dict(title="R6 · VXN−VIX · pp", overlaying="y", side="right", anchor="free",
-                    position=0.91, showgrid=False, zeroline=True, fixedrange=True),
+                    position=0.91, showgrid=False, zeroline=False, fixedrange=True),
         yaxis8=dict(title="R7 · VIXEQ · 年化波动率 (%)", overlaying="y", side="right", anchor="free",
                     position=0.98, showgrid=False, zeroline=False, fixedrange=True),
     )
@@ -1963,7 +1963,7 @@ def build_fig10(date_range):
         yaxis5=dict(title="R4 · VVIX/VIX · x", overlaying="y", side="right", anchor="free",
                     position=0.86, showgrid=False, zeroline=False, fixedrange=True),
         yaxis6=dict(title="R5 · GEX · 十亿美元", overlaying="y", side="right", anchor="free",
-                    position=0.93, showgrid=False, zeroline=True, fixedrange=True),
+                    position=0.93, showgrid=False, zeroline=False, fixedrange=True),
         yaxis7=dict(title="R6 · SPX P/C · x", overlaying="y", side="right", anchor="free",
                     position=0.995, showgrid=False, zeroline=False, fixedrange=True),
     )
@@ -2335,6 +2335,8 @@ def _viewport_scaled_plotly_fallback(base_fig, date_range):
         tickformat="%m-%d" if date_range == "1M" else "%Y-%m",
         hoverformat="%Y-%m-%d", nticks=7,
     )
+    result.update_yaxes(zeroline=False)
+    result.update_xaxes(zeroline=False)
     return result
 
 

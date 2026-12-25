@@ -500,9 +500,7 @@ export default function({data, parentElement, setTriggerValue}) {
       itemStyle:{color:ratioColors[index % ratioColors.length]},
       tooltip:{valueFormatter:value => `${Number(value).toFixed(2)}%`},
       markPoint:{symbol:'circle', symbolSize:6, label:{show:false},
-        data:path.data.length ? [{coord:path.data[0].slice(0,2)}] : []},
-      markLine:{silent:true, symbol:'none', label:{show:false},
-        lineStyle:{color:'#94a3b8', type:'dashed', width:1}, data:[{yAxis:0}]}
+        data:path.data.length ? [{coord:path.data[0].slice(0,2)}] : []}
     }))];
     const names = [...base.series.map(series => series.name), ...ratioNames];
     for (const name of ratioNames) labels[name] = `${name}（相对当时此前最高收盘）〔回撤轴 · %〕`;
@@ -843,6 +841,8 @@ export default function({data, parentElement, setTriggerValue}) {
     const columns = element.clientWidth >= 850 ? 3 : element.clientWidth >= 520 ? 2 : 1;
     const visible = option.series.filter(series => selected[series.name] !== false).length;
     option.grid.top += 24 + 19 * Math.ceil(visible / columns);
+    // endpointDate draws the time-axis baseline at the bottom of the grid.
+    option.xAxis.axisLine = {...option.xAxis.axisLine, show:false, onZero:false};
     option.xAxis.axisPointer = {...option.xAxis.axisPointer, show:true, snap:true, triggerTooltip:true,
       label:{...option.xAxis.axisPointer?.label, show:true,
         formatter:params => new Date(params.value).toISOString().slice(0,10)}};

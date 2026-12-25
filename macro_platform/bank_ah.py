@@ -75,6 +75,6 @@ def add_bank_premiums(fig, date_range="5Y"):
     fig.update_layout(
         yaxis3=dict(title="R2 · H股相对A股折价率（以A股为分母，%）",
                     overlaying="y", side="right", anchor="free",
-                    position=1, autoshift=True, showgrid=False, zeroline=True),
+                    position=1, autoshift=True, showgrid=False, zeroline=False),
         margin=dict(r=125))
     return fig

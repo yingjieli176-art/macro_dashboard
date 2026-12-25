@@ -186,7 +186,7 @@ def build_drawdown_figure(histories, years=5, series=None):
             hovertemplate=config["name"] + ": %{y:.2f}%<extra></extra>",
         ))
     fig.update_layout(
-        yaxis={"title": "距此前收盘高点的回撤 (%)", "ticksuffix": "%", "zeroline": True},
+        yaxis={"title": "距此前收盘高点的回撤 (%)", "ticksuffix": "%", "zeroline": False},
         meta={"drawdown_summary": summaries, "missing_series": missing,
               "price_basis": PRICE_BASIS},
     )
@@ -275,7 +275,7 @@ def build_price_figure(histories, years=5, series=None, split_axes=False):
             fig.update_layout(
                 yaxis3={"title": "回撤幅度差 (百分点)", "overlaying": "y",
                         "side": "right", "anchor": "free", "position": 0.98,
-                        "zeroline": True, "zerolinecolor": "#94a3b8",
+                        "zeroline": False, "zerolinecolor": "#94a3b8",
                         "ticksuffix": "%"},
                 xaxis={"domain": [0, 0.84]},
             )

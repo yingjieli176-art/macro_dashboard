@@ -23,6 +23,7 @@ class EchartsNativeAxes(unittest.TestCase):
                 self.assertEqual([s["type"] for s in option["series"]], ["line", "bar"])
                 self.assertTrue(option["yAxis"][0]["scale"])
                 self.assertFalse(option["yAxis"][1]["scale"])
+                self.assertNotIn("markLine", option["series"][1])
                 self.assertEqual(option["series"][1]["data"], [[day.isoformat(), value] for day,value in zip(dates,values)])
                 self.assertEqual(option["series"][1]["itemStyle"]["color"], "#8a61c4")
                 for media in option["media"]:
@@ -31,6 +32,21 @@ class EchartsNativeAxes(unittest.TestCase):
                 self.assertLessEqual(bounds["yaxis2"][0], 0)
                 self.assertGreaterEqual(bounds["yaxis2"][1], 0)
                 self.assertGreater(bounds["yaxis"][0], 100)
+
+    def test_time_axis_stays_at_plot_edge_when_secondary_axis_crosses_zero(self):
+        dates = pd.date_range("2026-09-01", periods=3)
+        fig = go.Figure([
+            go.Scatter(x=dates, y=[4.0, 4.2, 4.1], name="10Y"),
+            go.Scatter(x=dates, y=[-0.2, 0.0, 0.3], name="10Y−2Y (R1)", yaxis="y2"),
+        ])
+        fig.update_layout(yaxis2=dict(overlaying="y", side="right", zeroline=True))
+        for builder in (build_adaptive_echarts_option, build_safe_echarts_option):
+            option = builder(fig)
+            self.assertFalse(option["xAxis"]["axisLine"]["onZero"])
+            self.assertTrue(all(not axis["axisLine"]["onZero"] for axis in option["yAxis"]))
+            self.assertEqual([point[1] for point in option["series"][1]["data"]], [-0.2, 0.0, 0.3])
+            self.assertTrue(all("markLine" not in series for series in option["series"]))
+            self.assertFalse(option["media"][-1]["option"]["xAxis"]["axisLine"]["onZero"])
 
     def test_mobile_axis_title_retains_copper_inventory_unit(self):
         fig = go.Figure(go.Scatter(x=pd.date_range("2026-09-01", periods=3),

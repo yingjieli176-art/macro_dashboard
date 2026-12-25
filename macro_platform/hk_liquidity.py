@@ -583,10 +583,10 @@ def build_hk_liquidity_figure(date_range: str, compact_mode: bool = False) -> go
     )
 
     grid = dict(showgrid=True, gridcolor="#e5e7eb", griddash="dot", fixedrange=True)
-    fig.update_yaxes(title_text="Money Growth (%)", row=1, col=1, zeroline=True, zerolinecolor="#cbd5e1", **grid)
+    fig.update_yaxes(title_text="Money Growth (%)", row=1, col=1, zeroline=False, zerolinecolor="#cbd5e1", **grid)
     fig.update_yaxes(title_text="HK$ bn", row=2, col=1, zeroline=False, **grid)
-    fig.update_yaxes(title_text="Rate (%)", row=3, col=1, secondary_y=False, zeroline=True, zerolinecolor="#cbd5e1", **grid)
-    fig.update_yaxes(title_text="Spread (%)", row=3, col=1, secondary_y=True, showgrid=False, zeroline=True, zerolinecolor="#cbd5e1", fixedrange=True)
+    fig.update_yaxes(title_text="Rate (%)", row=3, col=1, secondary_y=False, zeroline=False, zerolinecolor="#cbd5e1", **grid)
+    fig.update_yaxes(title_text="Spread (%)", row=3, col=1, secondary_y=True, showgrid=False, zeroline=False, zerolinecolor="#cbd5e1", fixedrange=True)
     fig.update_yaxes(title_text="USD/HKD", row=4, col=1, range=[7.73, 7.87], zeroline=False, **grid)
     fig.update_xaxes(showgrid=True, gridcolor="#eef2f7", griddash="dot", fixedrange=True, tickformat="%Y-%m", row=4, col=1)
 
@@ -984,7 +984,7 @@ def build_hk_liquidity_figures(
     money.update_yaxes(
         title_text="Money Growth (%)", secondary_y=False,
         showgrid=True, gridcolor="#e5e7eb", griddash="dot",
-        zeroline=True, zerolinecolor="#cbd5e1", fixedrange=True,
+        zeroline=False, zerolinecolor="#cbd5e1", fixedrange=True,
     )
     money.update_yaxes(
         title_text="", secondary_y=True,
@@ -1028,11 +1028,11 @@ def build_hk_liquidity_figures(
     funding.update_yaxes(
         title_text="Rate (%)", secondary_y=False,
         showgrid=True, gridcolor="#e5e7eb", griddash="dot",
-        zeroline=True, zerolinecolor="#cbd5e1", fixedrange=True,
+        zeroline=False, zerolinecolor="#cbd5e1", fixedrange=True,
     )
     funding.update_yaxes(
         title_text="Spread (%)", secondary_y=True,
-        showgrid=False, zeroline=True, zerolinecolor="#cbd5e1", fixedrange=True,
+        showgrid=False, zeroline=False, zerolinecolor="#cbd5e1", fixedrange=True,
     )
     funding_frequency_label = (
         "Monthly history + recent daily" if funding_is_daily else "Monthly fallback"
