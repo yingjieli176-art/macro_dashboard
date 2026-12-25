@@ -3,12 +3,8 @@
   "source": "https://finance.yahoo.com/quote/JPY%3DX/history/",
   "formula": "10000 / USDJPY",
   "frequency": "completed daily close",
-  "fetched_at": "2026-12-24T00:30:58.070801+00:00",
+  "fetched_at": "2026-12-25T06:19:22.554453+00:00",
   "records": [
-    {
-      "date": "2021-12-24",
-      "usd_jpy_close": 114.45800018310547
-    },
     {
       "date": "2021-12-27",
       "usd_jpy_close": 114.33300018310547
@@ -5200,6 +5196,10 @@
     {
       "date": "2026-12-23",
       "usd_jpy_close": 161.60899353027344
+    },
+    {
+      "date": "2026-12-24",
+      "usd_jpy_close": 161.8090057373047
     }
   ]
 }
