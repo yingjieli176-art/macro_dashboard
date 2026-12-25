@@ -1,5 +1,5 @@
 {
-  "release": "V1.7.24_risk_score_two_hour_refresh",
+  "release": "V1.7.25_remove_automatic_zero_lines",
   "repository": "yingjieli176-art/macro_dashboard",
   "branch": "main",
   "entrypoint": "app.py",
@@ -97,6 +97,7 @@
     "cftc_twice_weekly_incremental_refresh",
     "risk_chart_observation_dates_visible",
     "unnumbered_monthly_risk_score_above_chart_one",
-    "six_month_interactive_risk_score_history"
+    "six_month_interactive_risk_score_history",
+    "automatic_zero_reference_lines_removed"
   ]
 }

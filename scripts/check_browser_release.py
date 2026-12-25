@@ -737,10 +737,54 @@ def main():
             page.get_by_text(f"{MACRO_DISPLAY_NUMBER[15]}. Japan Government Yields & Nikkei 225", exact=False).wait_for(timeout=60000)
             charts = page.get_by_test_id(re.compile(r"^(macro|st)EChartsChart$"))
             page.wait_for_function("document.querySelectorAll('[data-testid=macroEChartsChart][aria-busy=false], [data-testid=stEChartsChart][aria-busy=false]').length >= 8", timeout=60000)
+            # Exercise the actual drawn chart 3, not merely the backend options.
+            curve_scope = page.locator('[class*=st-key-normal_treasury_range_echarts_schema_]')
+            curve = curve_scope.get_by_test_id('macroEChartsChart')
+            expect(curve).to_have_attribute('data-render-version', '3', timeout=30000)
+            expect(curve).to_have_attribute('aria-busy', 'false', timeout=30000)
+            old_period = curve.get_attribute('data-period')
+            curve_scope.get_by_role('button', name='5Y', exact=True).click()
+            expect(curve).to_have_attribute('data-period', '5Y')
+            curve.evaluate("""element => {
+                element.__macroChart.dispatchAction({type:'legendSelect', name:'10Y−2Y (R1)'});
+                element.__macroChart.getZr().flush();
+            }""")
+            page.mouse.move(0, 0)
+            evidence = curve.evaluate("""element => {
+                const chart = element.__macroChart, model = chart.getModel();
+                const grid = model.getComponent('grid').coordinateSystem.getRect();
+                const axis = model.getComponent('yAxis', 1);
+                const extent = axis.axis.scale.getExtent();
+                const zero = chart.convertToPixel({yAxisIndex:1}, 0);
+                const lines = [];
+                for (const item of chart.getZr().storage.getDisplayList(true)) {
+                    if (item.ignore || item.invisible || !item.getBoundingRect) continue;
+                    if (item.style?.opacity === 0 || item.style?.stroke === 'transparent') continue;
+                    const bounds = item.getBoundingRect().clone();
+                    const transform = item.getComputedTransform();
+                    if (transform) bounds.applyTransform(transform);
+                    if (bounds.width >= grid.width * .9 && bounds.height < 4 &&
+                        Math.abs(bounds.y + bounds.height / 2 - zero) < 3) {
+                        lines.push({type:item.type, stroke:item.style?.stroke, bounds:[bounds.x,bounds.y,bounds.width,bounds.height]});
+                    }
+                }
+                const x = chart.getOption().xAxis[0];
+                return {extent, zero, top:grid.y, bottom:grid.y+grid.height,
+                        xLine:x.axisLine, lines};
+            }""")
+            assert evidence['extent'][0] < 0 < evidence['extent'][1], evidence
+            assert evidence['top'] < evidence['zero'] < evidence['bottom'], evidence
+            assert evidence['xLine']['show'] is False and evidence['xLine']['onZero'] is False, evidence
+            assert not evidence['lines'], evidence
+            report['chart3_no_zero_reference_line'] = evidence
+            print('PASS chart 3 actual render has no automatic zero line', flush=True)
+            if old_period and old_period != '5Y':
+                curve_scope.get_by_role('button', name=old_period, exact=True).click()
+                expect(curve).to_have_attribute('data-period', old_period)
             treasury_scope = page.locator('[class*=st-key-normal_yield10_range_echarts_schema_]').filter(
                 has=page.locator('.macro-chart-series-toggle'))
             treasury_chart = treasury_scope.get_by_test_id('macroEChartsChart')
-            toggle = treasury_scope.locator('.macro-chart-series-toggle')
+            toggle = treasury_scope.locator('.macro-chart-series-toggle:not(.macro-guide-edit)')
             expect(toggle).to_be_enabled(timeout=30000)
             get_selection = """element => {
                 const option = (""" + INSTANCE_JS + """)(element).getOption();

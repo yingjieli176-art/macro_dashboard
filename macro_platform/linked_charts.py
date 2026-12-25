@@ -9,7 +9,8 @@ import streamlit.components.v2 as components
 
 
 GUIDE_SYNC_VERSION = 2
-COMPONENT_NAME = "macro_linked_chart_v2"
+RENDER_VERSION = 3
+COMPONENT_NAME = "macro_linked_chart_v3"
 
 
 def _component():

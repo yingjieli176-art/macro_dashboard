@@ -322,6 +322,7 @@ export default function({data, parentElement, setTriggerValue}) {
       'legendselectall','legendinverseselect','restore','datazoom']) reusedChart.off(event);
   }
   element.dataset.period = data.period || '';
+  element.dataset.renderVersion = '3';
   element.setAttribute('aria-busy', 'true');
   let clockLine = shell.querySelector('.macro-chart-time');
   if (!clockLine) {
@@ -350,13 +351,12 @@ export default function({data, parentElement, setTriggerValue}) {
     series.lineStyle = {...series.lineStyle, type:'dashed', width:1.2};
     if (base.legend?.selected) base.legend.selected[series.name] = true;
   }
-  const isGamma = series => /^GEX\b/i.test(series.name);
-  for (const series of base.series.filter(isGamma)) {
-    const mark = series.markLine ||= {silent:true, symbol:'none', data:[]};
-    if (!mark.data.some(line => line.yAxis === 0)) {
-      mark.data.push({name:'GEX 0', yAxis:0, label:{show:false},
-        lineStyle:{color:'#8191a2', width:1.2, type:'dashed'}});
-    }
+  // Drop automatic Y=0 annotations from a stale backend payload, including
+  // the former GEX and bar baselines. User-created guides are drawn separately.
+  for (const series of base.series) {
+    if (!series.markLine?.data) continue;
+    series.markLine.data = series.markLine.data.filter(line => line.yAxis !== 0);
+    if (!series.markLine.data.length) delete series.markLine;
   }
   const observationNotes = Object.fromEntries(base.series.filter(series => series.observationNotes)
     .map(series => [series.name, series.observationNotes]));
@@ -842,7 +842,9 @@ export default function({data, parentElement, setTriggerValue}) {
     const visible = option.series.filter(series => selected[series.name] !== false).length;
     option.grid.top += 24 + 19 * Math.ceil(visible / columns);
     // endpointDate draws the time-axis baseline at the bottom of the grid.
-    option.xAxis.axisLine = {...option.xAxis.axisLine, show:false, onZero:false};
+    option.xAxis.position = "bottom";
+    option.xAxis.axisLine = {...option.xAxis.axisLine, show:false, onZero:false,
+      lineStyle:{...option.xAxis.axisLine?.lineStyle, opacity:0, color:"transparent", width:0}};
     option.xAxis.axisPointer = {...option.xAxis.axisPointer, show:true, snap:true, triggerTooltip:true,
       label:{...option.xAxis.axisPointer?.label, show:true,
         formatter:params => new Date(params.value).toISOString().slice(0,10)}};

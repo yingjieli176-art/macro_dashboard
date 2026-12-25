@@ -32,7 +32,7 @@ if _echarts_axes is not None and getattr(_echarts_axes, "SRF_JPY_BAR_WIDTH", Non
     _echarts_axes = importlib.reload(_echarts_axes)
 try:
     from macro_platform import linked_charts as _linked_charts
-    if getattr(_linked_charts, "GUIDE_SYNC_VERSION", 0) < 2:
+    if getattr(_linked_charts, "RENDER_VERSION", 0) < 3:
         _linked_charts = importlib.reload(_linked_charts)
 except ImportError:
     _linked_charts = None
@@ -166,7 +166,7 @@ from macro_platform import parameter_guide as _parameter_guide
 if not getattr(_parameter_guide, "EXPLICIT_TREASURY_YIELD_LABELS", False):
     _parameter_guide = importlib.reload(_parameter_guide)
 from macro_platform.parameter_guide import readable_display_text
-CHART_BUILD = "V1.7.24_risk_score_two_hour_refresh"
+CHART_BUILD = "V1.7.25_remove_automatic_zero_lines"
 PLOTLY_CONFIG = {"displayModeBar": False, "scrollZoom": False, "doubleClick": False, "editable": False, "displaylogo": False, "responsive": True}
 WATCHLIST_PARAM = "watchlist"
 REPO_URL = "https://github.com/yingjieli176-art/macro_dashboard"

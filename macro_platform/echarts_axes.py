@@ -118,6 +118,7 @@ def _responsive_chart_layout(option, fig, axis_map):
     geometry when a phone rotates or a browser window grows again.
     """
     # Keep the time axis at the plot edge even when a Y axis crosses zero.
+    option["xAxis"]["position"] = "bottom"
     option["xAxis"].setdefault("axisLine", {}).update({"onZero": False})
     for axis in option["yAxis"]:
         axis.setdefault("axisLine", {}).update({"onZero": False})
