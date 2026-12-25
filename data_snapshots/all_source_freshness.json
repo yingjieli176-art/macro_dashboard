@@ -141,12 +141,12 @@
         26
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T23:19:55.401937+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_HY5",
@@ -393,12 +393,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T23:20:16.026462+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-23_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-24，目前可核实的源数据截至 2026-12-23。"
     },
     {
@@ -407,12 +407,12 @@
         26
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T23:19:55.497861+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://api.exchange.coinbase.com/products/ETH-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "ETP_PCR",
@@ -420,12 +420,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T23:20:16.026900+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-23_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-24，目前可核实的源数据截至 2026-12-23。"
     },
     {
@@ -565,12 +565,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T23:20:15.196844+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-23_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-24，目前可核实的源数据截至 2026-12-23。"
     },
     {
@@ -632,12 +632,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-24",
+      "repository_latest": "2026-12-25",
       "checked_at": "2026-12-24T23:20:27.854108+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-24",
       "source_url": "https://www.jsda.or.jp/shiryoshitsu/toukei/trr/files/trrts.xls",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_TONA",
@@ -905,12 +905,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T23:20:33.701757+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://squeezemetrics.com/monitor/static/DIX.csv",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-24，目前可核实的源数据截至 2026-12-23。"
     },
     {
@@ -920,12 +920,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T23:20:14.955433+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-23_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-24，目前可核实的源数据截至 2026-12-23。"
     },
     {
@@ -997,12 +997,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-24T23:20:16.027075+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-23_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-24，目前可核实的源数据截至 2026-12-23。"
     },
     {
@@ -1483,5 +1483,5 @@
   "elapsed_seconds": 69.082,
   "shared_http_requests": 58,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-24T23:20:58.618623+00:00"
+  "repository_reconciled_at": "2026-12-25T06:17:35.549281+00:00"
 }
