@@ -9,12 +9,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-24",
+      "repository_latest": "2026-12-25",
       "checked_at": "2026-12-25T06:35:09.277901+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-24",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "000852",
@@ -22,12 +22,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-24",
+      "repository_latest": "2026-12-25",
       "checked_at": "2026-12-25T06:35:10.105637+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-24",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0388.HK",
@@ -63,12 +63,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-24",
+      "repository_latest": "2026-12-25",
       "checked_at": "2026-12-25T06:35:10.440431+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-24",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BAMLC0A0CM",
@@ -979,7 +979,7 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-24",
+      "repository_latest": "2026-12-25",
       "checked_at": "2026-12-25T06:35:16.054147+00:00",
       "source_latest": null,
       "status": "unverified",
@@ -1476,5 +1476,5 @@
   "elapsed_seconds": 64.042,
   "shared_http_requests": 45,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-25T14:05:48.099497+00:00"
+  "repository_reconciled_at": "2026-12-25T14:09:20.505640+00:00"
 }
