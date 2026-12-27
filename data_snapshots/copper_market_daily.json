@@ -10,7 +10,7 @@
     "lme_price_stock": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash",
     "cochilco_inventory": "https://boletin.cochilco.cl/productos/boletin.asp?tabla=tabla4_2"
   },
-  "updated_at": "2026-12-26T23:43:50.770675+00:00",
+  "updated_at": "2026-12-27T05:54:42.708427+00:00",
   "coverage_start": "2021-12-27",
   "coverage_end": "2026-12-24",
   "counts": {
@@ -16892,7 +16892,7 @@
     },
     {
       "date": "2026-12-24",
-      "comex_price_usd_lb": 5.454999923706055,
+      "comex_price_usd_lb": 5.513500213623047,
       "comex_stock_t": null,
       "lme_cash_usd_t": null,
       "lme_3m_usd_t": null,
@@ -16900,7 +16900,7 @@
       "cochilco_lme_stock_t": null,
       "comex_stock_source": null,
       "comex_stock_short_tons": null,
-      "wti_usd_bbl": 80.93000030517578,
+      "wti_usd_bbl": 80.62999725341797,
       "vvix": 79.12
     }
   ]
