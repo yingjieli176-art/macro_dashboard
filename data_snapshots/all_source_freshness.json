@@ -603,12 +603,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-28T07:07:19.935803+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_LOAN",
@@ -616,12 +616,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-28T07:07:19.942674+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_REPO",
@@ -642,12 +642,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-25",
+      "repository_latest": "2026-12-28",
       "checked_at": "2026-12-28T07:07:20.626138+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-25",
       "source_url": "https://www.boj.or.jp/en/statistics/market/short/mutan/d_release/md/2026/md20261225.xlsx",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "MOF_TBILL_3M_AVERAGE_AUCTION",
@@ -942,12 +942,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-24",
+      "repository_latest": "2026-12-28",
       "checked_at": "2026-12-28T07:07:19.934671+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-24",
       "source_url": "https://www.newyorkfed.org/markets/desk-operations/repo",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "T10YIE",
@@ -1358,12 +1358,12 @@
         24
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-28T07:07:18.595578+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "lme_stock_t",
@@ -1371,12 +1371,12 @@
         24
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-23",
+      "repository_latest": "2026-12-24",
       "checked_at": "2026-12-28T07:07:18.537997+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-23",
       "source_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "m2_hkd",
@@ -1476,5 +1476,5 @@
   "elapsed_seconds": 70.704,
   "shared_http_requests": 81,
   "shared_http_reuses": 25,
-  "repository_reconciled_at": "2026-12-28T07:07:54.336417+00:00"
+  "repository_reconciled_at": "2026-12-28T19:11:35.863854+00:00"
 }
