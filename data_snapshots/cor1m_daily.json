@@ -4,10 +4,10 @@
   "source": "Cboe Global Indices",
   "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/COR1M_History.csv",
   "unit": "index points",
-  "updated_at": "2026-12-24T23:07:00.666246+00:00",
-  "record_count": 5278,
+  "updated_at": "2026-12-29T01:24:18.689025+00:00",
+  "record_count": 5279,
   "coverage_start": "2006-01-03",
-  "coverage_end": "2026-12-24",
+  "coverage_end": "2026-12-28",
   "records": [
     {
       "observation_date": "2006-01-03",
@@ -21120,6 +21120,10 @@
     {
       "observation_date": "2026-12-24",
       "close": 9.7
+    },
+    {
+      "observation_date": "2026-12-28",
+      "close": 8.19
     }
   ]
 }
