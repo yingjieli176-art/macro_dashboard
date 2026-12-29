@@ -302,12 +302,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T17:51:06.557004+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DGS2",
@@ -315,12 +315,12 @@
         3
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T17:51:06.244090+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DGS30",
@@ -328,12 +328,12 @@
         3
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T17:51:06.568227+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DGS3MO",
@@ -341,12 +341,12 @@
         3
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T17:51:06.143469+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://home.treasury.gov/api/rates/current.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DSPX",
@@ -708,23 +708,23 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T17:51:05.385304+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://markets.newyorkfed.org/api/rp/results/search.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "RRPONTSYD",
       "charts": [],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T17:51:06.679268+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://markets.newyorkfed.org/api/rp/results/search.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "RSP",
@@ -929,12 +929,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T17:51:05.882179+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://fred.stlouisfed.org/series/SRFTSYD",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SRF_USAGE",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 69.78,
   "shared_http_requests": 44,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-29T20:48:04.225835+00:00"
+  "repository_reconciled_at": "2026-12-29T20:51:18.786248+00:00"
 }
