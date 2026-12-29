@@ -22065,10 +22065,10 @@
       ]
     }
   },
-  "retrieved_at": "2026-12-29T01:19:44.041226+00:00",
   "nvidia_issuer_observation": {
     "observation_date": "2026-12-28",
     "spread_bps": 130.0,
     "reported_trade_count": 1
-  }
+  },
+  "retrieved_at": "2026-12-29T08:50:38.083312+00:00"
 }
