@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29T01:34:00.388441+00:00",
+  "updated_at": "2026-12-29T08:53:27.215696+00:00",
   "retention": "rolling 5 years plus one month buffer",
   "policy": "merge fresh observations into last-known-good history; never erase a usable series on fetch failure",
   "coverage_start": "2021-11-29",
-  "coverage_end": "2026-12-28",
+  "coverage_end": "2026-12-29",
   "series": {
     "0700.HK": {
       "name": "Tencent Holdings",
       "unit": "HKD",
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
-      "record_count": 1249,
+      "record_count": 1250,
       "coverage_start": "2021-11-29",
-      "coverage_end": "2026-12-28",
-      "last_successful_fetch": "2026-12-29T01:34:00.388441+00:00",
+      "coverage_end": "2026-12-29",
+      "last_successful_fetch": "2026-12-29T08:53:27.215696+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -5013,6 +5013,10 @@
         {
           "observation_date": "2026-12-28",
           "close": 351.799988
+        },
+        {
+          "observation_date": "2026-12-29",
+          "close": 348.200012
         }
       ]
     },
@@ -5021,10 +5025,10 @@
       "unit": "HKD",
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
-      "record_count": 1249,
+      "record_count": 1250,
       "coverage_start": "2021-11-29",
-      "coverage_end": "2026-12-28",
-      "last_successful_fetch": "2026-12-29T01:34:00.388441+00:00",
+      "coverage_end": "2026-12-29",
+      "last_successful_fetch": "2026-12-29T08:53:27.215696+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -10023,6 +10027,10 @@
         {
           "observation_date": "2026-12-28",
           "close": 355.0
+        },
+        {
+          "observation_date": "2026-12-29",
+          "close": 357.399994
         }
       ]
     },
@@ -10031,10 +10039,10 @@
       "unit": "points",
       "source": "Yahoo Finance",
       "price_basis": "raw_close",
-      "record_count": 1248,
+      "record_count": 1250,
       "coverage_start": "2021-11-29",
-      "coverage_end": "2026-12-24",
-      "last_successful_fetch": "2026-12-29T01:34:00.388441+00:00",
+      "coverage_end": "2026-12-29",
+      "last_successful_fetch": "2026-12-29T08:53:27.215696+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -15029,6 +15037,14 @@
         {
           "observation_date": "2026-12-24",
           "close": 22697.410156
+        },
+        {
+          "observation_date": "2026-12-28",
+          "close": 22383.550781
+        },
+        {
+          "observation_date": "2026-12-29",
+          "close": 22496.089844
         }
       ]
     },
@@ -15040,7 +15056,7 @@
       "record_count": 1249,
       "coverage_start": "2021-11-29",
       "coverage_end": "2026-12-28",
-      "last_successful_fetch": "2026-12-29T01:34:00.388441+00:00",
+      "last_successful_fetch": "2026-12-29T08:53:27.215696+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
