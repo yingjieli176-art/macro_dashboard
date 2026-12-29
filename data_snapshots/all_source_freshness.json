@@ -942,12 +942,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T17:51:42.209041+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://www.newyorkfed.org/markets/desk-operations/repo",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "T10YIE",
@@ -1254,12 +1254,12 @@
         24
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-24",
+      "repository_latest": "2026-12-28",
       "checked_at": "2026-12-29T17:51:40.434422+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-24",
       "source_url": "https://www.cmegroup.com/delivery_reports/Copper_Stocks.xls",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "disc_win_base_rate",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 69.78,
   "shared_http_requests": 44,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-29T17:52:17.029108+00:00"
+  "repository_reconciled_at": "2026-12-29T20:48:04.225835+00:00"
 }
