@@ -225,3 +225,8 @@ Chart 5 uses the SqueezeMetrics public DIX.csv gex column, with original session
 ### MOVE bond volatility
 
 Chart 4 adds ICE BofA MOVE on an independent index-point axis. Yahoo ^MOVE completed raw daily closes are retained (no adjusted data, no unfinished bar or filled holiday). Its current longName metadata is incorrect; the dated ^MOVE series was checked against MOVE closes published by EODData and Fidelity (2026-11-10: 92.43). The index definition is ICE's MOVE product page. update-move-index refreshes the saved five-year series independently, retaining prior history on failures. Latest dates may differ between MOVE and equity indices.
+
+
+## Three-hour refresh and watchdog (2026-12-29)
+
+`dashboard-refresh.yml` starts at Beijing time 00:17, 03:17, ..., 21:17. The watchdog is separate and checks the actual Actions run list hourly at :47 UTC/Beijing time. It allows a 20-minute scheduler grace period and a 15-minute early manual-run tolerance, never queues recovery while a refresh is active, and verifies the registration of a dispatched replacement. A completed but failed collector run is not a missing trigger; inspect the source audit and actual observation dates. No data is estimated. `ops/refresh-request.json` is a narrowly scoped external recovery marker: only an authorized supervisor may update it after checking the actual run list and confirming no active run; the ordinary snapshot publishers never edit it. The platform cannot guarantee exact execution during outages.

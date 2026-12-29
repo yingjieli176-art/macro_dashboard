@@ -1,12 +1,13 @@
-name: Dashboard two-hour refresh
+name: Dashboard three-hour refresh
 on:
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '17 1-22/3 * * *'
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - .github/workflows/dashboard-refresh.yml
+      - ops/refresh-request.json
       - macro_platform/cboe_history.py
       - macro_platform/eia_spot.py
       - macro_platform/us_index_cot.py

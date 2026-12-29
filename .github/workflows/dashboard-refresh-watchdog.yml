@@ -1,0 +1,28 @@
+name: Dashboard refresh watchdog
+on:
+  schedule:
+    - cron: '47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: dashboard-refresh-watchdog
+  cancel-in-progress: false
+
+jobs:
+  verify-and-recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify actual refresh run and dispatch if the scheduled slot is missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/check_refresh_watchdog.py

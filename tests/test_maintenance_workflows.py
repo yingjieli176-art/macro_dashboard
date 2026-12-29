@@ -57,21 +57,26 @@ def workflow_events(filename):
 
 
 class WorkflowSafetyTests(unittest.TestCase):
-    def test_two_hour_schedule_covers_every_reusable_collector_once(self):
+    def test_three_hour_schedule_covers_every_reusable_collector_once(self):
         master = "dashboard-refresh.yml"
         events, content = workflow_events(master)
         self.assertEqual(events, {"schedule", "push", "workflow_dispatch"})
-        self.assertEqual(re.findall(r"cron: '([^']+)'", content), ["17 */2 * * *"])
+        self.assertEqual(re.findall(r"cron: '([^']+)'", content), ["17 1-22/3 * * *"])
         calls = re.findall(r"uses: \./\.github/workflows/(\S+)", content)
         reusable = set()
         for path in WORKFLOWS.glob("*.yml"):
             triggers, _ = workflow_events(path.name)
-            if path.name != master:
+            if path.name not in {master, "dashboard-refresh-watchdog.yml"}:
                 self.assertNotIn("schedule", triggers, path.name)
             if "workflow_call" in triggers:
                 reusable.add(path.name)
                 self.assertEqual(triggers, {"workflow_call", "workflow_dispatch"})
         self.assertCountEqual(calls, reusable)
+        watchdog_events, watchdog = workflow_events("dashboard-refresh-watchdog.yml")
+        self.assertEqual(watchdog_events, {"schedule", "workflow_dispatch"})
+        self.assertIn("actions: write", watchdog)
+        self.assertIn("scripts/check_refresh_watchdog.py", watchdog)
+        self.assertIn("ops/refresh-request.json", content)
         self.assertIn("needs: [all-source-freshness]", content)
         self.assertIn("ref: main", workflow_events("all-source-freshness.yml")[1])
 
