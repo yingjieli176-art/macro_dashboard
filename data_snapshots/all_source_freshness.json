@@ -9,12 +9,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T09:08:03.807170+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "000852",
@@ -22,12 +22,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T09:08:04.795579+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0388.HK",
@@ -63,12 +63,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T09:08:04.942241+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BAMLC0A0CM",
@@ -1241,12 +1241,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T09:08:02.507474+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261228/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "comex_stock_t",
@@ -1267,12 +1267,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T09:08:02.504337+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261228/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_1m",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 68.977,
   "shared_http_requests": 44,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-29T09:08:40.650161+00:00"
+  "repository_reconciled_at": "2026-12-29T12:33:31.727911+00:00"
 }
