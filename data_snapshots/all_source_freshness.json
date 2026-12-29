@@ -514,12 +514,12 @@
         23
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T21:04:45.780173+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/GVZ_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "HG=F",
@@ -700,12 +700,12 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T21:05:19.170814+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/OVX_History.csv",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-29，目前可核实的源数据截至 2026-12-28。"
     },
     {
@@ -883,12 +883,12 @@
         12
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T21:04:45.527282+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=0&period2=1798578285&interval=1d&includePrePost=false",
-      "status": "pipeline_lag"
+      "status": "at_source_latest"
     },
     {
       "id": "SPX",
@@ -964,12 +964,12 @@
         2
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T21:04:44.945972+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://fred.stlouisfed.org/series/T10YIE",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "TGA_DAILY",
@@ -1083,12 +1083,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T21:04:44.955717+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-29，目前可核实的源数据截至 2026-12-28。"
     },
     {
@@ -1125,12 +1125,12 @@
         4
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T21:04:45.266539+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-29，目前可核实的源数据截至 2026-12-28。"
     },
     {
@@ -1139,12 +1139,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T21:04:45.389730+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-29，目前可核实的源数据截至 2026-12-28。"
     },
     {
@@ -1204,12 +1204,12 @@
         3
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T21:05:10.400237+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX",
-      "status": "pipeline_lag"
+      "status": "at_source_latest"
     },
     {
       "id": "aggr_balance_bf_disc_win",
@@ -1491,5 +1491,5 @@
   "elapsed_seconds": 69.473,
   "shared_http_requests": 44,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-29T22:52:29.839014+00:00"
+  "repository_reconciled_at": "2026-12-29T22:56:03.189678+00:00"
 }
