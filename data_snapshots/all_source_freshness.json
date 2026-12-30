@@ -1241,12 +1241,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T11:36:25.892276+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261230/",
-      "status": "pipeline_lag"
+      "status": "at_source_latest"
     },
     {
       "id": "comex_stock_t",
@@ -1267,12 +1267,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T11:36:25.889151+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261230/",
-      "status": "pipeline_lag"
+      "status": "at_source_latest"
     },
     {
       "id": "hibor_1m",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 112.801,
   "shared_http_requests": 42,
   "shared_http_reuses": 21,
-  "repository_reconciled_at": "2026-12-30T11:37:46.941973+00:00"
+  "repository_reconciled_at": "2026-12-30T11:55:30.572800+00:00"
 }
