@@ -5,7 +5,7 @@
   "tenor": "1M",
   "quote_type": "implied_volatility_reference",
   "unit": "percent",
-  "source_url": "https://fx.minkabu.jp/news/388322",
+  "source_url": "https://fx.minkabu.jp/news/388387",
   "records": [
     {
       "observation_date": "2022-03-07",
@@ -1116,9 +1116,15 @@
       "observation_timestamp": "2026-12-29T16:36:00+09:00",
       "value": 6.89,
       "source_url": "https://fx.minkabu.jp/news/388322"
+    },
+    {
+      "observation_date": "2026-12-30",
+      "observation_timestamp": "2026-12-30T10:39:00+09:00",
+      "value": 6.88,
+      "source_url": "https://fx.minkabu.jp/news/388387"
     }
   ],
   "coverage_start": "2022-03-07",
-  "coverage_end": "2026-12-29",
-  "record_count": 185
+  "coverage_end": "2026-12-30",
+  "record_count": 186
 }
