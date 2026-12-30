@@ -5,32 +5,8 @@
   "source": "Cboe Daily Market Statistics",
   "source_url": "https://www.cboe.com/markets/us/options/market-statistics/daily",
   "source_template": "https://cdn.cboe.com/data/us/options/market_statistics/daily/{}_daily_options",
-  "updated_at": "2026-12-29T08:50:51.249519+00:00",
+  "updated_at": "2026-12-30T02:41:05.839330+00:00",
   "records": [
-    {
-      "observation_date": "2021-12-29",
-      "ratio": 1.72,
-      "call_volume": 430150,
-      "put_volume": 739205,
-      "total_volume": 1169355,
-      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2021-12-29_daily_options",
-      "INDEX_PCR": 1.35,
-      "INDEX_CALL": 649401,
-      "INDEX_PUT": 879860,
-      "INDEX_TOTAL": 1529261,
-      "EQUITY_PCR": 0.55,
-      "EQUITY_CALL": 1297637,
-      "EQUITY_PUT": 713217,
-      "EQUITY_TOTAL": 2010854,
-      "ETP_PCR": 1.26,
-      "ETP_CALL": 585614,
-      "ETP_PUT": 738912,
-      "ETP_TOTAL": 1324526,
-      "TOTAL_PCR": 0.92,
-      "TOTAL_CALL": 2532652,
-      "TOTAL_PUT": 2331989,
-      "TOTAL_TOTAL": 4864641
-    },
     {
       "observation_date": "2021-12-30",
       "ratio": 1.68,
@@ -30411,17 +30387,41 @@
       "TOTAL_CALL": 6331249,
       "TOTAL_PUT": 5399683,
       "TOTAL_TOTAL": 11730932
+    },
+    {
+      "observation_date": "2026-12-29",
+      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-29_daily_options",
+      "INDEX_PCR": 0.94,
+      "INDEX_CALL": 3089670,
+      "INDEX_PUT": 2904086,
+      "INDEX_TOTAL": 5993756,
+      "EQUITY_PCR": 0.6,
+      "EQUITY_CALL": 1921659,
+      "EQUITY_PUT": 1158207,
+      "EQUITY_TOTAL": 3079866,
+      "ETP_PCR": 0.85,
+      "ETP_CALL": 1719944,
+      "ETP_PUT": 1465690,
+      "ETP_TOTAL": 3185634,
+      "TOTAL_PCR": 0.83,
+      "TOTAL_CALL": 6811121,
+      "TOTAL_PUT": 5637868,
+      "TOTAL_TOTAL": 12448989
     }
   ],
   "category_backfill_attempt": "2026-12-16T06:37:57.324246+00:00",
   "category_record_count": 1254,
   "record_count": 1255,
-  "coverage_start": "2021-12-29",
+  "coverage_start": "2021-12-30",
   "coverage_end": "2026-12-28",
   "fetch_errors": [
     {
       "date": "2026-12-09",
       "error": "OCC cleared-volume sides do not reconcile with Cboe aggregate"
+    },
+    {
+      "date": "2026-12-29",
+      "error": "Missing OCC cleared-volume fields"
     }
   ]
 }
