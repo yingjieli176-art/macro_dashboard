@@ -141,12 +141,12 @@
         26
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T23:08:52.429043+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://api.exchange.coinbase.com/products/BTC-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_HY5",
@@ -393,12 +393,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T23:09:15.180523+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-28_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-29，目前可核实的源数据截至 2026-12-28。"
     },
     {
@@ -407,12 +407,12 @@
         26
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T23:08:52.504892+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://api.exchange.coinbase.com/products/ETH-USD/candles",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "ETP_PCR",
@@ -420,12 +420,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T23:09:15.180960+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-28_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-29，目前可核实的源数据截至 2026-12-28。"
     },
     {
@@ -565,12 +565,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T23:09:14.870176+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-28_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-29，目前可核实的源数据截至 2026-12-28。"
     },
     {
@@ -995,12 +995,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T23:09:15.181132+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-28_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-29，目前可核实的源数据截至 2026-12-28。"
     },
     {
@@ -1363,12 +1363,12 @@
         24
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-24",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T23:09:22.211757+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-24",
       "source_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "lme_stock_t",
@@ -1376,12 +1376,12 @@
         24
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-24",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-29T23:09:22.098386+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-24",
       "source_url": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash&year=2026",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "m2_hkd",
@@ -1479,5 +1479,5 @@
   "elapsed_seconds": 75.713,
   "shared_http_requests": 58,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-29T23:10:04.972037+00:00"
+  "repository_reconciled_at": "2026-12-30T02:42:03.536015+00:00"
 }
