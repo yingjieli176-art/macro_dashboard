@@ -9,12 +9,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T02:58:09.684886+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "000852",
@@ -22,12 +22,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T02:58:10.198589+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0388.HK",
@@ -36,12 +36,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T02:57:39.492071+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/0388.HK",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0700.HK",
@@ -50,12 +50,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T02:57:39.106848+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://query1.finance.yahoo.com/v8/finance/chart/0700.HK",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "932000",
@@ -63,12 +63,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T02:58:10.200065+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BAMLC0A0CM",
@@ -980,12 +980,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T02:58:19.669719+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://finance.yahoo.co.jp/quote/998405.T/history",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "TOTAL_PCR",
@@ -1161,12 +1161,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T02:57:39.907542+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://finance.sina.com.cn/stock/hkstock/HSI/klc2_kl.js",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "^N225",
@@ -1476,5 +1476,5 @@
   "elapsed_seconds": 70.011,
   "shared_http_requests": 44,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-30T11:18:37.457047+00:00"
+  "repository_reconciled_at": "2026-12-30T11:22:09.810999+00:00"
 }
