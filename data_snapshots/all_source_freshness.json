@@ -247,7 +247,7 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-22",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-30T12:10:34.397938+00:00",
       "source_latest": null,
       "status": "unverified",
@@ -260,7 +260,7 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-22",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-30T12:10:34.398153+00:00",
       "source_latest": null,
       "status": "unverified",
@@ -380,12 +380,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-30T12:09:19.432322+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://www.newyorkfed.org/markets/reference-rates/effr",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "EQUITY_PCR",
@@ -550,12 +550,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T12:09:22.713915+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://finance.sina.com.cn/stock/hkstock/HSTECH/klc2_kl.js",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "INDEX_PCR",
@@ -708,23 +708,23 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T12:09:19.366934+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://markets.newyorkfed.org/api/rp/results/search.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "RRPONTSYD",
       "charts": [],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-30T12:09:19.914603+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://markets.newyorkfed.org/api/rp/results/search.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "RSP",
@@ -862,12 +862,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-30T12:09:19.434975+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SP500",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 108.649,
   "shared_http_requests": 42,
   "shared_http_reuses": 21,
-  "repository_reconciled_at": "2026-12-30T18:44:06.511521+00:00"
+  "repository_reconciled_at": "2026-12-30T18:47:23.570171+00:00"
 }
