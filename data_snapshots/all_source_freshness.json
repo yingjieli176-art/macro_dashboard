@@ -154,12 +154,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-30T12:10:27.322740+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_IG5",
@@ -167,12 +167,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-30T12:10:27.330811+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CFTC_ES_LEV_SHORT",
@@ -603,12 +603,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-30T12:10:27.419142+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_LOAN",
@@ -616,12 +616,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-30T12:10:27.836089+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_REPO",
@@ -797,12 +797,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-28",
+      "repository_latest": "2026-12-29",
       "checked_at": "2026-12-30T12:10:27.161307+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-28",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SN_BROADCOM_CDS_5Y",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 108.649,
   "shared_http_requests": 42,
   "shared_http_reuses": 21,
-  "repository_reconciled_at": "2026-12-30T12:11:09.666240+00:00"
+  "repository_reconciled_at": "2026-12-30T18:44:06.511521+00:00"
 }
