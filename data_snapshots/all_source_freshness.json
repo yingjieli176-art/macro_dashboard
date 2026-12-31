@@ -9,12 +9,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T07:41:07.104875+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "000852",
@@ -22,12 +22,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T07:41:08.179635+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "0388.HK",
@@ -63,12 +63,12 @@
         18
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T07:41:08.744626+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "BAMLC0A0CM",
@@ -432,12 +432,12 @@
         5
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T07:41:13.828072+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://fx.minkabu.jp/news/388427",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "FORLTTREASNET42609",
@@ -1019,12 +1019,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T07:41:17.323350+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://fx.minkabu.jp/news/388427",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_ATM_SAXO",
@@ -1241,12 +1241,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T07:41:05.669415+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261230/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "comex_stock_t",
@@ -1267,12 +1267,12 @@
         21
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T07:41:05.668056+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/daily-monetary-statistics/2026/12/ms-20261230/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "hibor_1m",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 127.689,
   "shared_http_requests": 44,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-31T07:42:41.747936+00:00"
+  "repository_reconciled_at": "2026-12-31T12:21:40.164449+00:00"
 }
