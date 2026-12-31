@@ -10,27 +10,27 @@
     "lme_price_stock": "https://www.westmetall.com/en/markdaten.php?action=table&field=LME_Cu_cash",
     "cochilco_inventory": "https://boletin.cochilco.cl/productos/boletin.asp?tabla=tabla4_2"
   },
-  "updated_at": "2026-12-30T20:14:52.232143+00:00",
-  "coverage_start": "2021-12-30",
-  "coverage_end": "2026-12-29",
+  "updated_at": "2026-12-31T00:03:12.016336+00:00",
+  "coverage_start": "2021-12-31",
+  "coverage_end": "2026-12-30",
   "counts": {
     "comex_price": 1257,
-    "comex_stock": 1294,
+    "comex_stock": 1293,
     "lme_price": 1262,
     "lme_stock": 1293,
     "wti": 1257,
     "vvix": 1254
   },
   "latest_by_field": {
-    "comex_price_usd_lb": "2026-12-29",
+    "comex_price_usd_lb": "2026-12-30",
     "comex_stock_t": "2026-12-29",
-    "lme_cash_usd_t": "2026-12-29",
-    "lme_3m_usd_t": "2026-12-29",
-    "lme_stock_t": "2026-12-29",
+    "lme_cash_usd_t": "2026-12-30",
+    "lme_3m_usd_t": "2026-12-30",
+    "lme_stock_t": "2026-12-30",
     "cochilco_lme_stock_t": "2026-11-30",
     "comex_stock_short_tons": "2026-12-29",
-    "wti_usd_bbl": "2026-12-29",
-    "vvix": "2026-12-29"
+    "wti_usd_bbl": "2026-12-30",
+    "vvix": "2026-12-30"
   },
   "units": {
     "comex_price_usd_lb": "USD/lb",
@@ -42,19 +42,6 @@
     "vvix": "index points"
   },
   "records": [
-    {
-      "date": "2021-12-30",
-      "comex_price_usd_lb": 4.384500026702881,
-      "comex_stock_t": 62243.0,
-      "lme_cash_usd_t": 9715.0,
-      "lme_3m_usd_t": 9656.5,
-      "lme_stock_t": 89375.0,
-      "cochilco_lme_stock_t": 89375.0,
-      "comex_stock_source": null,
-      "comex_stock_short_tons": null,
-      "wti_usd_bbl": 76.98999786376953,
-      "vvix": 110.84
-    },
     {
       "date": "2021-12-31",
       "comex_price_usd_lb": 4.454999923706055,
@@ -16889,6 +16876,19 @@
       "comex_stock_short_tons": 805418.0,
       "wti_usd_bbl": 78.93000030517578,
       "vvix": 81.0
+    },
+    {
+      "date": "2026-12-30",
+      "comex_price_usd_lb": 5.508999824523926,
+      "comex_stock_t": null,
+      "lme_cash_usd_t": 11985.0,
+      "lme_3m_usd_t": 12016.5,
+      "lme_stock_t": 350525.0,
+      "cochilco_lme_stock_t": null,
+      "comex_stock_source": null,
+      "comex_stock_short_tons": null,
+      "wti_usd_bbl": 77.41999816894531,
+      "vvix": 85.18
     }
   ]
 }
