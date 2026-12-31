@@ -393,12 +393,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-31T00:20:12.199213+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-29_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-30，目前可核实的源数据截至 2026-12-29。"
     },
     {
@@ -420,12 +420,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-31T00:20:12.199696+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-29_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-30，目前可核实的源数据截至 2026-12-29。"
     },
     {
@@ -565,12 +565,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-31T00:20:11.916092+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-29_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-30，目前可核实的源数据截至 2026-12-29。"
     },
     {
@@ -996,12 +996,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-31T00:20:12.199991+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-29_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-30，目前可核实的源数据截至 2026-12-29。"
     },
     {
@@ -1480,5 +1480,5 @@
   "elapsed_seconds": 70.64,
   "shared_http_requests": 58,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-31T00:20:57.234981+00:00"
+  "repository_reconciled_at": "2026-12-31T02:40:31.351484+00:00"
 }
