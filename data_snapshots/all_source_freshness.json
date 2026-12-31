@@ -380,12 +380,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-31T12:34:20.919426+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://www.newyorkfed.org/markets/reference-rates/effr",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "EQUITY_PCR",
@@ -550,12 +550,12 @@
         22
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T12:34:24.507641+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://finance.sina.com.cn/stock/hkstock/HSTECH/klc2_kl.js",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "INDEX_PCR",
@@ -862,12 +862,12 @@
         1
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-31T12:34:21.001857+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://www.newyorkfed.org/markets/reference-rates/sofr",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "SP500",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 80.235,
   "shared_http_requests": 42,
   "shared_http_reuses": 21,
-  "repository_reconciled_at": "2026-12-31T15:46:15.170680+00:00"
+  "repository_reconciled_at": "2026-12-31T15:49:49.700063+00:00"
 }
