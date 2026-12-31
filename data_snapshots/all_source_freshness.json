@@ -916,12 +916,12 @@
         7
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-29",
+      "repository_latest": "2026-12-30",
       "checked_at": "2026-12-31T02:57:17.984180+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-29",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-29_daily_options",
-      "status": "awaiting_publication",
+      "status": "source_behind_repository",
       "live_probe_note": "已核实美股交易日 2026-12-30，目前可核实的源数据截至 2026-12-29。"
     },
     {
@@ -1006,12 +1006,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T02:58:25.293934+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_1M_MINKABU",
@@ -1033,12 +1033,12 @@
         15
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T02:58:24.880463+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://fxowebtools.saxobank.com/otc.html",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_3M_IV_QCAM",
@@ -1476,5 +1476,5 @@
   "elapsed_seconds": 124.277,
   "shared_http_requests": 44,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2026-12-31T02:58:57.829071+00:00"
+  "repository_reconciled_at": "2026-12-31T07:23:47.739003+00:00"
 }
