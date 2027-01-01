@@ -5,7 +5,7 @@
   "source": "Cboe Daily Market Statistics",
   "source_url": "https://www.cboe.com/markets/us/options/market-statistics/daily",
   "source_template": "https://cdn.cboe.com/data/us/options/market_statistics/daily/{}_daily_options",
-  "updated_at": "2027-01-01T02:08:45.706297+00:00",
+  "updated_at": "2027-01-01T02:43:38.724367+00:00",
   "records": [
     {
       "observation_date": "2022-01-03",
@@ -30405,17 +30405,41 @@
       "TOTAL_CALL": 7574534,
       "TOTAL_PUT": 7387209,
       "TOTAL_TOTAL": 14961743
+    },
+    {
+      "observation_date": "2026-12-31",
+      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-31_daily_options",
+      "INDEX_PCR": 1.15,
+      "INDEX_CALL": 3508093,
+      "INDEX_PUT": 4050102,
+      "INDEX_TOTAL": 7558195,
+      "EQUITY_PCR": 0.55,
+      "EQUITY_CALL": 2220848,
+      "EQUITY_PUT": 1219832,
+      "EQUITY_TOTAL": 3440680,
+      "ETP_PCR": 1.04,
+      "ETP_CALL": 2146822,
+      "ETP_PUT": 2229859,
+      "ETP_TOTAL": 4376681,
+      "TOTAL_PCR": 0.95,
+      "TOTAL_CALL": 7880224,
+      "TOTAL_PUT": 7501186,
+      "TOTAL_TOTAL": 15381410
     }
   ],
   "category_backfill_attempt": "2026-12-16T06:37:57.324246+00:00",
-  "category_record_count": 1253,
-  "record_count": 1254,
+  "category_record_count": 1254,
+  "record_count": 1255,
   "coverage_start": "2022-01-03",
   "coverage_end": "2026-12-30",
   "fetch_errors": [
     {
       "date": "2026-12-09",
       "error": "OCC cleared-volume sides do not reconcile with Cboe aggregate"
+    },
+    {
+      "date": "2026-12-31",
+      "error": "Missing OCC cleared-volume fields"
     }
   ]
 }
