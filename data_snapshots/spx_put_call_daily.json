@@ -5,32 +5,8 @@
   "source": "Cboe Daily Market Statistics",
   "source_url": "https://www.cboe.com/markets/us/options/market-statistics/daily",
   "source_template": "https://cdn.cboe.com/data/us/options/market_statistics/daily/{}_daily_options",
-  "updated_at": "2026-12-31T07:22:51.136133+00:00",
+  "updated_at": "2027-01-01T02:08:45.706297+00:00",
   "records": [
-    {
-      "observation_date": "2021-12-31",
-      "ratio": 1.49,
-      "call_volume": 655648,
-      "put_volume": 977947,
-      "total_volume": 1633595,
-      "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2021-12-31_daily_options",
-      "INDEX_PCR": 1.29,
-      "INDEX_CALL": 826085,
-      "INDEX_PUT": 1069129,
-      "INDEX_TOTAL": 1895214,
-      "EQUITY_PCR": 0.55,
-      "EQUITY_CALL": 1614435,
-      "EQUITY_PUT": 894233,
-      "EQUITY_TOTAL": 2508668,
-      "ETP_PCR": 0.81,
-      "ETP_CALL": 847501,
-      "ETP_PUT": 687759,
-      "ETP_TOTAL": 1535260,
-      "TOTAL_PCR": 0.81,
-      "TOTAL_CALL": 3288021,
-      "TOTAL_PUT": 2651121,
-      "TOTAL_TOTAL": 5939142
-    },
     {
       "observation_date": "2022-01-03",
       "ratio": 1.79,
@@ -30432,9 +30408,9 @@
     }
   ],
   "category_backfill_attempt": "2026-12-16T06:37:57.324246+00:00",
-  "category_record_count": 1254,
-  "record_count": 1255,
-  "coverage_start": "2021-12-31",
+  "category_record_count": 1253,
+  "record_count": 1254,
+  "coverage_start": "2022-01-03",
   "coverage_end": "2026-12-30",
   "fetch_errors": [
     {
