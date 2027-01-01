@@ -181,12 +181,12 @@
     },
     {
       "observation_date": "2027-01-01",
-      "observation_timestamp": "2027-01-01T07:00:00+00:00",
+      "observation_timestamp": "2027-01-01T12:30:00+00:00",
       "value": -1.53
     }
   ],
   "record_count": 35,
   "coverage_start": "2026-11-16",
   "coverage_end": "2027-01-01",
-  "updated_at": "2027-01-01T10:13:56.623664+00:00"
+  "updated_at": "2027-01-01T12:46:27.198541+00:00"
 }
