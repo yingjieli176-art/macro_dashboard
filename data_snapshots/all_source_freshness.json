@@ -234,12 +234,12 @@
         4
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T20:47:34.460428+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/COR3M_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "DCOILBRENTEU",
@@ -393,12 +393,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T20:47:35.459444+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-30_daily_options",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "ETH-USD",
@@ -419,12 +419,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T20:47:35.459759+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-30_daily_options",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "EURUSD_1M_MINKABU",
@@ -563,12 +563,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T20:47:34.883865+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-30_daily_options",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "IORB",
@@ -992,12 +992,12 @@
         6
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T20:47:35.459919+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://cdn.cboe.com/data/us/options/market_statistics/daily/2026-12-30_daily_options",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "USDJPY_1M_25D_RR_SAXO",
@@ -1085,12 +1085,12 @@
         4
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2026-12-31T20:47:34.340035+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIXEQ_History.csv",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "VVIX_TERM",
@@ -1475,5 +1475,5 @@
   "elapsed_seconds": 124.155,
   "shared_http_requests": 44,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2027-01-01T02:13:04.995616+00:00"
+  "repository_reconciled_at": "2027-01-01T02:44:52.905961+00:00"
 }
