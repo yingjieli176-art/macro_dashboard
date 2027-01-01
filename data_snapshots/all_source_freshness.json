@@ -154,12 +154,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2027-01-01T03:01:34.720194+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CDX_IG5",
@@ -167,12 +167,12 @@
         10
       ],
       "cadence": "daily",
-      "repository_latest": "2026-12-30",
+      "repository_latest": "2026-12-31",
       "checked_at": "2027-01-01T03:01:34.731644+00:00",
       "verification_method": "live",
       "source_latest": "2026-12-30",
       "source_url": "https://irates.today/chart_data.json",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "CFTC_ES_LEV_SHORT",
@@ -603,12 +603,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2027-01-01",
+      "repository_latest": "2027-01-02",
       "checked_at": "2027-01-01T03:01:35.402754+00:00",
       "verification_method": "live",
       "source_latest": "2027-01-01",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_LOAN",
@@ -616,12 +616,12 @@
         13
       ],
       "cadence": "daily",
-      "repository_latest": "2027-01-01",
+      "repository_latest": "2027-01-02",
       "checked_at": "2027-01-01T03:01:38.281729+00:00",
       "verification_method": "live",
       "source_latest": "2027-01-01",
       "source_url": "https://www.boj.or.jp/en/",
-      "status": "at_source_latest"
+      "status": "source_behind_repository"
     },
     {
       "id": "JP_CORRIDOR_REPO",
@@ -1474,5 +1474,5 @@
   "elapsed_seconds": 86.223,
   "shared_http_requests": 45,
   "shared_http_reuses": 23,
-  "repository_reconciled_at": "2027-01-01T10:14:36.703584+00:00"
+  "repository_reconciled_at": "2027-01-01T18:33:28.090098+00:00"
 }
