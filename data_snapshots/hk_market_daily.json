@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:44:04.345990+00:00",
+  "updated_at": "2027-01-02T07:11:48.225511+00:00",
   "retention": "rolling 5 years plus one month buffer",
   "policy": "merge fresh observations into last-known-good history; never erase a usable series on fetch failure",
   "coverage_start": "2021-12-02",
@@ -14,7 +14,7 @@
       "record_count": 1249,
       "coverage_start": "2021-12-02",
       "coverage_end": "2026-12-31",
-      "last_successful_fetch": "2027-01-02T02:44:04.345990+00:00",
+      "last_successful_fetch": "2027-01-02T07:11:48.225511+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -5024,7 +5024,7 @@
       "record_count": 1249,
       "coverage_start": "2021-12-02",
       "coverage_end": "2026-12-31",
-      "last_successful_fetch": "2027-01-02T02:44:04.345990+00:00",
+      "last_successful_fetch": "2027-01-02T07:11:48.225511+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -10034,7 +10034,7 @@
       "record_count": 1249,
       "coverage_start": "2021-12-02",
       "coverage_end": "2026-12-31",
-      "last_successful_fetch": "2027-01-02T02:44:04.345990+00:00",
+      "last_successful_fetch": "2027-01-02T07:11:48.225511+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
@@ -15044,7 +15044,7 @@
       "record_count": 1249,
       "coverage_start": "2021-12-02",
       "coverage_end": "2026-12-31",
-      "last_successful_fetch": "2027-01-02T02:44:04.345990+00:00",
+      "last_successful_fetch": "2027-01-02T07:11:48.225511+00:00",
       "fresh_fetch_ok": true,
       "last_fetch_error": null,
       "records": [
